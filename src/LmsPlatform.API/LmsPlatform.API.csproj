@@ -22,4 +22,8 @@
     <ProjectReference Include="..\LmsPlatform.Infrastructure\LmsPlatform.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Middleware\" />
+  </ItemGroup>
+
 </Project>
