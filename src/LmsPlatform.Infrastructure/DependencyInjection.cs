@@ -1,0 +1,33 @@
+﻿using LmsPlatform.Application.Interfaces;
+using LmsPlatform.Application.Options;
+using LmsPlatform.Infrastructure.Persistence;
+using LmsPlatform.Infrastructure.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LmsPlatform.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration config)
+    {
+        services.Configure<JwtOptions>(config.GetSection(JwtOptions.SectionName));
+        services.Configure<EmailOptions>(config.GetSection(EmailOptions.SectionName));
+        services.Configure<StorageOptions>(config.GetSection(StorageOptions.SectionName));
+        services.Configure<AppOptions>(config.GetSection(AppOptions.SectionName));
+        services.Configure<CourseCodeOptions>(config.GetSection(CourseCodeOptions.SectionName));
+        services.Configure<SeedOptions>(config.GetSection(SeedOptions.SectionName));
+
+        services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
+
+        services.AddDbContext<AppDbContext>(o =>
+            o.UseSqlServer(config.GetConnectionString("Default"),
+                sql => sql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
+
+        services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+        services.AddScoped<DbSeeder>();
+
+        return services;
+    }
+}

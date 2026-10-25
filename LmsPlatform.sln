@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1E3D8074-F5A6-47DA-8171-5449EB8E39CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LmsPlatform.API", "src\LmsPlatform.API\LmsPlatform.API.csproj", "{80571638-BFF2-4BCD-8614-DDC04718D7FC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LmsPlatform.Application", "src\LmsPlatform.Application\LmsPlatform.Application.csproj", "{8D41469E-B9B6-49ED-BC4E-A131C9B87616}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LmsPlatform.Domain", "src\LmsPlatform.Domain\LmsPlatform.Domain.csproj", "{1EA656CC-99F1-4242-ABE9-5EFA4338571E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LmsPlatform.Infrastructure", "src\LmsPlatform.Infrastructure\LmsPlatform.Infrastructure.csproj", "{8E75E111-A002-4793-B790-2A8AD42CA6FC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{15578A7C-FDFC-4390-9786-363668DFE832}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LmsPlatform.Tests.Integration", "tests\LmsPlatform.Tests.Integration\LmsPlatform.Tests.Integration.csproj", "{9976F379-86AE-4060-8EBA-8F4AA526835D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LmsPlatform.Tests.Unit", "tests\LmsPlatform.Tests.Unit\LmsPlatform.Tests.Unit.csproj", "{EC05D463-6830-4BB0-B7BD-113023F6162B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{80571638-BFF2-4BCD-8614-DDC04718D7FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{80571638-BFF2-4BCD-8614-DDC04718D7FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{80571638-BFF2-4BCD-8614-DDC04718D7FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{80571638-BFF2-4BCD-8614-DDC04718D7FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D41469E-B9B6-49ED-BC4E-A131C9B87616}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D41469E-B9B6-49ED-BC4E-A131C9B87616}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D41469E-B9B6-49ED-BC4E-A131C9B87616}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D41469E-B9B6-49ED-BC4E-A131C9B87616}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EA656CC-99F1-4242-ABE9-5EFA4338571E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EA656CC-99F1-4242-ABE9-5EFA4338571E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EA656CC-99F1-4242-ABE9-5EFA4338571E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EA656CC-99F1-4242-ABE9-5EFA4338571E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E75E111-A002-4793-B790-2A8AD42CA6FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E75E111-A002-4793-B790-2A8AD42CA6FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E75E111-A002-4793-B790-2A8AD42CA6FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E75E111-A002-4793-B790-2A8AD42CA6FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9976F379-86AE-4060-8EBA-8F4AA526835D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9976F379-86AE-4060-8EBA-8F4AA526835D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9976F379-86AE-4060-8EBA-8F4AA526835D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9976F379-86AE-4060-8EBA-8F4AA526835D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC05D463-6830-4BB0-B7BD-113023F6162B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC05D463-6830-4BB0-B7BD-113023F6162B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC05D463-6830-4BB0-B7BD-113023F6162B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC05D463-6830-4BB0-B7BD-113023F6162B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{80571638-BFF2-4BCD-8614-DDC04718D7FC} = {1E3D8074-F5A6-47DA-8171-5449EB8E39CE}
+		{8D41469E-B9B6-49ED-BC4E-A131C9B87616} = {1E3D8074-F5A6-47DA-8171-5449EB8E39CE}
+		{1EA656CC-99F1-4242-ABE9-5EFA4338571E} = {1E3D8074-F5A6-47DA-8171-5449EB8E39CE}
+		{8E75E111-A002-4793-B790-2A8AD42CA6FC} = {1E3D8074-F5A6-47DA-8171-5449EB8E39CE}
+		{9976F379-86AE-4060-8EBA-8F4AA526835D} = {15578A7C-FDFC-4390-9786-363668DFE832}
+		{EC05D463-6830-4BB0-B7BD-113023F6162B} = {15578A7C-FDFC-4390-9786-363668DFE832}
+	EndGlobalSection
+EndGlobal

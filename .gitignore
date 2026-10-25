@@ -1,0 +1,31 @@
+﻿## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+TestResults/
+*.log
+
+## ملفات التطبيق الخاصة
+src/LmsPlatform.API/App_Data/
+src/LmsPlatform.API/wwwroot/uploads/
+
+## الأسرار
+src/LmsPlatform.API/appsettings.Production.json
+src/LmsPlatform.API/appsettings.Development.json
+*.pfx
+.env
+
+## Angular
+node_modules/
+dist/
+.angular/
+
+## نظام التشغيل / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
