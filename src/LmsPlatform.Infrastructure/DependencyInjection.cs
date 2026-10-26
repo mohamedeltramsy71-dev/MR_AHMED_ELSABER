@@ -20,6 +20,7 @@ public static class DependencyInjection
         services.Configure<SeedOptions>(config.GetSection(SeedOptions.SectionName));
 
         services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
+        services.AddSingleton<ITokenService, JwtTokenService>();
 
         services.AddDbContext<AppDbContext>(o =>
             o.UseSqlServer(config.GetConnectionString("Default"),

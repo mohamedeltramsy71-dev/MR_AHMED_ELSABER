@@ -1,0 +1,19 @@
+﻿using FluentValidation;
+using LmsPlatform.Application.Interfaces;
+using LmsPlatform.Application.Services;
+using LmsPlatform.Application.Validators;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LmsPlatform.Application;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
+        services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
+
+        services.AddScoped<IAuthService, AuthService>();
+
+        return services;
+    }
+}
