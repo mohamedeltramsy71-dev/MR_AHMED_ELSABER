@@ -14,6 +14,7 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ILevelService, LevelService>();
+        services.AddScoped<IStudentService, StudentService>();
 
         return services;
     }

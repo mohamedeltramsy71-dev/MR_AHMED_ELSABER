@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-26** — المرحلة 1 (الأساس) مكتملة، والمرحلة 2 (المصادقة) جارية.
+> **آخر تحديث: 2026-10-27** — المرحلة 1 (الأساس) والمرحلة 2 (المصادقة والطلاب) مكتملة، والجاي المرحلة 3 (الكورسات).
 
 ## طريقة الاستخدام
 
@@ -76,12 +76,12 @@ LmsPlatform/
 │   │   │   └── 🟩 SeedOptions.cs
 │   │   ├── Interfaces/
 │   │   │   ├── 🟩 IAppDbContext.cs
-│   │   │   ├── ⬜ ICurrentUser.cs
+│   │   │   ├── 🟩 ICurrentUser.cs
 │   │   │   ├── 🟩 IDateTimeProvider.cs
-│   │   │   ├── ⬜ ITokenService.cs
-│   │   │   ├── ⬜ IAuthService.cs
-│   │   │   ├── ⬜ ILevelService.cs
-│   │   │   ├── ⬜ IStudentService.cs
+│   │   │   ├── 🟩 ITokenService.cs
+│   │   │   ├── 🟩 IAuthService.cs
+│   │   │   ├── 🟩 ILevelService.cs
+│   │   │   ├── 🟩 IStudentService.cs
 │   │   │   ├── ⬜ ICourseService.cs
 │   │   │   ├── ⬜ ICourseAccessService.cs
 │   │   │   ├── ⬜ ISectionService.cs
@@ -106,23 +106,23 @@ LmsPlatform/
 │   │   │   └── ⬜ IProfileService.cs
 │   │   ├── DTOs/
 │   │   │   ├── Auth/
-│   │   │   │   ├── ⬜ LoginRequest.cs
-│   │   │   │   ├── ⬜ LoginResponse.cs
-│   │   │   │   ├── ⬜ RefreshRequest.cs
-│   │   │   │   ├── ⬜ ChangePasswordRequest.cs
-│   │   │   │   └── ⬜ UserDto.cs
+│   │   │   │   ├── 🟩 LoginRequest.cs
+│   │   │   │   ├── 🟩 LoginResponse.cs
+│   │   │   │   ├── 🟩 RefreshRequest.cs
+│   │   │   │   ├── 🟩 ChangePasswordRequest.cs
+│   │   │   │   └── 🟩 UserDto.cs
 │   │   │   ├── Levels/
-│   │   │   │   ├── ⬜ LevelDto.cs
-│   │   │   │   └── ⬜ UpsertLevelRequest.cs
+│   │   │   │   ├── 🟩 LevelDto.cs
+│   │   │   │   └── 🟩 UpsertLevelRequest.cs
 │   │   │   ├── Students/
-│   │   │   │   ├── ⬜ StudentFilter.cs
-│   │   │   │   ├── ⬜ StudentListItemDto.cs
-│   │   │   │   ├── ⬜ StudentDetailsDto.cs
-│   │   │   │   ├── ⬜ CreateStudentRequest.cs
-│   │   │   │   ├── ⬜ UpdateStudentRequest.cs
-│   │   │   │   ├── ⬜ ChangeLevelRequest.cs
-│   │   │   │   ├── ⬜ SetStatusRequest.cs
-│   │   │   │   └── ⬜ ResetPasswordRequest.cs
+│   │   │   │   ├── 🟩 StudentFilter.cs
+│   │   │   │   ├── 🟩 StudentListItemDto.cs
+│   │   │   │   ├── 🟩 StudentDetailsDto.cs
+│   │   │   │   ├── 🟩 CreateStudentRequest.cs
+│   │   │   │   ├── 🟩 UpdateStudentRequest.cs
+│   │   │   │   ├── 🟩 ChangeLevelRequest.cs
+│   │   │   │   ├── 🟩 SetStatusRequest.cs
+│   │   │   │   └── 🟩 ResetPasswordRequest.cs
 │   │   │   ├── Courses/
 │   │   │   │   ├── ⬜ CourseFilter.cs
 │   │   │   │   ├── ⬜ CourseListItemDto.cs
@@ -190,12 +190,12 @@ LmsPlatform/
 │   │   │       ├── ⬜ ProfileDto.cs
 │   │   │       └── ⬜ UpdateProfileRequest.cs
 │   │   ├── Validators/
-│   │   │   ├── ⬜ LoginRequestValidator.cs
-│   │   │   ├── ⬜ ChangePasswordRequestValidator.cs
-│   │   │   ├── ⬜ UpsertLevelRequestValidator.cs
-│   │   │   ├── ⬜ CreateStudentRequestValidator.cs
-│   │   │   ├── ⬜ UpdateStudentRequestValidator.cs
-│   │   │   ├── ⬜ ResetPasswordRequestValidator.cs
+│   │   │   ├── 🟩 LoginRequestValidator.cs
+│   │   │   ├── 🟩 ChangePasswordRequestValidator.cs
+│   │   │   ├── 🟩 UpsertLevelRequestValidator.cs
+│   │   │   ├── 🟩 CreateStudentRequestValidator.cs
+│   │   │   ├── 🟩 UpdateStudentRequestValidator.cs
+│   │   │   ├── 🟩 ResetPasswordRequestValidator.cs
 │   │   │   ├── ⬜ CreateCourseRequestValidator.cs
 │   │   │   ├── ⬜ UpdateCourseRequestValidator.cs
 │   │   │   ├── ⬜ UpsertSectionRequestValidator.cs
@@ -210,9 +210,9 @@ LmsPlatform/
 │   │   │   ├── ⬜ SendMessageRequestValidator.cs
 │   │   │   └── ⬜ UpdateProfileRequestValidator.cs
 │   │   ├── Services/
-│   │   │   ├── ⬜ AuthService.cs
-│   │   │   ├── ⬜ LevelService.cs
-│   │   │   ├── ⬜ StudentService.cs
+│   │   │   ├── 🟩 AuthService.cs
+│   │   │   ├── 🟩 LevelService.cs
+│   │   │   ├── 🟩 StudentService.cs
 │   │   │   ├── ⬜ CourseService.cs
 │   │   │   ├── ⬜ CourseAccessService.cs
 │   │   │   ├── ⬜ SectionService.cs
@@ -228,7 +228,7 @@ LmsPlatform/
 │   │   │   ├── ⬜ NotificationService.cs
 │   │   │   ├── ⬜ DashboardService.cs
 │   │   │   └── ⬜ ProfileService.cs
-│   │   └── ⬜ DependencyInjection.cs
+│   │   └── 🟩 DependencyInjection.cs
 │   ├── ⬜ LmsPlatform.Infrastructure/
 │   │   ├── Persistence/
 │   │   │   ├── 🟩 AppDbContext.cs
@@ -257,7 +257,7 @@ LmsPlatform/
 │   │   │   │   └── 🟩 EmailOutboxConfiguration.cs
 │   │   │   └── Migrations/   # يولّدها EF Core
 │   │   ├── Services/
-│   │   │   ├── ⬜ JwtTokenService.cs
+│   │   │   ├── 🟩 JwtTokenService.cs
 │   │   │   ├── 🟩 DateTimeProvider.cs
 │   │   │   ├── ⬜ LocalFileStorage.cs
 │   │   │   ├── ⬜ SmtpEmailSender.cs
@@ -287,9 +287,9 @@ LmsPlatform/
 │   │   └── 🟩 DependencyInjection.cs
 │   └── ⬜ LmsPlatform.API/
 │       ├── Controllers/
-│       │   ├── ⬜ AuthController.cs   # /api/auth
-│       │   ├── ⬜ LevelsController.cs   # /api/levels
-│       │   ├── ⬜ StudentsController.cs   # /api/students
+│       │   ├── 🟩 AuthController.cs   # /api/auth
+│       │   ├── 🟩 LevelsController.cs   # /api/levels
+│       │   ├── 🟩 StudentsController.cs   # /api/students
 │       │   ├── ⬜ CoursesController.cs   # /api/courses
 │       │   ├── ⬜ SectionsController.cs   # /api/sections
 │       │   ├── ⬜ LessonsController.cs   # /api/lessons
@@ -313,11 +313,11 @@ LmsPlatform/
 │       ├── Middleware/
 │       │   └── 🟩 ExceptionHandlingMiddleware.cs
 │       ├── Services/
-│       │   └── ⬜ CurrentUser.cs
+│       │   └── 🟩 CurrentUser.cs
 │       ├── Extensions/
-│       │   ├── ⬜ JwtExtensions.cs   # JWT + SignalR access_token
+│       │   ├── 🟩 JwtExtensions.cs   # JWT + SignalR access_token
 │       │   ├── ⬜ RateLimitingExtensions.cs
-│       │   ├── ⬜ SwaggerExtensions.cs
+│       │   ├── 🟩 SwaggerExtensions.cs
 │       │   └── ⬜ WebApplicationExtensions.cs   # migrate + seed + static files + fallback
 │       ├── wwwroot/   # build الـ Angular + uploads/ العام
 │       ├── App_Data/   # ملفات خاصة + logs (لا تُرفع على Git)
@@ -343,7 +343,7 @@ LmsPlatform/
 ## 2) مراحل تنفيذ الباك إند
 
 - 🟩 **1. الأساس** — الـ Solution والطبقات، Entities، `AppDbContext` والـ Configurations، أول Migration، Seed للمدرس والمستويات
-- ⬜ **2. المصادقة والطلاب** — Auth (JWT + Refresh)، Levels، Students _(جارية: تم ErrorCodes والـ Exceptions والـ Middleware)_
+- 🟩 **2. المصادقة والطلاب** — Auth (JWT + Refresh)، Levels، Students _(مكتملة؛ مؤجّل: Rate Limiting للمرحلة 8، إيميل الترحيب للمرحلة 7)_
 - ⬜ **3. الكورسات** — Courses، Sections، Lessons، رفع الملفات، كود الدخول، Explore والانضمام بالكود
 - ⬜ **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء
 - ⬜ **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews
@@ -789,46 +789,46 @@ app.MapFallbackToFile("index.html");
 - 🟩 `SaveChangesAsync(ct)`
 - ⬜ `BeginTransactionAsync(ct)` للعمليات الحساسة (الانضمام، تسليم الكويز، استلام الشهادة)
 
-#### ⬜ `ICurrentUser` — API/Services
+#### 🟩 `ICurrentUser` — API/Services
 
-- ⬜ `UserId` و`Role` و`IsAuthenticated` من الـ JWT Claims
-- ⬜ `IsTeacher` / `IsStudent`
+- 🟩 `UserId` و`Role` و`IsAuthenticated` من الـ JWT Claims
+- 🟩 `IsTeacher` / `IsStudent`
 
 #### 🟩 `IDateTimeProvider` — Infrastructure
 
 - 🟩 `UtcNow` (لتسهيل الاختبارات)
 
-#### ⬜ `ITokenService` — Infrastructure
+#### 🟩 `ITokenService` — Infrastructure
 
-- ⬜ `CreateAccessToken(User)`
-- ⬜ `GenerateRefreshToken()`
-- ⬜ `Hash(token)`
+- 🟩 `CreateAccessToken(User)`
+- 🟩 `GenerateRefreshToken()`
+- 🟩 `Hash(token)`
 
-#### ⬜ `IAuthService` — Application
+#### 🟩 `IAuthService` — Application
 
-- ⬜ `LoginAsync(LoginRequest, ip)` (يفحص التعطيل والقفل المؤقت ويحدّث `LastLoginAt`)
-- ⬜ `RefreshAsync(refreshToken, ip)` (Rotation)
-- ⬜ `LogoutAsync(refreshToken)`
-- ⬜ `GetMeAsync()`
-- ⬜ `ChangePasswordAsync(request)` (يصفّر `MustChangePassword` ويسحب باقي الجلسات)
+- 🟩 `LoginAsync(LoginRequest, ip)` (يفحص التعطيل والقفل المؤقت ويحدّث `LastLoginAt`)
+- 🟩 `RefreshAsync(refreshToken, ip)` (Rotation)
+- 🟩 `LogoutAsync(refreshToken)`
+- 🟩 `GetMeAsync()`
+- 🟩 `ChangePasswordAsync(request)` (يصفّر `MustChangePassword` ويسحب باقي الجلسات)
 
-#### ⬜ `ILevelService` — Application
+#### 🟩 `ILevelService` — Application
 
-- ⬜ `GetAllAsync()`
-- ⬜ `CreateAsync(request)`
-- ⬜ `UpdateAsync(id, request)`
-- ⬜ `DeleteAsync(id)` (يرمي `LEVEL_IN_USE`)
+- 🟩 `GetAllAsync()`
+- 🟩 `CreateAsync(request)`
+- 🟩 `UpdateAsync(id, request)`
+- 🟩 `DeleteAsync(id)` (يرمي `LEVEL_IN_USE`)
 
-#### ⬜ `IStudentService` — Application
+#### 🟩 `IStudentService` — Application
 
-- ⬜ `SearchAsync(StudentFilter)`
-- ⬜ `CreateAsync(request)` (يفحص `USERNAME_TAKEN` ويرسل ترحيب اختياري)
-- ⬜ `GetDetailsAsync(id)` (كورسات + تقدّم + نتائج + شهادات)
-- ⬜ `UpdateAsync(id, request)`
-- ⬜ `ChangeLevelAsync(id, levelId)`
-- ⬜ `SetStatusAsync(id, isActive)` (يسحب الـ Refresh Tokens عند التعطيل)
-- ⬜ `ResetPasswordAsync(id, newPassword)`
-- ⬜ `SoftDeleteAsync(id)`
+- 🟩 `SearchAsync(StudentFilter)`
+- 🟩 `CreateAsync(request)` (يفحص `USERNAME_TAKEN` ويرسل ترحيب اختياري) _(الترحيب بالإيميل مؤجّل للمرحلة 7)_
+- 🟩 `GetDetailsAsync(id)` (كورسات + تقدّم + نتائج + شهادات)
+- 🟩 `UpdateAsync(id, request)`
+- 🟩 `ChangeLevelAsync(id, levelId)`
+- 🟩 `SetStatusAsync(id, isActive)` (يسحب الـ Refresh Tokens عند التعطيل)
+- 🟩 `ResetPasswordAsync(id, newPassword)`
+- 🟩 `SoftDeleteAsync(id)`
 
 #### ⬜ `ICourseService` — Application
 
@@ -999,11 +999,11 @@ app.MapFallbackToFile("index.html");
 
 ### الحسابات والمستويات
 
-- ⬜ لا يوجد Endpoint للتسجيل الذاتي. حسابات الطلاب يُنشئها المدرس فقط.
-- ⬜ الطالب لا يُنشأ بدون `LevelId` و`Email` واسم مستخدم فريد.
-- ⬜ الحساب المعطّل (`IsActive = false`) لا يستطيع تسجيل الدخول وتُسحب Refresh Tokens الخاصة به.
+- 🟩 لا يوجد Endpoint للتسجيل الذاتي. حسابات الطلاب يُنشئها المدرس فقط.
+- 🟩 الطالب لا يُنشأ بدون `LevelId` و`Email` واسم مستخدم فريد.
+- 🟩 الحساب المعطّل (`IsActive = false`) لا يستطيع تسجيل الدخول وتُسحب Refresh Tokens الخاصة به.
 - ⬜ عند تغيير مستوى طالب: يرى كورسات المستوى الجديد في Explore، وتبقى كورساته المسجَّل فيها متاحة في My Courses.
-- ⬜ لا يُحذف مستوى مرتبط بطلاب أو كورسات (يُعطَّل بدلًا من ذلك).
+- 🟩 لا يُحذف مستوى مرتبط بطلاب أو كورسات (يُعطَّل بدلًا من ذلك).
 
 ### الكورسات والتسجيل
 
@@ -1071,33 +1071,33 @@ app.MapFallbackToFile("index.html");
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `POST` | `/api/auth/login` | عام | body: `userName, password` ← `accessToken, refreshToken, expiresAt, user{id, fullName, role, levelId, mustChangePassword}` |
-| ⬜ | `POST` | `/api/auth/refresh` | عام | body: `refreshToken` ← توكن جديد (Rotation) |
-| ⬜ | `POST` | `/api/auth/logout` | أي مستخدم | سحب الـ Refresh Token الحالي |
-| ⬜ | `GET` | `/api/auth/me` | أي مستخدم | بيانات المستخدم الحالي |
-| ⬜ | `POST` | `/api/auth/change-password` | أي مستخدم | body: `currentPassword, newPassword` وتُصفّر `MustChangePassword` |
+| 🟩 | `POST` | `/api/auth/login` | عام | body: `userName, password` ← `accessToken, refreshToken, expiresAt, user{id, fullName, role, levelId, mustChangePassword}` |
+| 🟩 | `POST` | `/api/auth/refresh` | عام | body: `refreshToken` ← توكن جديد (Rotation) |
+| 🟩 | `POST` | `/api/auth/logout` | أي مستخدم | سحب الـ Refresh Token الحالي |
+| 🟩 | `GET` | `/api/auth/me` | أي مستخدم | بيانات المستخدم الحالي |
+| 🟩 | `POST` | `/api/auth/change-password` | أي مستخدم | body: `currentPassword, newPassword` وتُصفّر `MustChangePassword` |
 
 ### 9.2 المستويات Levels
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/levels` | أي مستخدم | قائمة المستويات النشطة |
-| ⬜ | `POST` | `/api/levels` | المدرس | body: `name, sortOrder` |
-| ⬜ | `PUT` | `/api/levels/{id}` | المدرس | تعديل الاسم أو الترتيب أو التفعيل |
-| ⬜ | `DELETE` | `/api/levels/{id}` | المدرس | يُرفض إن كان مرتبطًا بطلاب أو كورسات |
+| 🟩 | `GET` | `/api/levels` | أي مستخدم | قائمة المستويات النشطة |
+| 🟩 | `POST` | `/api/levels` | المدرس | body: `name, sortOrder` |
+| 🟩 | `PUT` | `/api/levels/{id}` | المدرس | تعديل الاسم أو الترتيب أو التفعيل |
+| 🟩 | `DELETE` | `/api/levels/{id}` | المدرس | يُرفض إن كان مرتبطًا بطلاب أو كورسات |
 
 ### 9.3 إدارة الطلاب Students
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/students` | المدرس | query: `search, levelId, isActive, page, pageSize` ← قائمة بالصفحات |
-| ⬜ | `POST` | `/api/students` | المدرس | body: `fullName, userName, email, phone?, password, levelId, sendWelcomeEmail` |
-| ⬜ | `GET` | `/api/students/{id}` | المدرس | بيانات الطالب + كورساته وتقدّمه + نتائج الاختبارات + شهاداته |
-| ⬜ | `PUT` | `/api/students/{id}` | المدرس | تعديل الاسم والإيميل والهاتف |
-| ⬜ | `PATCH` | `/api/students/{id}/level` | المدرس | body: `levelId` |
-| ⬜ | `PATCH` | `/api/students/{id}/status` | المدرس | body: `isActive` (تعطيل/تفعيل) |
-| ⬜ | `POST` | `/api/students/{id}/reset-password` | المدرس | body: `newPassword` وتُفعّل `MustChangePassword` |
-| ⬜ | `DELETE` | `/api/students/{id}` | المدرس | Soft Delete |
+| 🟩 | `GET` | `/api/students` | المدرس | query: `search, levelId, isActive, page, pageSize` ← قائمة بالصفحات |
+| 🟩 | `POST` | `/api/students` | المدرس | body: `fullName, userName, email, phone?, password, levelId, sendWelcomeEmail` |
+| 🟩 | `GET` | `/api/students/{id}` | المدرس | بيانات الطالب + كورساته وتقدّمه + نتائج الاختبارات + شهاداته |
+| 🟩 | `PUT` | `/api/students/{id}` | المدرس | تعديل الاسم والإيميل والهاتف |
+| 🟩 | `PATCH` | `/api/students/{id}/level` | المدرس | body: `levelId` |
+| 🟩 | `PATCH` | `/api/students/{id}/status` | المدرس | body: `isActive` (تعطيل/تفعيل) |
+| 🟩 | `POST` | `/api/students/{id}/reset-password` | المدرس | body: `newPassword` وتُفعّل `MustChangePassword` |
+| 🟩 | `DELETE` | `/api/students/{id}` | المدرس | Soft Delete |
 
 ### 9.4 الكورسات (المدرس) Courses
 
@@ -1354,13 +1354,13 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 
 |  | الكيان / الحقل | القاعدة |
 |---|---|---|
-| ⬜ | الطالب: `fullName` | مطلوب، من 2 إلى 150 حرفًا |
-| ⬜ | الطالب: `userName` | مطلوب، 3–50، حروف إنجليزية وأرقام و`. _ -` فقط، فريد (غير حساس لحالة الأحرف)، يُخزَّن lower-case |
-| ⬜ | الطالب: `email` | مطلوب، صيغة صحيحة، حتى 256 |
-| ⬜ | الطالب: `phone` | اختياري، أرقام و`+` فقط، من 7 إلى 20 |
-| ⬜ | `password` | 8 أحرف على الأقل، تحتوي حرفًا ورقمًا، حتى 64 |
-| ⬜ | `levelId` | يجب أن يكون موجودًا ونشطًا |
-| ⬜ | المستوى: `name` | مطلوب، حتى 100، فريد |
+| 🟩 | الطالب: `fullName` | مطلوب، من 2 إلى 150 حرفًا |
+| 🟩 | الطالب: `userName` | مطلوب، 3–50، حروف إنجليزية وأرقام و`. _ -` فقط، فريد (غير حساس لحالة الأحرف)، يُخزَّن lower-case |
+| 🟩 | الطالب: `email` | مطلوب، صيغة صحيحة، حتى 256 |
+| 🟩 | الطالب: `phone` | اختياري، أرقام و`+` فقط، من 7 إلى 20 |
+| 🟩 | `password` | 8 أحرف على الأقل، تحتوي حرفًا ورقمًا، حتى 64 |
+| 🟩 | `levelId` | يجب أن يكون موجودًا ونشطًا |
+| 🟩 | المستوى: `name` | مطلوب، حتى 100، فريد |
 | ⬜ | الكورس: `title` | مطلوب، 3–200 |
 | ⬜ | الكورس: `shortDescription` | حتى 500 |
 | ⬜ | القسم / الدرس: `title` | مطلوب، حتى 200 |
@@ -1441,8 +1441,8 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 
 |  | المجال | الإجراء |
 |---|---|---|
-| ⬜ | كلمات المرور | تخزين Hash بـ `PasswordHasher` (PBKDF2)، حد أدنى 8 أحرف، إجبار تغييرها في أول دخول، إعادة التعيين من المدرس فقط. |
-| ⬜ | الجلسات | Access Token قصير (15–30 دقيقة) + Refresh Token بـ Rotation يُخزَّن Hash منه، وسحبها عند التعطيل أو تغيير كلمة المرور. |
+| 🟩 | كلمات المرور | تخزين Hash بـ `PasswordHasher` (PBKDF2)، حد أدنى 8 أحرف، إجبار تغييرها في أول دخول، إعادة التعيين من المدرس فقط. |
+| 🟩 | الجلسات | Access Token قصير (15–30 دقيقة) + Refresh Token بـ Rotation يُخزَّن Hash منه، وسحبها عند التعطيل أو تغيير كلمة المرور. |
 | ⬜ | محاولات الدخول | قفل مؤقت بعد 5 محاولات فاشلة + `Rate Limiting` على `/auth/login`. |
 | ⬜ | كود الكورس | 8 أحرف عشوائية (`RandomNumberGenerator`)، حد 5 محاولات خاطئة/10 دقائق لكل طالب + `Rate Limiting` على مسارات الانضمام، لا يظهر في أي رد للطالب، ولا يُسجَّل كاملًا في السجلات. |
 | ⬜ | التقييم المجهول | السيرفر لا يُرجع اسم الطالب أو معرّفه للمدرس لو `isAnonymous`، ولا يمكن استنتاجه من أي Endpoint آخر في نفس الرد. |

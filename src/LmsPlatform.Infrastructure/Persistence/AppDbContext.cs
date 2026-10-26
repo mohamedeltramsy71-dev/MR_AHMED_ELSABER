@@ -58,8 +58,10 @@ public class AppDbContext : DbContext, IAppDbContext
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
-        // كل الـ DateTime تُخزَّن datetime2
-        configurationBuilder.Properties<DateTime>().HaveColumnType("datetime2");
+        // كل الـ DateTime تُخزَّن datetime2 وتُقرأ UTC
+        configurationBuilder.Properties<DateTime>()
+            .HaveColumnType("datetime2")
+            .HaveConversion<UtcDateTimeConverter>();
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken ct = default)
