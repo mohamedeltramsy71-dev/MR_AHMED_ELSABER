@@ -13,6 +13,7 @@ public static class DependencyInjection
         services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
 
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<ILevelService, LevelService>();
 
         return services;
     }
