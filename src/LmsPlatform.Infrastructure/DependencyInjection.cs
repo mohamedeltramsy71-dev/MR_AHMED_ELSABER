@@ -18,9 +18,11 @@ public static class DependencyInjection
         services.Configure<AppOptions>(config.GetSection(AppOptions.SectionName));
         services.Configure<CourseCodeOptions>(config.GetSection(CourseCodeOptions.SectionName));
         services.Configure<SeedOptions>(config.GetSection(SeedOptions.SectionName));
+        services.Configure<VideoOptions>(config.GetSection(VideoOptions.SectionName));
 
         services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
         services.AddSingleton<ITokenService, JwtTokenService>();
+        services.AddSingleton<IFileStorage, LocalFileStorage>();
 
         services.AddDbContext<AppDbContext>(o =>
             o.UseSqlServer(config.GetConnectionString("Default"),

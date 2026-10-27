@@ -1,13 +1,21 @@
 ﻿using FluentValidation;
 using LmsPlatform.Application.DTOs.Courses;
+using LmsPlatform.Application.Options;
 using LmsPlatform.Domain.Enums;
+using Microsoft.Extensions.Options;
 
 namespace LmsPlatform.Application.Validators;
 
 public class UpsertLessonRequestValidator : AbstractValidator<UpsertLessonRequest>
 {
-    public UpsertLessonRequestValidator()
+    private readonly string[] _allowedHosts;
+
+    public UpsertLessonRequestValidator(IOptions<VideoOptions> video)
     {
+        _allowedHosts = video.Value.AllowedHosts is { Length: > 0 }
+            ? video.Value.AllowedHosts
+            : VideoOptions.DefaultHosts;
+
         RuleFor(x => x.Title).NotEmpty().WithMessage("عنوان الدرس مطلوب")
             .MaximumLength(200).WithMessage("العنوان 200 حرف كحد أقصى");
 
@@ -21,7 +29,7 @@ public class UpsertLessonRequestValidator : AbstractValidator<UpsertLessonReques
             RuleFor(x => x.ContentUrl).Cascade(CascadeMode.Stop)
                 .NotEmpty().WithMessage("رابط الفيديو مطلوب")
                 .MaximumLength(500).WithMessage("الرابط طويل جدًا")
-                .Must(IsHttpsUrl).WithMessage("الرابط يجب أن يكون https صحيحًا");
+                .Must(IsAllowedVideoUrl).WithMessage("رابط الفيديو غير مسموح، استخدم رابط التضمين من Bunny Stream");
         });
 
         When(x => x.LessonType == LessonType.Text, () =>
@@ -32,6 +40,12 @@ public class UpsertLessonRequestValidator : AbstractValidator<UpsertLessonReques
         // Pdf: الملف يُرفع بعد إنشاء الدرس عبر POST /api/lessons/{id}/file
     }
 
-    private static bool IsHttpsUrl(string? url)
-        => Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps;
+    // https فقط، والمضيف يطابق القائمة المعتمدة تمامًا (يمنع خدعة مثل host.evil.com)
+    private bool IsAllowedVideoUrl(string? url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var u) || u.Scheme != Uri.UriSchemeHttps)
+            return false;
+
+        return _allowedHosts.Contains(u.Host, StringComparer.OrdinalIgnoreCase);
+    }
 }
