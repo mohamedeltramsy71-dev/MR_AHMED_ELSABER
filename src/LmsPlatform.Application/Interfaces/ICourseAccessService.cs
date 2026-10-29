@@ -1,4 +1,5 @@
 ﻿using LmsPlatform.Application.DTOs.Courses;
+using LmsPlatform.Application.DTOs.StudentCourses;
 
 namespace LmsPlatform.Application.Interfaces;
 
@@ -10,5 +11,6 @@ public interface ICourseAccessService
     /// تجديد كود الكورس (للمدرس صاحب الكورس)
     Task<AccessCodeDto> RegenerateAsync(int courseId, CancellationToken ct = default);
 
-    // JoinAsync يُضاف مع تجربة الطالب (دفعة 5)
+    /// انضمام الطالب الحالي بالكود. courseId = null يعني من خانة "انضم بكود"
+    Task<EnrollResultDto> JoinAsync(int? courseId, string accessCode, CancellationToken ct = default);
 }
