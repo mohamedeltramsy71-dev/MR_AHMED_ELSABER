@@ -21,6 +21,8 @@ public static class DependencyInjection
         services.AddScoped<ISectionService, SectionService>();
         services.AddScoped<ILessonService, LessonService>();
         services.AddScoped<IEnrollmentService, EnrollmentService>();
+        services.AddScoped<IProgressService, ProgressService>();
+        services.AddScoped<ILearningService, LearningService>();
 
         return services;
     }

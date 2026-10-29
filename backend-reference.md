@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المرحلة 1 (الأساس) والمرحلة 2 (المصادقة والطلاب) مكتملة، والجاي المرحلة 3 (الكورسات).
+> **آخر تحديث: 2026-10-27** — المرحلتان 1 و2 مكتملتان، والمرحلة 3 (الكورسات) شبه مكتملة، والمرحلة 4 (التعلّم والتقدّم) جارية.
 
 ## طريقة الاستخدام
 
@@ -82,11 +82,11 @@ LmsPlatform/
 │   │   │   ├── 🟩 IAuthService.cs
 │   │   │   ├── 🟩 ILevelService.cs
 │   │   │   ├── 🟩 IStudentService.cs
-│   │   │   ├── ⬜ ICourseService.cs
-│   │   │   ├── ⬜ ICourseAccessService.cs
-│   │   │   ├── ⬜ ISectionService.cs
-│   │   │   ├── ⬜ ILessonService.cs
-│   │   │   ├── ⬜ IEnrollmentService.cs
+│   │   │   ├── 🟩 ICourseService.cs
+│   │   │   ├── 🟩 ICourseAccessService.cs
+│   │   │   ├── 🟩 ISectionService.cs
+│   │   │   ├── 🟩 ILessonService.cs
+│   │   │   ├── 🟩 IEnrollmentService.cs
 │   │   │   ├── ⬜ IProgressService.cs
 │   │   │   ├── ⬜ IQuizService.cs
 │   │   │   ├── ⬜ IQuizAttemptService.cs
@@ -101,7 +101,7 @@ LmsPlatform/
 │   │   │   ├── ⬜ IEmailSender.cs
 │   │   │   ├── ⬜ IEmailQueue.cs
 │   │   │   ├── ⬜ IEmailTemplateRenderer.cs
-│   │   │   ├── ⬜ IFileStorage.cs
+│   │   │   ├── 🟩 IFileStorage.cs
 │   │   │   ├── ⬜ IDashboardService.cs
 │   │   │   └── ⬜ IProfileService.cs
 │   │   ├── DTOs/
@@ -124,25 +124,25 @@ LmsPlatform/
 │   │   │   │   ├── 🟩 SetStatusRequest.cs
 │   │   │   │   └── 🟩 ResetPasswordRequest.cs
 │   │   │   ├── Courses/
-│   │   │   │   ├── ⬜ CourseFilter.cs
-│   │   │   │   ├── ⬜ CourseListItemDto.cs
-│   │   │   │   ├── ⬜ CourseDetailsDto.cs
-│   │   │   │   ├── ⬜ CreateCourseRequest.cs
-│   │   │   │   ├── ⬜ UpdateCourseRequest.cs
-│   │   │   │   ├── ⬜ CourseSettingsRequest.cs
-│   │   │   │   ├── ⬜ AccessCodeDto.cs
-│   │   │   │   ├── ⬜ CourseStudentDto.cs
-│   │   │   │   ├── ⬜ SectionDto.cs
-│   │   │   │   ├── ⬜ UpsertSectionRequest.cs
-│   │   │   │   ├── ⬜ LessonDto.cs
-│   │   │   │   ├── ⬜ UpsertLessonRequest.cs
-│   │   │   │   └── ⬜ ReorderItem.cs
+│   │   │   │   ├── 🟩 CourseFilter.cs
+│   │   │   │   ├── 🟩 CourseListItemDto.cs
+│   │   │   │   ├── 🟩 CourseDetailsDto.cs
+│   │   │   │   ├── 🟩 CreateCourseRequest.cs
+│   │   │   │   ├── 🟩 UpdateCourseRequest.cs
+│   │   │   │   ├── 🟩 CourseSettingsRequest.cs
+│   │   │   │   ├── 🟩 AccessCodeDto.cs
+│   │   │   │   ├── 🟩 CourseStudentDto.cs
+│   │   │   │   ├── 🟩 SectionDto.cs
+│   │   │   │   ├── 🟩 UpsertSectionRequest.cs
+│   │   │   │   ├── 🟩 LessonDto.cs
+│   │   │   │   ├── 🟩 UpsertLessonRequest.cs
+│   │   │   │   └── 🟩 ReorderItem.cs
 │   │   │   ├── StudentCourses/
-│   │   │   │   ├── ⬜ ExploreItemDto.cs
-│   │   │   │   ├── ⬜ StudentCourseDetailsDto.cs
-│   │   │   │   ├── ⬜ JoinCourseRequest.cs
-│   │   │   │   ├── ⬜ EnrollResultDto.cs
-│   │   │   │   ├── ⬜ MyCourseDto.cs
+│   │   │   │   ├── 🟩 ExploreItemDto.cs
+│   │   │   │   ├── 🟩 StudentCourseDetailsDto.cs
+│   │   │   │   ├── 🟩 JoinCourseRequest.cs
+│   │   │   │   ├── 🟩 EnrollResultDto.cs
+│   │   │   │   ├── 🟩 MyCourseDto.cs
 │   │   │   │   ├── ⬜ LearnDto.cs
 │   │   │   │   ├── ⬜ LessonCompleteResultDto.cs
 │   │   │   │   ├── ⬜ UpdatePositionRequest.cs
@@ -196,11 +196,11 @@ LmsPlatform/
 │   │   │   ├── 🟩 CreateStudentRequestValidator.cs
 │   │   │   ├── 🟩 UpdateStudentRequestValidator.cs
 │   │   │   ├── 🟩 ResetPasswordRequestValidator.cs
-│   │   │   ├── ⬜ CreateCourseRequestValidator.cs
-│   │   │   ├── ⬜ UpdateCourseRequestValidator.cs
-│   │   │   ├── ⬜ UpsertSectionRequestValidator.cs
-│   │   │   ├── ⬜ UpsertLessonRequestValidator.cs
-│   │   │   ├── ⬜ JoinCourseRequestValidator.cs
+│   │   │   ├── 🟩 CreateCourseRequestValidator.cs
+│   │   │   ├── 🟩 UpdateCourseRequestValidator.cs
+│   │   │   ├── 🟩 UpsertSectionRequestValidator.cs
+│   │   │   ├── 🟩 UpsertLessonRequestValidator.cs
+│   │   │   ├── 🟩 JoinCourseRequestValidator.cs
 │   │   │   ├── ⬜ UpsertQuizRequestValidator.cs
 │   │   │   ├── ⬜ UpsertQuestionRequestValidator.cs
 │   │   │   ├── ⬜ SubmitAttemptRequestValidator.cs
@@ -213,11 +213,11 @@ LmsPlatform/
 │   │   │   ├── 🟩 AuthService.cs
 │   │   │   ├── 🟩 LevelService.cs
 │   │   │   ├── 🟩 StudentService.cs
-│   │   │   ├── ⬜ CourseService.cs
-│   │   │   ├── ⬜ CourseAccessService.cs
-│   │   │   ├── ⬜ SectionService.cs
-│   │   │   ├── ⬜ LessonService.cs
-│   │   │   ├── ⬜ EnrollmentService.cs
+│   │   │   ├── 🟩 CourseService.cs
+│   │   │   ├── 🟩 CourseAccessService.cs
+│   │   │   ├── 🟩 SectionService.cs
+│   │   │   ├── 🟩 LessonService.cs
+│   │   │   ├── 🟩 EnrollmentService.cs
 │   │   │   ├── ⬜ ProgressService.cs
 │   │   │   ├── ⬜ QuizService.cs
 │   │   │   ├── ⬜ QuizAttemptService.cs
@@ -259,7 +259,7 @@ LmsPlatform/
 │   │   ├── Services/
 │   │   │   ├── 🟩 JwtTokenService.cs
 │   │   │   ├── 🟩 DateTimeProvider.cs
-│   │   │   ├── ⬜ LocalFileStorage.cs
+│   │   │   ├── 🟩 LocalFileStorage.cs
 │   │   │   ├── ⬜ SmtpEmailSender.cs
 │   │   │   ├── ⬜ EmailQueue.cs
 │   │   │   ├── ⬜ EmailTemplateRenderer.cs
@@ -290,12 +290,12 @@ LmsPlatform/
 │       │   ├── 🟩 AuthController.cs   # /api/auth
 │       │   ├── 🟩 LevelsController.cs   # /api/levels
 │       │   ├── 🟩 StudentsController.cs   # /api/students
-│       │   ├── ⬜ CoursesController.cs   # /api/courses
-│       │   ├── ⬜ SectionsController.cs   # /api/sections
-│       │   ├── ⬜ LessonsController.cs   # /api/lessons
+│       │   ├── 🟩 CoursesController.cs   # /api/courses
+│       │   ├── 🟩 SectionsController.cs   # /api/sections
+│       │   ├── 🟩 LessonsController.cs   # /api/lessons
 │       │   ├── ⬜ QuizzesController.cs   # /api/quizzes
 │       │   ├── ⬜ QuestionsController.cs   # /api/questions
-│       │   ├── ⬜ StudentCoursesController.cs   # /api/student/courses + lessons
+│       │   ├── 🟩 StudentCoursesController.cs   # /api/student/courses + lessons
 │       │   ├── ⬜ StudentQuizzesController.cs   # /api/student/quizzes + attempts
 │       │   ├── ⬜ CertificatesController.cs   # /api/student|teacher/certificates + verify
 │       │   ├── ⬜ NotesController.cs   # /api/student|teacher/notes
@@ -329,7 +329,7 @@ LmsPlatform/
     ├── ⬜ LmsPlatform.Tests.Unit/
     │   ├── ⬜ ProgressCalculationTests.cs
     │   ├── ⬜ QuizGradingTests.cs
-    │   ├── ⬜ CourseCodeTests.cs
+    │   ├── 🟩 CourseCodeTests.cs
     │   ├── ⬜ CertificateEligibilityTests.cs
     │   └── ⬜ EmailThrottleTests.cs
     └── ⬜ LmsPlatform.Tests.Integration/
@@ -344,8 +344,8 @@ LmsPlatform/
 
 - 🟩 **1. الأساس** — الـ Solution والطبقات، Entities، `AppDbContext` والـ Configurations، أول Migration، Seed للمدرس والمستويات
 - 🟩 **2. المصادقة والطلاب** — Auth (JWT + Refresh)، Levels، Students _(مكتملة؛ مؤجّل: Rate Limiting للمرحلة 8، إيميل الترحيب للمرحلة 7)_
-- ⬜ **3. الكورسات** — Courses، Sections، Lessons، رفع الملفات، كود الدخول، Explore والانضمام بالكود
-- ⬜ **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء
+- ⬜ **3. الكورسات** — Courses، Sections، Lessons، رفع الملفات، كود الدخول، Explore والانضمام بالكود _(جارية: اكتمل الكود والـ CRUD والرفع وتجربة الطالب؛ الباقي: تجربة alreadyEnrolled وLEVEL_MISMATCH وإلغاء النشر، إشعار المدرس (مرحلة 6/7)، روابط Bunny الموقّعة)_
+- ⬜ **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء _(جارية: ProgressRules وProgressService وLearningService واختبارات الوحدة)_
 - ⬜ **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews
 - ⬜ **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات
 - ⬜ **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes
@@ -357,7 +357,7 @@ LmsPlatform/
 - 🟩 **الاعتماديات:** `Domain` بلا اعتماديات ← `Application` يعتمد على `Domain` فقط (يستخدم `IAppDbContext` بدل الاعتماد على Infrastructure) ← `Infrastructure` و`API` يعتمدان على `Application`.
 - 🟩 **لا Repositories:** الخدمات تستعلم عن `IAppDbContext` مباشرة (`AsNoTracking` للقراءة، و`Select` إلى DTO) لتبسيط الكود وتخفيف الذاكرة (512 MB).
 - ⬜ **الـ Push اللحظي:** الخدمات تنادي `IRealtimeNotifier` (واجهة في Application) وتنفيذها `SignalRRealtimeNotifier` في طبقة API لأنه يحتاج `IHubContext<AppHub>`.
-- ⬜ **القفل المؤقت** لمحاولات الدخول الخاطئة ومحاولات كود الكورس يُخزَّن في `IMemoryCache` (لا يوجد جدول له)، فيُصفَّر عند Recycle؛ لذلك يوجد أيضًا `Rate Limiting` كحماية إضافية.
+- 🟩 **القفل المؤقت** لمحاولات الدخول الخاطئة ومحاولات كود الكورس يُخزَّن في `IMemoryCache` (لا يوجد جدول له)، فيُصفَّر عند Recycle؛ لذلك يوجد أيضًا `Rate Limiting` كحماية إضافية.
 - ⬜ **الإيميلات** لا تُرسل داخل الـ Request؛ تُكتب في `EmailOutbox` ثم `EmailOutboxWorker` يرسلها (حتى 5 محاولات).
 - ⬜ **الملفات الخاصة** (دروس PDF، مرفقات الشات، المذكرات، الشهادات) تُحفظ في `App_Data/private` وتُقدَّم فقط عبر Endpoints تتحقق من الصلاحية والملكية.
 - 🟩 **Soft Delete** عبر `IsDeleted` مع Global Query Filter على `Users` و`Courses`.
@@ -830,48 +830,48 @@ app.MapFallbackToFile("index.html");
 - 🟩 `ResetPasswordAsync(id, newPassword)`
 - 🟩 `SoftDeleteAsync(id)`
 
-#### ⬜ `ICourseService` — Application
+#### 🟩 `ICourseService` — Application
 
-- ⬜ `SearchAsync(CourseFilter)`
-- ⬜ `CreateAsync(request)` (يولّد `AccessCode`)
-- ⬜ `GetAsync(id)`
-- ⬜ `UpdateAsync(id, request)`
-- ⬜ `DeleteAsync(id)` (Soft)
-- ⬜ `SetThumbnailAsync(id, file)`
-- ⬜ `PublishAsync(id)` (يتطلب درسًا واحدًا على الأقل)
-- ⬜ `UnpublishAsync(id)`
-- ⬜ `UpdateSettingsAsync(id, request)`
-- ⬜ `GetStudentsAsync(id)`
+- 🟩 `SearchAsync(CourseFilter)`
+- 🟩 `CreateAsync(request)` (يولّد `AccessCode`)
+- 🟩 `GetAsync(id)`
+- 🟩 `UpdateAsync(id, request)`
+- 🟩 `DeleteAsync(id)` (Soft)
+- 🟩 `SetThumbnailAsync(id, file)`
+- 🟩 `PublishAsync(id)` (يتطلب درسًا واحدًا على الأقل)
+- 🟩 `UnpublishAsync(id)`
+- 🟩 `UpdateSettingsAsync(id, request)`
+- 🟩 `GetStudentsAsync(id)`
 
-#### ⬜ `ICourseAccessService` — Application
+#### 🟩 `ICourseAccessService` — Application
 
-- ⬜ `GenerateUniqueCodeAsync()` (8 أحرف، `RandomNumberGenerator`)
-- ⬜ `Normalize(code)` (trim + upper + إزالة `-` والمسافات)
-- ⬜ `RegenerateAsync(courseId)`
-- ⬜ `JoinAsync(studentId, courseId?, code)` (الكورس منشور ← مستوى الطالب ← الكود ← ينشئ Enrollment ← إشعار المدرس)
-- ⬜ تتبّع المحاولات الخاطئة: 5 خلال 10 دقائق ← قفل (`IMemoryCache`)
+- 🟩 `GenerateUniqueCodeAsync()` (8 أحرف، `RandomNumberGenerator`)
+- 🟩 `Normalize(code)` (trim + upper + إزالة `-` والمسافات)
+- 🟩 `RegenerateAsync(courseId)`
+- 🟩 `JoinAsync(studentId, courseId?, code)` (الكورس منشور ← مستوى الطالب ← الكود ← ينشئ Enrollment ← إشعار المدرس)
+- 🟩 تتبّع المحاولات الخاطئة: 5 خلال 10 دقائق ← قفل (`IMemoryCache`)
 
-#### ⬜ `ISectionService` — Application
+#### 🟩 `ISectionService` — Application
 
-- ⬜ `CreateAsync(courseId, request)`
-- ⬜ `UpdateAsync(id, request)`
-- ⬜ `DeleteAsync(id)` (يصفّر `Quizzes.SectionId` أولًا)
-- ⬜ `ReorderAsync(courseId, items)`
+- 🟩 `CreateAsync(courseId, request)`
+- 🟩 `UpdateAsync(id, request)`
+- 🟩 `DeleteAsync(id)` (يصفّر `Quizzes.SectionId` أولًا)
+- 🟩 `ReorderAsync(courseId, items)`
 
 #### ⬜ `ILessonService` — Application
 
-- ⬜ `CreateAsync(sectionId, request)`
-- ⬜ `UpdateAsync(id, request)`
+- 🟩 `CreateAsync(sectionId, request)`
+- 🟩 `UpdateAsync(id, request)`
 - ⬜ `DeleteAsync(id)` (ثم إعادة حساب التقدّم)
-- ⬜ `ReorderAsync(sectionId, items)`
-- ⬜ `UploadFileAsync(id, file)`
-- ⬜ `GetFileAsync(id, forStudent)` (يتحقق من التسجيل)
+- 🟩 `ReorderAsync(sectionId, items)`
+- 🟩 `UploadFileAsync(id, file)`
+- 🟩 `GetFileAsync(id, forStudent)` (يتحقق من التسجيل)
 
 #### ⬜ `IEnrollmentService` — Application
 
-- ⬜ `ExploreAsync(studentId, search, page)` (مستوى الطالب + منشور فقط، بدون الكود)
-- ⬜ `GetCourseDetailsAsync(studentId, courseId)` (`LEVEL_MISMATCH`)
-- ⬜ `GetMyCoursesAsync(studentId)`
+- 🟩 `ExploreAsync(studentId, search, page)` (مستوى الطالب + منشور فقط، بدون الكود)
+- 🟩 `GetCourseDetailsAsync(studentId, courseId)` (`LEVEL_MISMATCH`)
+- 🟩 `GetMyCoursesAsync(studentId)`
 - ⬜ `GetLearnAsync(studentId, courseId)` (`NOT_ENROLLED`)
 - ⬜ `GetHomeAsync(studentId)`
 
@@ -1007,22 +1007,22 @@ app.MapFallbackToFile("index.html");
 
 ### الكورسات والتسجيل
 
-- ⬜ الكورس غير المنشور لا يظهر للطلاب مطلقًا، ولا يمكن التسجيل فيه.
-- ⬜ الطالب يرى ويسجّل فقط في الكورسات المنشورة التي يطابق `LevelId` الخاص بها مستواه. الفحص يتم **في السيرفر** وليس في الواجهة فقط.
+- 🟩 الكورس غير المنشور لا يظهر للطلاب مطلقًا، ولا يمكن التسجيل فيه.
+- 🟩 الطالب يرى ويسجّل فقط في الكورسات المنشورة التي يطابق `LevelId` الخاص بها مستواه. الفحص يتم **في السيرفر** وليس في الواجهة فقط.
 - ⬜ التسجيل مرة واحدة لكل (طالب، كورس)؛ التكرار يعيد التسجيل القائم.
 - ⬜ عند الانضمام بالكود ينشأ إشعار للمدرس (موقع + إيميل).
 - ⬜ تعديل كورس منشور مسموح، وعند حذف درس تُعاد حسابات نسب التقدّم لاحقًا.
 
 ### كود دخول الكورس
 
-- ⬜ عند إنشاء أي كورس يُولَّد له كود من **8 أحرف** عشوائية (أحرف كبيرة وأرقام بدون الرموز الملتبسة `0 O 1 I`) باستخدام `RandomNumberGenerator`، ويُتحقَّق من عدم تكراره. يُعرض بصيغة `XXXX-XXXX`.
-- ⬜ الكود **واحد لكل كورس** (وليس لكل طالب)، يسلّمه المدرس للطلاب (مباشرة أو عبر الشات). يراه المدرس فقط، ولا يظهر في أي رد للطالب.
-- ⬜ الطالب يكتب الكود **مرة واحدة فقط**؛ عند صحته ينشأ `Enrollment` ويُفتح له الكورس دائمًا بدون كود بعدها.
-- ⬜ تُنظَّف المدخلات (إزالة المسافات والشرطة وتحويل لأحرف كبيرة) قبل المقارنة.
+- 🟩 عند إنشاء أي كورس يُولَّد له كود من **8 أحرف** عشوائية (أحرف كبيرة وأرقام بدون الرموز الملتبسة `0 O 1 I`) باستخدام `RandomNumberGenerator`، ويُتحقَّق من عدم تكراره. يُعرض بصيغة `XXXX-XXXX`.
+- 🟩 الكود **واحد لكل كورس** (وليس لكل طالب)، يسلّمه المدرس للطلاب (مباشرة أو عبر الشات). يراه المدرس فقط، ولا يظهر في أي رد للطالب.
+- 🟩 الطالب يكتب الكود **مرة واحدة فقط**؛ عند صحته ينشأ `Enrollment` ويُفتح له الكورس دائمًا بدون كود بعدها.
+- 🟩 تُنظَّف المدخلات (إزالة المسافات والشرطة وتحويل لأحرف كبيرة) قبل المقارنة.
 - ⬜ الفحوصات بالترتيب: الكورس موجود ← منشور ← من مستوى الطالب (`LEVEL_MISMATCH`) ← الكود صحيح (`INVALID_ACCESS_CODE`). المدرس لا يمكنه الانضمام كطالب.
 - ⬜ لو الطالب مسجَّل بالفعل يُعاد التسجيل القائم (`alreadyEnrolled = true`) دون إشعار مكرر.
-- ⬜ **تجديد الكود** من المدرس يُبطل الكود القديم للمنضمين الجدد فقط، والطلاب المسجَّلون لا يتأثرون.
-- ⬜ حماية من التخمين: 5 محاولات خاطئة خلال 10 دقائق لنفس الطالب ← قفل 10 دقائق (`ACCESS_CODE_LOCKED`) + `Rate Limiting` على مسارات الانضمام، وتُسجَّل المحاولات الفاشلة.
+- 🟩 **تجديد الكود** من المدرس يُبطل الكود القديم للمنضمين الجدد فقط، والطلاب المسجَّلون لا يتأثرون.
+- 🟩 حماية من التخمين: 5 محاولات خاطئة خلال 10 دقائق لنفس الطالب ← قفل 10 دقائق (`ACCESS_CODE_LOCKED`) + `Rate Limiting` على مسارات الانضمام، وتُسجَّل المحاولات الفاشلة.
 
 ### التقييمات
 
@@ -1103,47 +1103,47 @@ app.MapFallbackToFile("index.html");
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/courses` | المدرس | query: `levelId, isPublished, search, page` ← كارت: عنوان، مستوى، عدد الدروس، عدد الطلاب، الحالة، متوسط التقييم، `accessCode` |
-| ⬜ | `POST` | `/api/courses` | المدرس | body: `title, levelId, shortDescription, description, certificateEnabled` |
-| ⬜ | `GET` | `/api/courses/{id}` | المدرس | الكورس كاملًا بأقسامه ودروسه وكويزاته + `accessCode` و`accessCodeUpdatedAt` و`reviewRequiredForCertificate` |
-| ⬜ | `PUT` | `/api/courses/{id}` | المدرس | تعديل البيانات الأساسية |
-| ⬜ | `DELETE` | `/api/courses/{id}` | المدرس | Soft Delete |
-| ⬜ | `POST` | `/api/courses/{id}/thumbnail` | المدرس | multipart: صورة الغلاف (jpg/png/webp، حد 2MB) |
-| ⬜ | `PATCH` | `/api/courses/{id}/publish` | المدرس | نشر (يتحقق من وجود درس واحد على الأقل) |
-| ⬜ | `PATCH` | `/api/courses/{id}/unpublish` | المدرس | إلغاء النشر |
-| ⬜ | `POST` | `/api/courses/{id}/access-code/regenerate` | المدرس | يولّد كودًا جديدًا ← `accessCode, accessCodeUpdatedAt`. القديم يتوقف للمنضمين الجدد فقط |
-| ⬜ | `PATCH` | `/api/courses/{id}/settings` | المدرس | body: `certificateEnabled, reviewRequiredForCertificate` |
-| ⬜ | `GET` | `/api/courses/{id}/students` | المدرس | المسجلون في الكورس + `progressPercent, completedAt, certificateStatus` |
+| 🟩 | `GET` | `/api/courses` | المدرس | query: `levelId, isPublished, search, page` ← كارت: عنوان، مستوى، عدد الدروس، عدد الطلاب، الحالة، متوسط التقييم، `accessCode` |
+| 🟩 | `POST` | `/api/courses` | المدرس | body: `title, levelId, shortDescription, description, certificateEnabled` |
+| 🟩 | `GET` | `/api/courses/{id}` | المدرس | الكورس كاملًا بأقسامه ودروسه وكويزاته + `accessCode` و`accessCodeUpdatedAt` و`reviewRequiredForCertificate` |
+| 🟩 | `PUT` | `/api/courses/{id}` | المدرس | تعديل البيانات الأساسية |
+| 🟩 | `DELETE` | `/api/courses/{id}` | المدرس | Soft Delete |
+| 🟩 | `POST` | `/api/courses/{id}/thumbnail` | المدرس | multipart: صورة الغلاف (jpg/png/webp، حد 2MB) |
+| 🟩 | `PATCH` | `/api/courses/{id}/publish` | المدرس | نشر (يتحقق من وجود درس واحد على الأقل) |
+| 🟩 | `PATCH` | `/api/courses/{id}/unpublish` | المدرس | إلغاء النشر |
+| 🟩 | `POST` | `/api/courses/{id}/access-code/regenerate` | المدرس | يولّد كودًا جديدًا ← `accessCode, accessCodeUpdatedAt`. القديم يتوقف للمنضمين الجدد فقط |
+| 🟩 | `PATCH` | `/api/courses/{id}/settings` | المدرس | body: `certificateEnabled, reviewRequiredForCertificate` |
+| 🟩 | `GET` | `/api/courses/{id}/students` | المدرس | المسجلون في الكورس + `progressPercent, completedAt, certificateStatus` |
 
 #### الأقسام والدروس
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `POST` | `/api/courses/{courseId}/sections` | المدرس | body: `title` |
-| ⬜ | `PUT` | `/api/sections/{id}` | المدرس | تعديل العنوان |
-| ⬜ | `DELETE` | `/api/sections/{id}` | المدرس | حذف القسم ودروسه |
-| ⬜ | `PUT` | `/api/courses/{courseId}/sections/reorder` | المدرس | body: `[{id, sortOrder}]` |
-| ⬜ | `POST` | `/api/sections/{sectionId}/lessons` | المدرس | body: `title, lessonType, contentUrl?, textContent?, durationSeconds?` |
-| ⬜ | `PUT` | `/api/lessons/{id}` | المدرس | تعديل الدرس |
-| ⬜ | `DELETE` | `/api/lessons/{id}` | المدرس |  |
-| ⬜ | `PUT` | `/api/sections/{sectionId}/lessons/reorder` | المدرس | body: `[{id, sortOrder}]` |
-| ⬜ | `POST` | `/api/lessons/{id}/file` | المدرس | multipart: رفع PDF للدرس (حد 20MB) |
-| ⬜ | `GET` | `/api/lessons/{id}/file` | المدرس | عرض/تحميل ملف الدرس للمعاينة |
+| 🟩 | `POST` | `/api/courses/{courseId}/sections` | المدرس | body: `title` |
+| 🟩 | `PUT` | `/api/sections/{id}` | المدرس | تعديل العنوان |
+| 🟩 | `DELETE` | `/api/sections/{id}` | المدرس | حذف القسم ودروسه |
+| 🟩 | `PUT` | `/api/courses/{courseId}/sections/reorder` | المدرس | body: `[{id, sortOrder}]` |
+| 🟩 | `POST` | `/api/sections/{sectionId}/lessons` | المدرس | body: `title, lessonType, contentUrl?, textContent?, durationSeconds?` |
+| 🟩 | `PUT` | `/api/lessons/{id}` | المدرس | تعديل الدرس |
+| 🟩 | `DELETE` | `/api/lessons/{id}` | المدرس |  |
+| 🟩 | `PUT` | `/api/sections/{sectionId}/lessons/reorder` | المدرس | body: `[{id, sortOrder}]` |
+| 🟩 | `POST` | `/api/lessons/{id}/file` | المدرس | multipart: رفع PDF للدرس (حد 20MB) |
+| 🟩 | `GET` | `/api/lessons/{id}/file` | المدرس | عرض/تحميل ملف الدرس للمعاينة |
 
 ### 9.5 تجربة الطالب Student
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/student/explore` | الطالب | query: `search, page` ← كورسات **مستوى الطالب** المنشورة فقط + `isEnrolled, progressPercent` |
-| ⬜ | `GET` | `/api/student/courses/{id}` | الطالب | تفاصيل الكورس وفهرس الأقسام والدروس (عناوين فقط). `403` إن لم يطابق المستوى |
-| ⬜ | `POST` | `/api/student/courses/{id}/enroll` | الطالب | body: `accessCode` ← الانضمام لهذا الكورس بالكود لأول مرة (+ إشعار المدرس) ← `enrollmentId, courseId, alreadyEnrolled`. أخطاء: `INVALID_ACCESS_CODE`, `LEVEL_MISMATCH`, `ACCESS_CODE_LOCKED` |
-| ⬜ | `POST` | `/api/student/courses/join` | الطالب | body: `accessCode` ← الانضمام بالكود فقط من حقل "انضم بكود" (يحدد السيرفر الكورس من الكود) |
-| ⬜ | `GET` | `/api/student/my-courses` | الطالب | الكورسات المسجَّل فيها مع التقدّم والحالة |
+| 🟩 | `GET` | `/api/student/explore` | الطالب | query: `search, page` ← كورسات **مستوى الطالب** المنشورة فقط + `isEnrolled, progressPercent` |
+| 🟩 | `GET` | `/api/student/courses/{id}` | الطالب | تفاصيل الكورس وفهرس الأقسام والدروس (عناوين فقط). `403` إن لم يطابق المستوى |
+| 🟩 | `POST` | `/api/student/courses/{id}/enroll` | الطالب | body: `accessCode` ← الانضمام لهذا الكورس بالكود لأول مرة (+ إشعار المدرس) ← `enrollmentId, courseId, alreadyEnrolled`. أخطاء: `INVALID_ACCESS_CODE`, `LEVEL_MISMATCH`, `ACCESS_CODE_LOCKED` |
+| 🟩 | `POST` | `/api/student/courses/join` | الطالب | body: `accessCode` ← الانضمام بالكود فقط من حقل "انضم بكود" (يحدد السيرفر الكورس من الكود) |
+| 🟩 | `GET` | `/api/student/my-courses` | الطالب | الكورسات المسجَّل فيها مع التقدّم والحالة |
 | ⬜ | `GET` | `/api/student/courses/{id}/learn` | الطالب | محتوى الكورس الكامل مع حالة كل درس (مكتمل/لا) وآخر درس |
 | ⬜ | `POST` | `/api/student/lessons/{id}/complete` | الطالب | تعليم الدرس مكتملًا + إعادة حساب التقدّم + فحص الإنهاء |
 | ⬜ | `PUT` | `/api/student/lessons/{id}/position` | الطالب | body: `seconds` لحفظ موضع الفيديو |
 | ⬜ | `GET` | `/api/student/home` | الطالب | ملخص: آخر كورس، تقدّمه، شهادات متاحة، تقييمات معلّقة، غير المقروء |
-| ⬜ | `GET` | `/api/student/lessons/{id}/file` | الطالب | بثّ ملف PDF الدرس (للمسجَّل في الكورس فقط) |
+| 🟩 | `GET` | `/api/student/lessons/{id}/file` | الطالب | بثّ ملف PDF الدرس (للمسجَّل في الكورس فقط) |
 
 ### 9.6 الاختبارات Quizzes
 
@@ -1361,12 +1361,12 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | 🟩 | `password` | 8 أحرف على الأقل، تحتوي حرفًا ورقمًا، حتى 64 |
 | 🟩 | `levelId` | يجب أن يكون موجودًا ونشطًا |
 | 🟩 | المستوى: `name` | مطلوب، حتى 100، فريد |
-| ⬜ | الكورس: `title` | مطلوب، 3–200 |
-| ⬜ | الكورس: `shortDescription` | حتى 500 |
-| ⬜ | القسم / الدرس: `title` | مطلوب، حتى 200 |
-| ⬜ | الدرس (Video) | `contentUrl` رابط https صحيح |
-| ⬜ | الدرس (Pdf) | ملف PDF مرفوع |
-| ⬜ | الدرس (Text) | `textContent` غير فارغ ويُنظَّف من الـ HTML الخطر |
+| 🟩 | الكورس: `title` | مطلوب، 3–200 |
+| 🟩 | الكورس: `shortDescription` | حتى 500 |
+| 🟩 | القسم / الدرس: `title` | مطلوب، حتى 200 |
+| 🟩 | الدرس (Video) | `contentUrl` رابط https صحيح |
+| 🟩 | الدرس (Pdf) | ملف PDF مرفوع |
+| 🟩 | الدرس (Text) | `textContent` غير فارغ ويُنظَّف من الـ HTML الخطر |
 | ⬜ | الكويز: `passingPercent` | من 1 إلى 100 |
 | ⬜ | الكويز: `timeLimitMinutes` / `maxAttempts` | فارغ أو أكبر من صفر |
 | ⬜ | السؤال: `points` | أكبر من 0 وحتى 100 |
@@ -1376,7 +1376,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | ⬜ | الرسالة: `content` | من 1 إلى 4000 (أو مرفق) |
 | ⬜ | طلب المذكرة: `message` | حتى 1000 |
 | ⬜ | رد المدرس: `reply` | حتى 1000 |
-| ⬜ | كود الدخول: `accessCode` | مطلوب، يُنظَّف (trim + أحرف كبيرة + إزالة `-` والمسافات)، 8 أحرف من الأبجدية المسموحة |
+| 🟩 | كود الدخول: `accessCode` | مطلوب، يُنظَّف (trim + أحرف كبيرة + إزالة `-` والمسافات)، 8 أحرف من الأبجدية المسموحة |
 | ⬜ | التقييم: `rating` | مطلوب، عدد صحيح من 1 إلى 5 |
 | ⬜ | `contentRating` / `explanationRating` | اختياري، من 1 إلى 5 |
 | ⬜ | `likedText` / `improveText` | اختياري، حتى 2000 حرف لكل حقل (تُنظَّف من الـ HTML) |
@@ -1387,7 +1387,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 |  | الاستخدام | الأنواع | الحد الأقصى | مكان الحفظ |
 |---|---|---|---|---|
 | ⬜ | غلاف الكورس / الصورة الشخصية | jpg, png, webp | 2 MB / 1 MB | `wwwroot/uploads` (عام) |
-| ⬜ | ملف درس PDF | pdf | 20 MB | `App_Data/private/lessons` (خاص) |
+| 🟩 | ملف درس PDF | pdf | 20 MB | `App_Data/private/lessons` (خاص) |
 | ⬜ | مرفق الشات | jpg, png, webp, pdf | 10 MB | `App_Data/private/chat` (خاص) |
 | ⬜ | ملفات المذكرات | pdf, docx, pptx, zip, jpg, png | 25 MB للملف، 5 ملفات | `App_Data/private/notes` (خاص) |
 | ⬜ | الشهادات المولَّدة | pdf | — | `App_Data/private/certificates` (خاص) |
@@ -1401,7 +1401,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 |  | البند | القاعدة |
 |---|---|---|
 | ⬜ | صيغة البيانات | JSON بأسماء `camelCase`، والـ Enums تُرسل كنصوص (مثل `"Video"`, `"Student"`) عبر `JsonStringEnumConverter`. |
-| ⬜ | التواريخ | ISO 8601 بتوقيت UTC مثل `2026-10-24T12:30:00Z`، وتُحوَّل لتوقيت المستخدم في الواجهة. |
+| 🟩 | التواريخ | ISO 8601 بتوقيت UTC مثل `2026-10-24T12:30:00Z`، وتُحوَّل لتوقيت المستخدم في الواجهة. |
 | ⬜ | الترقيم | query: `page` (يبدأ من 1) و`pageSize` (الافتراضي 20 والحد الأقصى 100). الرد: `{ items, total, page, pageSize }`. |
 | ⬜ | النجاح | `200` للجلب والتعديل، `201` للإنشاء مع `Location`، `204` للحذف بدون محتوى. |
 | 🟩 | الأخطاء | `ProblemDetails` مع حقل إضافي `code` (نص ثابت للترجمة) و`traceId`، وللتحقق حقل `errors` (اسم الحقل ← رسائل). |
@@ -1540,7 +1540,7 @@ ng serve --proxy-config proxy.conf.json
 | ⬜ | الطلاب | اسم مستخدم مكرر | خطأ `USERNAME_TAKEN` في الحقل نفسه |
 | ⬜ | المستويات | حذف مستوى مرتبط بطلاب | يُرفض بـ `LEVEL_IN_USE` |
 | ⬜ | الكورسات | نشر كورس بدون دروس | يُرفض مع رسالة واضحة |
-| ⬜ | Explore | طالب مستوى 2 | يرى كورسات المستوى 2 المنشورة فقط |
+| 🟩 | Explore | طالب مستوى 2 | يرى كورسات المستوى 2 المنشورة فقط |
 | ⬜ | Explore | طالب يفتح كورس مستوى آخر برابط مباشر | 403 `LEVEL_MISMATCH` |
 | ⬜ | التسجيل | طالب يدخل كود كورس مستواه | يظهر في كورساتي، وللمدرس إشعار لحظي + إيميل |
 | ⬜ | التسجيل | إدخال الكود مرتين لنفس الكورس | لا يتكرر التسجيل ولا الإشعار (`alreadyEnrolled`) |
@@ -1566,10 +1566,10 @@ ng serve --proxy-config proxy.conf.json
 | ⬜ | اللغة | التبديل بين العربية والإنجليزية | تتغير النصوص واتجاه الصفحة (RTL/LTR) دون Refresh |
 | ⬜ | الموبايل | فتح الصفحات على شاشة 375px | واجهة متجاوبة بدون Scroll أفقي |
 | ⬜ | الأداء | قائمة 1000 طالب | ترقيم صفحات والاستجابة أقل من ثانية |
-| ⬜ | كود الكورس | إنشاء كورس جديد | يُولَّد كود فريد من 8 أحرف تلقائيًا ويظهر للمدرس مع زر نسخ |
+| 🟩 | كود الكورس | إنشاء كورس جديد | يُولَّد كود فريد من 8 أحرف تلقائيًا ويظهر للمدرس مع زر نسخ |
 | ⬜ | كود الكورس | طالب يدخل الكود الصحيح لكورس مستواه | ينضم ويُفتح له الكورس دائمًا، ويصل المدرس إشعار + إيميل |
 | ⬜ | كود الكورس | نفس الطالب يعود للكورس لاحقًا | يفتح مباشرة بدون طلب كود |
-| ⬜ | كود الكورس | كود خاطئ 5 مرات متتالية | قفل 10 دقائق `ACCESS_CODE_LOCKED` |
+| 🟩 | كود الكورس | كود خاطئ 5 مرات متتالية | قفل 10 دقائق `ACCESS_CODE_LOCKED` |
 | ⬜ | كود الكورس | كود كورس من مستوى آخر | يُرفض `LEVEL_MISMATCH` |
 | ⬜ | كود الكورس | المدرس يجدّد الكود | القديم لا يعمل للمنضمين الجدد، والمسجَّلون يستمرون بلا تأثر |
 | ⬜ | كود الكورس | فحص كل ردود الـ API للطالب | لا يظهر حقل `accessCode` في أي منها |
