@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 مكتملة، والمرحلة 3 شبه مكتملة، والمرحلة 5 (الاختبارات والشهادات والتقييمات) جارية.
+> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 مكتملة (ما عدا الإشعارات)، والمرحلة 3 شبه مكتملة، والمرحلة 6 (الوقت الفعلي) جارية.
 
 ## طريقة الاستخدام
 
@@ -92,7 +92,7 @@ LmsPlatform/
 │   │   │   ├── 🟩 IQuizAttemptService.cs
 │   │   │   ├── 🟩 IReviewService.cs
 │   │   │   ├── 🟩 ICertificateService.cs
-│   │   │   ├── ⬜ ICertificatePdfGenerator.cs
+│   │   │   ├── 🟩 ICertificatePdfGenerator.cs
 │   │   │   ├── ⬜ INoteService.cs
 │   │   │   ├── ⬜ IChatService.cs
 │   │   │   ├── ⬜ INotificationService.cs
@@ -263,7 +263,7 @@ LmsPlatform/
 │   │   │   ├── ⬜ SmtpEmailSender.cs
 │   │   │   ├── ⬜ EmailQueue.cs
 │   │   │   ├── ⬜ EmailTemplateRenderer.cs
-│   │   │   └── ⬜ CertificatePdfGenerator.cs
+│   │   │   └── 🟩 CertificatePdfGenerator.cs
 │   │   ├── Background/
 │   │   │   └── ⬜ EmailOutboxWorker.cs
 │   │   ├── EmailTemplates/
@@ -281,9 +281,9 @@ LmsPlatform/
 │   │   │   └── ⬜ ReviewSubmitted.html
 │   │   ├── Assets/
 │   │   │   ├── Fonts/
-│   │   │   │   ├── ⬜ Cairo-Regular.ttf
-│   │   │   │   └── ⬜ Cairo-Bold.ttf
-│   │   │   └── ⬜ CertificateTemplate.cs   # تصميم الشهادة
+│   │   │   │   ├── 🟩 Cairo-Regular.ttf
+│   │   │   │   └── 🟩 Cairo-Bold.ttf
+│   │   │   └── 🟩 CertificateTemplate.cs   # تصميم الشهادة
 │   │   └── 🟩 DependencyInjection.cs
 │   └── ⬜ LmsPlatform.API/
 │       ├── Controllers/
@@ -346,8 +346,8 @@ LmsPlatform/
 - 🟩 **2. المصادقة والطلاب** — Auth (JWT + Refresh)، Levels، Students _(مكتملة؛ مؤجّل: Rate Limiting للمرحلة 8، إيميل الترحيب للمرحلة 7)_
 - ⬜ **3. الكورسات** — Courses، Sections، Lessons، رفع الملفات، كود الدخول، Explore والانضمام بالكود _(جارية: اكتمل الكود والـ CRUD والرفع وتجربة الطالب؛ الباقي: تجربة alreadyEnrolled وLEVEL_MISMATCH وإلغاء النشر، إشعار المدرس (مرحلة 6/7)، روابط Bunny الموقّعة)_
 - 🟩 **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء _(مكتملة واتجرّبت: learn وcomplete وposition وhome وشروط الإنهاء)_
-- ⬜ **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(جارية: تم بناء الاختبار وحله والشهادات (إصدار/استلام/تحقق) والتقييمات؛ الباقي: مولّد PDF الشهادة وتحميلها (QuestPDF + Cairo + QR) والإشعارات)_
-- ⬜ **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات
+- 🟩 **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(مكتملة ما عدا الإشعارات)_
+- ⬜ **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات _(جارية: 6.1 الإشعارات + AppHub + الحضور، 6.2 الشات، 6.3 ربط الإشعارات بالأحداث)_
 - ⬜ **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes
 - ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات
 - ⬜ **9. النشر** — إعداد الاستضافة وSQL Server وSMTP وSSL، ديبلوي (Angular داخل wwwroot)
@@ -912,18 +912,18 @@ app.MapFallbackToFile("index.html");
 - 🟩 `GetSummaryAsync(courseId?, from?, to?)`
 - 🟩 `MarkSeenAsync(id)` / `MarkAllSeenAsync(courseId?)`
 
-#### ⬜ `ICertificateService` — Application
+#### 🟩 `ICertificateService` — Application
 
 - 🟩 `IssueIfEligibleAsync(enrollmentId)`
 - 🟩 `GetMineAsync(studentId)`
 - 🟩 `ClaimAsync(studentId, id)` (`REVIEW_REQUIRED` + إشعار المدرس) _(إشعار المدرس مؤجّل)_
-- ⬜ `DownloadPdfAsync(studentId, id)`
+- 🟩 `DownloadPdfAsync(studentId, id)`
 - 🟩 `SearchForTeacherAsync(CertificateFilter)`
 - 🟩 `VerifyAsync(number)` (عام)
 
-#### ⬜ `ICertificatePdfGenerator` — Infrastructure
+#### 🟩 `ICertificatePdfGenerator` — Infrastructure
 
-- ⬜ `Generate(CertificateData)` ← `byte[]` (QuestPDF + خط Cairo + QR)
+- 🟩 `Generate(CertificateData)` ← `byte[]` (QuestPDF + خط Cairo + QR)
 
 #### ⬜ `INoteService` — Application
 
@@ -1041,7 +1041,7 @@ app.MapFallbackToFile("index.html");
 - ⬜ عند الإنهاء يُملأ `CompletedAt` وتُنشأ شهادة بحالة `Available` وتظهر للطالب مع إشعار.
 - ⬜ عندما يضغط الطالب **استلام الشهادة** تصبح `Claimed` ويُسجَّل `ClaimedAt` ويصل المدرس إشعار، وتظهر في صفحة شهادات المدرس.
 - 🟩 إن كان `ReviewRequiredForCertificate` مفعّلًا يُشترط أن يكون الطالب قد قدّم تقييمه قبل الاستلام.
-- ⬜ الشهادة تُولَّد PDF باسم الطالب والكورس والتاريخ ورقم الشهادة، ويمكن التحقق منها برقمها.
+- 🟩 الشهادة تُولَّد PDF باسم الطالب والكورس والتاريخ ورقم الشهادة، ويمكن التحقق منها برقمها.
 
 ### الاختبارات
 
@@ -1177,7 +1177,7 @@ app.MapFallbackToFile("index.html");
 |---|---|---|---|---|
 | 🟩 | `GET` | `/api/student/certificates` | الطالب | شهاداتي: `available` و`claimed` |
 | 🟩 | `POST` | `/api/student/certificates/{id}/claim` | الطالب | استلام الشهادة ← `Claimed` + إشعار المدرس |
-| ⬜ | `GET` | `/api/student/certificates/{id}/download` | الطالب | ملف PDF (للشهادة المستلَمة فقط) |
+| 🟩 | `GET` | `/api/student/certificates/{id}/download` | الطالب | ملف PDF (للشهادة المستلَمة فقط) |
 | 🟩 | `GET` | `/api/teacher/certificates` | المدرس | query: `courseId, studentId, status, from, to, page` ← من أنهى الكورس ومن استلم الشهادة |
 | 🟩 | `GET` | `/api/certificates/verify/{number}` | عام | التحقق من رقم الشهادة: اسم الطالب، الكورس، التاريخ |
 
@@ -1339,12 +1339,12 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 
 |  | البند | التفاصيل |
 |---|---|---|
-| ⬜ | المقاس | A4 أفقي (Landscape)، اتجاه RTL. |
-| ⬜ | المحتوى | العنوان "شهادة إتمام"، نص "تشهد المنصة بأن الطالب"، **اسم الطالب** بخط كبير، "قد أتمّ بنجاح كورس"، **اسم الكورس**، التاريخ، **رقم الشهادة**، خط توقيع باسم المدرس، **QR Code** يفتح رابط التحقق. |
-| ⬜ | رابط التحقق | `{PublicBaseUrl}/verify/{certificateNumber}` (صفحة عامة في Angular تستدعي `GET /api/certificates/verify/{number}`). |
-| ⬜ | رقم الشهادة | صيغة `LMS-YYYY-XXXXXX` (6 خانات عشوائية من أحرف وأرقام، فريد). |
-| ⬜ | التوليد | `QuestPDF` مع تضمين خط **Cairo** داخل المشروع لضمان العربية الصحيحة. تُولَّد عند أول تحميل وتُحفظ وتُعاد من الكاش. |
-| ⬜ | الهوية | ألوان وشعار المدرس يُضبطان في ملف قالب واحد؛ لو العميل لديه تصميم خاص يُستبدل القالب فقط. |
+| 🟩 | المقاس | A4 أفقي (Landscape)، اتجاه RTL. |
+| 🟩 | المحتوى | العنوان "شهادة إتمام"، نص "تشهد المنصة بأن الطالب"، **اسم الطالب** بخط كبير، "قد أتمّ بنجاح كورس"، **اسم الكورس**، التاريخ، **رقم الشهادة**، خط توقيع باسم المدرس، **QR Code** يفتح رابط التحقق. |
+| 🟩 | رابط التحقق | `{PublicBaseUrl}/verify/{certificateNumber}` (صفحة عامة في Angular تستدعي `GET /api/certificates/verify/{number}`). |
+| 🟩 | رقم الشهادة | صيغة `LMS-YYYY-XXXXXX` (6 خانات عشوائية من أحرف وأرقام، فريد). |
+| 🟩 | التوليد | `QuestPDF` مع تضمين خط **Cairo** داخل المشروع لضمان العربية الصحيحة. تُولَّد عند كل تحميل بدون Cache (قرار نهائي)، ولا تُحفظ نسخة على القرص. |
+| 🟩 | الهوية | ألوان وشعار المدرس يُضبطان في ملف قالب واحد؛ لو العميل لديه تصميم خاص يُستبدل القالب فقط. |
 
 ## 12) قواعد التحقق (Validation) والملفات
 
@@ -1390,7 +1390,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | 🟩 | ملف درس PDF | pdf | 20 MB | `App_Data/private/lessons` (خاص) |
 | ⬜ | مرفق الشات | jpg, png, webp, pdf | 10 MB | `App_Data/private/chat` (خاص) |
 | ⬜ | ملفات المذكرات | pdf, docx, pptx, zip, jpg, png | 25 MB للملف، 5 ملفات | `App_Data/private/notes` (خاص) |
-| ⬜ | الشهادات المولَّدة | pdf | — | `App_Data/private/certificates` (خاص) |
+| — | الشهادات المولَّدة | pdf | — | `App_Data/private/certificates` (خاص) | _(غير مستخدم: الشهادة لا تُحفظ)_
 
 يُتحقق من **الامتداد والـ ContentType والـ Magic Bytes**، وتُسمّى الملفات بـ GUID ويُحفظ الاسم الأصلي في الداتابيز فقط.
 

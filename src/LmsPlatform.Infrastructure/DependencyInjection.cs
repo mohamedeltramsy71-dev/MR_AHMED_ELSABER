@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
         services.AddSingleton<ITokenService, JwtTokenService>();
         services.AddSingleton<IFileStorage, LocalFileStorage>();
+        services.AddSingleton<ICertificatePdfGenerator, CertificatePdfGenerator>();
 
         services.AddDbContext<AppDbContext>(o =>
             o.UseSqlServer(config.GetConnectionString("Default"),
