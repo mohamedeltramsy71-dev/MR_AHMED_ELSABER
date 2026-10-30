@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المرحلتان 1 و2 مكتملتان، والمرحلة 3 (الكورسات) شبه مكتملة، والمرحلة 4 (التعلّم والتقدّم) جارية.
+> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 مكتملة، والمرحلة 3 شبه مكتملة، والمرحلة 5 (الاختبارات والشهادات والتقييمات) جارية.
 
 ## طريقة الاستخدام
 
@@ -87,11 +87,11 @@ LmsPlatform/
 │   │   │   ├── 🟩 ISectionService.cs
 │   │   │   ├── 🟩 ILessonService.cs
 │   │   │   ├── 🟩 IEnrollmentService.cs
-│   │   │   ├── ⬜ IProgressService.cs
-│   │   │   ├── ⬜ IQuizService.cs
-│   │   │   ├── ⬜ IQuizAttemptService.cs
-│   │   │   ├── ⬜ IReviewService.cs
-│   │   │   ├── ⬜ ICertificateService.cs
+│   │   │   ├── 🟩 IProgressService.cs
+│   │   │   ├── 🟩 IQuizService.cs
+│   │   │   ├── 🟩 IQuizAttemptService.cs
+│   │   │   ├── 🟩 IReviewService.cs
+│   │   │   ├── 🟩 ICertificateService.cs
 │   │   │   ├── ⬜ ICertificatePdfGenerator.cs
 │   │   │   ├── ⬜ INoteService.cs
 │   │   │   ├── ⬜ IChatService.cs
@@ -143,27 +143,27 @@ LmsPlatform/
 │   │   │   │   ├── 🟩 JoinCourseRequest.cs
 │   │   │   │   ├── 🟩 EnrollResultDto.cs
 │   │   │   │   ├── 🟩 MyCourseDto.cs
-│   │   │   │   ├── ⬜ LearnDto.cs
-│   │   │   │   ├── ⬜ LessonCompleteResultDto.cs
-│   │   │   │   ├── ⬜ UpdatePositionRequest.cs
-│   │   │   │   └── ⬜ StudentHomeDto.cs
+│   │   │   │   ├── 🟩 LearnDto.cs
+│   │   │   │   ├── 🟩 LessonCompleteResultDto.cs
+│   │   │   │   ├── 🟩 UpdatePositionRequest.cs
+│   │   │   │   └── 🟩 StudentHomeDto.cs
 │   │   │   ├── Quizzes/
-│   │   │   │   ├── ⬜ QuizDto.cs
-│   │   │   │   ├── ⬜ UpsertQuizRequest.cs
-│   │   │   │   ├── ⬜ QuestionDto.cs
-│   │   │   │   ├── ⬜ UpsertQuestionRequest.cs
-│   │   │   │   ├── ⬜ OptionDto.cs
-│   │   │   │   ├── ⬜ QuizAttemptListItemDto.cs
-│   │   │   │   ├── ⬜ QuizAttemptsSummaryDto.cs
-│   │   │   │   ├── ⬜ StudentQuizDto.cs
-│   │   │   │   ├── ⬜ StartAttemptResponse.cs
-│   │   │   │   ├── ⬜ SubmitAttemptRequest.cs
-│   │   │   │   └── ⬜ AttemptResultDto.cs
+│   │   │   │   ├── 🟩 QuizDto.cs
+│   │   │   │   ├── 🟩 UpsertQuizRequest.cs
+│   │   │   │   ├── 🟩 QuestionDto.cs
+│   │   │   │   ├── 🟩 UpsertQuestionRequest.cs
+│   │   │   │   ├── 🟩 OptionDto.cs
+│   │   │   │   ├── 🟩 QuizAttemptListItemDto.cs
+│   │   │   │   ├── 🟩 QuizAttemptsSummaryDto.cs
+│   │   │   │   ├── 🟩 StudentQuizDto.cs
+│   │   │   │   ├── 🟩 StartAttemptResponse.cs
+│   │   │   │   ├── 🟩 SubmitAttemptRequest.cs
+│   │   │   │   └── 🟩 AttemptResultDto.cs
 │   │   │   ├── Certificates/
-│   │   │   │   ├── ⬜ CertificateDto.cs
-│   │   │   │   ├── ⬜ TeacherCertificateDto.cs
-│   │   │   │   ├── ⬜ VerifyCertificateDto.cs
-│   │   │   │   └── ⬜ CertificateFilter.cs
+│   │   │   │   ├── 🟩 CertificateDto.cs
+│   │   │   │   ├── 🟩 TeacherCertificateDto.cs
+│   │   │   │   ├── 🟩 VerifyCertificateDto.cs
+│   │   │   │   └── 🟩 CertificateFilter.cs
 │   │   │   ├── Notes/
 │   │   │   │   ├── ⬜ CreateNoteRequest.cs
 │   │   │   │   ├── ⬜ NoteRequestDto.cs
@@ -172,12 +172,12 @@ LmsPlatform/
 │   │   │   │   ├── ⬜ RejectNoteRequest.cs
 │   │   │   │   └── ⬜ NoteFilter.cs
 │   │   │   ├── Reviews/
-│   │   │   │   ├── ⬜ UpsertReviewRequest.cs
-│   │   │   │   ├── ⬜ ReviewDto.cs
-│   │   │   │   ├── ⬜ TeacherReviewDto.cs
-│   │   │   │   ├── ⬜ PendingReviewDto.cs
-│   │   │   │   ├── ⬜ ReviewFilter.cs
-│   │   │   │   └── ⬜ ReviewSummaryDto.cs
+│   │   │   │   ├── 🟩 UpsertReviewRequest.cs
+│   │   │   │   ├── 🟩 ReviewDto.cs
+│   │   │   │   ├── 🟩 TeacherReviewDto.cs
+│   │   │   │   ├── 🟩 PendingReviewDto.cs
+│   │   │   │   ├── 🟩 ReviewFilter.cs
+│   │   │   │   └── 🟩 ReviewSummaryDto.cs
 │   │   │   ├── Chat/
 │   │   │   │   ├── ⬜ ConversationDto.cs
 │   │   │   │   ├── ⬜ ChatMessageDto.cs
@@ -201,12 +201,12 @@ LmsPlatform/
 │   │   │   ├── 🟩 UpsertSectionRequestValidator.cs
 │   │   │   ├── 🟩 UpsertLessonRequestValidator.cs
 │   │   │   ├── 🟩 JoinCourseRequestValidator.cs
-│   │   │   ├── ⬜ UpsertQuizRequestValidator.cs
-│   │   │   ├── ⬜ UpsertQuestionRequestValidator.cs
-│   │   │   ├── ⬜ SubmitAttemptRequestValidator.cs
+│   │   │   ├── 🟩 UpsertQuizRequestValidator.cs
+│   │   │   ├── 🟩 UpsertQuestionRequestValidator.cs
+│   │   │   ├── 🟩 SubmitAttemptRequestValidator.cs
 │   │   │   ├── ⬜ CreateNoteRequestValidator.cs
 │   │   │   ├── ⬜ DeliverNoteRequestValidator.cs
-│   │   │   ├── ⬜ UpsertReviewRequestValidator.cs
+│   │   │   ├── 🟩 UpsertReviewRequestValidator.cs
 │   │   │   ├── ⬜ SendMessageRequestValidator.cs
 │   │   │   └── ⬜ UpdateProfileRequestValidator.cs
 │   │   ├── Services/
@@ -218,11 +218,11 @@ LmsPlatform/
 │   │   │   ├── 🟩 SectionService.cs
 │   │   │   ├── 🟩 LessonService.cs
 │   │   │   ├── 🟩 EnrollmentService.cs
-│   │   │   ├── ⬜ ProgressService.cs
-│   │   │   ├── ⬜ QuizService.cs
-│   │   │   ├── ⬜ QuizAttemptService.cs
-│   │   │   ├── ⬜ ReviewService.cs
-│   │   │   ├── ⬜ CertificateService.cs
+│   │   │   ├── 🟩 ProgressService.cs
+│   │   │   ├── 🟩 QuizService.cs
+│   │   │   ├── 🟩 QuizAttemptService.cs
+│   │   │   ├── 🟩 ReviewService.cs
+│   │   │   ├── 🟩 CertificateService.cs
 │   │   │   ├── ⬜ NoteService.cs
 │   │   │   ├── ⬜ ChatService.cs
 │   │   │   ├── ⬜ NotificationService.cs
@@ -293,13 +293,13 @@ LmsPlatform/
 │       │   ├── 🟩 CoursesController.cs   # /api/courses
 │       │   ├── 🟩 SectionsController.cs   # /api/sections
 │       │   ├── 🟩 LessonsController.cs   # /api/lessons
-│       │   ├── ⬜ QuizzesController.cs   # /api/quizzes
-│       │   ├── ⬜ QuestionsController.cs   # /api/questions
+│       │   ├── 🟩 QuizzesController.cs   # /api/quizzes
+│       │   ├── 🟩 QuestionsController.cs   # /api/questions
 │       │   ├── 🟩 StudentCoursesController.cs   # /api/student/courses + lessons
-│       │   ├── ⬜ StudentQuizzesController.cs   # /api/student/quizzes + attempts
-│       │   ├── ⬜ CertificatesController.cs   # /api/student|teacher/certificates + verify
+│       │   ├── 🟩 StudentQuizzesController.cs   # /api/student/quizzes + attempts
+│       │   ├── 🟩 CertificatesController.cs   # /api/student|teacher/certificates + verify
 │       │   ├── ⬜ NotesController.cs   # /api/student|teacher/notes
-│       │   ├── ⬜ ReviewsController.cs   # /api/student|teacher/reviews
+│       │   ├── 🟩 ReviewsController.cs   # /api/student|teacher/reviews
 │       │   ├── ⬜ ChatController.cs   # /api/chat
 │       │   ├── ⬜ NotificationsController.cs   # /api/notifications
 │       │   ├── ⬜ DashboardController.cs   # /api/teacher/dashboard
@@ -327,8 +327,8 @@ LmsPlatform/
 │       └── ⬜ Program.cs
 └── tests/
     ├── ⬜ LmsPlatform.Tests.Unit/
-    │   ├── ⬜ ProgressCalculationTests.cs
-    │   ├── ⬜ QuizGradingTests.cs
+    │   ├── 🟩 ProgressCalculationTests.cs
+    │   ├── 🟩 QuizGradingTests.cs
     │   ├── 🟩 CourseCodeTests.cs
     │   ├── ⬜ CertificateEligibilityTests.cs
     │   └── ⬜ EmailThrottleTests.cs
@@ -345,8 +345,8 @@ LmsPlatform/
 - 🟩 **1. الأساس** — الـ Solution والطبقات، Entities، `AppDbContext` والـ Configurations، أول Migration، Seed للمدرس والمستويات
 - 🟩 **2. المصادقة والطلاب** — Auth (JWT + Refresh)، Levels، Students _(مكتملة؛ مؤجّل: Rate Limiting للمرحلة 8، إيميل الترحيب للمرحلة 7)_
 - ⬜ **3. الكورسات** — Courses، Sections، Lessons، رفع الملفات، كود الدخول، Explore والانضمام بالكود _(جارية: اكتمل الكود والـ CRUD والرفع وتجربة الطالب؛ الباقي: تجربة alreadyEnrolled وLEVEL_MISMATCH وإلغاء النشر، إشعار المدرس (مرحلة 6/7)، روابط Bunny الموقّعة)_
-- ⬜ **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء _(جارية: ProgressRules وProgressService وLearningService واختبارات الوحدة)_
-- ⬜ **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews
+- 🟩 **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء _(مكتملة واتجرّبت: learn وcomplete وposition وhome وشروط الإنهاء)_
+- ⬜ **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(جارية: تم بناء الاختبار وحله والشهادات (إصدار/استلام/تحقق) والتقييمات؛ الباقي: مولّد PDF الشهادة وتحميلها (QuestPDF + Cairo + QR) والإشعارات)_
 - ⬜ **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات
 - ⬜ **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes
 - ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات
@@ -867,59 +867,59 @@ app.MapFallbackToFile("index.html");
 - 🟩 `UploadFileAsync(id, file)`
 - 🟩 `GetFileAsync(id, forStudent)` (يتحقق من التسجيل)
 
-#### ⬜ `IEnrollmentService` — Application
+#### 🟩 `IEnrollmentService` — Application
 
 - 🟩 `ExploreAsync(studentId, search, page)` (مستوى الطالب + منشور فقط، بدون الكود)
 - 🟩 `GetCourseDetailsAsync(studentId, courseId)` (`LEVEL_MISMATCH`)
 - 🟩 `GetMyCoursesAsync(studentId)`
-- ⬜ `GetLearnAsync(studentId, courseId)` (`NOT_ENROLLED`)
-- ⬜ `GetHomeAsync(studentId)`
+- 🟩 `GetLearnAsync(studentId, courseId)` (`NOT_ENROLLED`)
+- 🟩 `GetHomeAsync(studentId)`
 
-#### ⬜ `IProgressService` — Application
+#### 🟩 `IProgressService` — Application
 
-- ⬜ `CompleteLessonAsync(studentId, lessonId)`
-- ⬜ `SavePositionAsync(studentId, lessonId, seconds)`
-- ⬜ `RecalculateAsync(enrollmentId)`
-- ⬜ `EvaluateCompletionAsync(enrollmentId)` (100% دروس + نجاح الكويزات المطلوبة ← `CompletedAt` + إنشاء الشهادة + إشعار طلب التقييم)
+- 🟩 `CompleteLessonAsync(studentId, lessonId)`
+- 🟩 `SavePositionAsync(studentId, lessonId, seconds)`
+- 🟩 `RecalculateAsync(enrollmentId)`
+- 🟩 `EvaluateCompletionAsync(enrollmentId)` (100% دروس + نجاح الكويزات المطلوبة ← `CompletedAt` + إنشاء الشهادة + إشعار طلب التقييم)
 
-#### ⬜ `IQuizService` — Application
+#### 🟩 `IQuizService` — Application
 
-- ⬜ `CreateAsync(courseId, request)`
-- ⬜ `GetAsync(id)`
-- ⬜ `UpdateAsync(id, request)`
-- ⬜ `DeleteAsync(id)` (`QUIZ_HAS_ATTEMPTS`)
-- ⬜ `PublishAsync(id)` (سؤال واحد على الأقل + إجابة صحيحة لكل سؤال)
-- ⬜ `AddQuestionAsync(quizId, request)`
-- ⬜ `UpdateQuestionAsync(id, request)`
-- ⬜ `DeleteQuestionAsync(id)`
-- ⬜ `ReorderQuestionsAsync(quizId, items)`
-- ⬜ `GetAttemptsAsync(quizId)` + الملخص
+- 🟩 `CreateAsync(courseId, request)`
+- 🟩 `GetAsync(id)`
+- 🟩 `UpdateAsync(id, request)`
+- 🟩 `DeleteAsync(id)` (`QUIZ_HAS_ATTEMPTS`)
+- 🟩 `PublishAsync(id)` (سؤال واحد على الأقل + إجابة صحيحة لكل سؤال)
+- 🟩 `AddQuestionAsync(quizId, request)`
+- 🟩 `UpdateQuestionAsync(id, request)`
+- 🟩 `DeleteQuestionAsync(id)`
+- 🟩 `ReorderQuestionsAsync(quizId, items)`
+- 🟩 `GetAttemptsAsync(quizId)` + الملخص
 
-#### ⬜ `IQuizAttemptService` — Application
+#### 🟩 `IQuizAttemptService` — Application
 
-- ⬜ `GetForStudentAsync(studentId, quizId)` (بدون `isCorrect`)
-- ⬜ `StartAsync(studentId, quizId)` (`ATTEMPTS_EXCEEDED`)
-- ⬜ `SubmitAsync(studentId, attemptId, answers)` (تصحيح + تسليم تلقائي عند انتهاء الوقت + `EvaluateCompletionAsync`)
-- ⬜ `GetResultAsync(studentId, attemptId)`
+- 🟩 `GetForStudentAsync(studentId, quizId)` (بدون `isCorrect`)
+- 🟩 `StartAsync(studentId, quizId)` (`ATTEMPTS_EXCEEDED`)
+- 🟩 `SubmitAsync(studentId, attemptId, answers)` (تصحيح + تسليم تلقائي عند انتهاء الوقت + `EvaluateCompletionAsync`)
+- 🟩 `GetResultAsync(studentId, attemptId)`
 
-#### ⬜ `IReviewService` — Application
+#### 🟩 `IReviewService` — Application
 
-- ⬜ `GetMineAsync(studentId, courseId)` + `canReview`
-- ⬜ `CreateAsync(studentId, courseId, request)` (`REVIEW_NOT_ALLOWED` / `REVIEW_ALREADY_EXISTS` + إشعار وإيميل للمدرس)
-- ⬜ `UpdateAsync(studentId, courseId, request)`
-- ⬜ `GetPendingAsync(studentId)`
-- ⬜ `SearchAsync(ReviewFilter)` (المجهول بدون بيانات الطالب)
-- ⬜ `GetSummaryAsync(courseId?, from?, to?)`
-- ⬜ `MarkSeenAsync(id)` / `MarkAllSeenAsync(courseId?)`
+- 🟩 `GetMineAsync(studentId, courseId)` + `canReview`
+- 🟩 `CreateAsync(studentId, courseId, request)` (`REVIEW_NOT_ALLOWED` / `REVIEW_ALREADY_EXISTS` + إشعار وإيميل للمدرس) _(إشعار المدرس مؤجّل)_
+- 🟩 `UpdateAsync(studentId, courseId, request)`
+- 🟩 `GetPendingAsync(studentId)`
+- 🟩 `SearchAsync(ReviewFilter)` (المجهول بدون بيانات الطالب)
+- 🟩 `GetSummaryAsync(courseId?, from?, to?)`
+- 🟩 `MarkSeenAsync(id)` / `MarkAllSeenAsync(courseId?)`
 
 #### ⬜ `ICertificateService` — Application
 
-- ⬜ `IssueIfEligibleAsync(enrollmentId)`
-- ⬜ `GetMineAsync(studentId)`
-- ⬜ `ClaimAsync(studentId, id)` (`REVIEW_REQUIRED` + إشعار المدرس)
+- 🟩 `IssueIfEligibleAsync(enrollmentId)`
+- 🟩 `GetMineAsync(studentId)`
+- 🟩 `ClaimAsync(studentId, id)` (`REVIEW_REQUIRED` + إشعار المدرس) _(إشعار المدرس مؤجّل)_
 - ⬜ `DownloadPdfAsync(studentId, id)`
-- ⬜ `SearchForTeacherAsync(CertificateFilter)`
-- ⬜ `VerifyAsync(number)` (عام)
+- 🟩 `SearchForTeacherAsync(CertificateFilter)`
+- 🟩 `VerifyAsync(number)` (عام)
 
 #### ⬜ `ICertificatePdfGenerator` — Infrastructure
 
@@ -979,11 +979,11 @@ app.MapFallbackToFile("index.html");
 
 - ⬜ `Render(template, model, lang)` ← HTML + نسخة نصية
 
-#### ⬜ `IFileStorage` — Infrastructure
+#### 🟩 `IFileStorage` — Infrastructure
 
-- ⬜ `SaveAsync(stream, kind, originalName)` (يتحقق من الامتداد والحجم و Magic Bytes، اسم GUID)
-- ⬜ `OpenReadAsync(path)`
-- ⬜ `DeleteAsync(path)`
+- 🟩 `SaveAsync(stream, kind, originalName)` (يتحقق من الامتداد والحجم و Magic Bytes، اسم GUID)
+- 🟩 `OpenReadAsync(path)`
+- 🟩 `DeleteAsync(path)`
 
 #### ⬜ `IDashboardService` — Application
 
@@ -1026,29 +1026,29 @@ app.MapFallbackToFile("index.html");
 
 ### التقييمات
 
-- ⬜ يحق للطالب تقييم الكورس فقط بعد **إنهائه** (`CompletedAt` غير فارغ)، وإلا `REVIEW_NOT_ALLOWED`.
-- ⬜ تقييم **واحد** لكل (طالب، كورس)، ويمكن تعديله لاحقًا (`UpdatedAt`).
+- 🟩 يحق للطالب تقييم الكورس فقط بعد **إنهائه** (`CompletedAt` غير فارغ)، وإلا `REVIEW_NOT_ALLOWED`.
+- 🟩 تقييم **واحد** لكل (طالب، كورس)، ويمكن تعديله لاحقًا (`UpdatedAt`).
 - ⬜ عند إنهاء الكورس: يصل الطالب إشعار (+ إيميل) بطلب التقييم، ويظهر له نموذج التقييم في المشغّل وأيقونة "قيّم الكورس" في كورساتي. التقييم **اختياري** افتراضيًا ولا يتكرر التذكير.
-- ⬜ لو فعّل المدرس `ReviewRequiredForCertificate` على الكورس لا يستلم الطالب الشهادة قبل التقييم (`REVIEW_REQUIRED`).
-- ⬜ التقييم **المجهول**: لا يُرجع السيرفر اسم الطالب ولا معرّفه للمدرس إطلاقًا.
+- 🟩 لو فعّل المدرس `ReviewRequiredForCertificate` على الكورس لا يستلم الطالب الشهادة قبل التقييم (`REVIEW_REQUIRED`).
+- 🟩 التقييم **المجهول**: لا يُرجع السيرفر اسم الطالب ولا معرّفه للمدرس إطلاقًا.
 - ⬜ عند إرسال تقييم يصل المدرس إشعار (موقع + إيميل) ويُعدّ تقييمًا "جديدًا" حتى يطّلع عليه (`TeacherSeenAt`).
-- ⬜ إحصائيات المدرس (المتوسط، التوزيع، نسبة التوصية، الاتجاه الشهري) تُحسب في السيرفر ويمكن تصفيتها بالكورس والفترة.
+- 🟩 إحصائيات المدرس (المتوسط، التوزيع، نسبة التوصية، الاتجاه الشهري) تُحسب في السيرفر ويمكن تصفيتها بالكورس والفترة.
 
 ### التقدّم والإنهاء والشهادة
 
-- ⬜ `ProgressPercent = الدروس المكتملة ÷ إجمالي الدروس × 100`.
-- ⬜ يُعتبر الكورس **منتهيًا** عندما: يكتمل 100% من الدروس **و**ينجح الطالب في كل كويز مفعّل فيه `IsRequiredForCertificate`.
+- 🟩 `ProgressPercent = الدروس المكتملة ÷ إجمالي الدروس × 100`.
+- 🟩 يُعتبر الكورس **منتهيًا** عندما: يكتمل 100% من الدروس **و**ينجح الطالب في كل كويز مفعّل فيه `IsRequiredForCertificate`.
 - ⬜ عند الإنهاء يُملأ `CompletedAt` وتُنشأ شهادة بحالة `Available` وتظهر للطالب مع إشعار.
 - ⬜ عندما يضغط الطالب **استلام الشهادة** تصبح `Claimed` ويُسجَّل `ClaimedAt` ويصل المدرس إشعار، وتظهر في صفحة شهادات المدرس.
-- ⬜ إن كان `ReviewRequiredForCertificate` مفعّلًا يُشترط أن يكون الطالب قد قدّم تقييمه قبل الاستلام.
+- 🟩 إن كان `ReviewRequiredForCertificate` مفعّلًا يُشترط أن يكون الطالب قد قدّم تقييمه قبل الاستلام.
 - ⬜ الشهادة تُولَّد PDF باسم الطالب والكورس والتاريخ ورقم الشهادة، ويمكن التحقق منها برقمها.
 
 ### الاختبارات
 
-- ⬜ إجابات الاختيارات الصحيحة **لا تُرسل** للطالب قبل التسليم.
-- ⬜ الدرجة تُحسب في السيرفر. السؤال متعدد الإجابات يُعطى درجته كاملة فقط عند اختيار كل الصحيح وعدم اختيار خطأ.
-- ⬜ لا تزيد المحاولات على `MaxAttempts`، والمحاولة التي تجاوزت `TimeLimitMinutes` تُسلَّم تلقائيًا.
-- ⬜ تُحتسب أعلى نتيجة للطالب عند فحص شرط النجاح.
+- 🟩 إجابات الاختيارات الصحيحة **لا تُرسل** للطالب قبل التسليم.
+- 🟩 الدرجة تُحسب في السيرفر. السؤال متعدد الإجابات يُعطى درجته كاملة فقط عند اختيار كل الصحيح وعدم اختيار خطأ.
+- 🟩 لا تزيد المحاولات على `MaxAttempts`، والمحاولة التي تجاوزت `TimeLimitMinutes` تُسلَّم تلقائيًا.
+- 🟩 تُحتسب أعلى نتيجة للطالب عند فحص شرط النجاح.
 
 ### المذكرات
 
@@ -1139,10 +1139,10 @@ app.MapFallbackToFile("index.html");
 | 🟩 | `POST` | `/api/student/courses/{id}/enroll` | الطالب | body: `accessCode` ← الانضمام لهذا الكورس بالكود لأول مرة (+ إشعار المدرس) ← `enrollmentId, courseId, alreadyEnrolled`. أخطاء: `INVALID_ACCESS_CODE`, `LEVEL_MISMATCH`, `ACCESS_CODE_LOCKED` |
 | 🟩 | `POST` | `/api/student/courses/join` | الطالب | body: `accessCode` ← الانضمام بالكود فقط من حقل "انضم بكود" (يحدد السيرفر الكورس من الكود) |
 | 🟩 | `GET` | `/api/student/my-courses` | الطالب | الكورسات المسجَّل فيها مع التقدّم والحالة |
-| ⬜ | `GET` | `/api/student/courses/{id}/learn` | الطالب | محتوى الكورس الكامل مع حالة كل درس (مكتمل/لا) وآخر درس |
-| ⬜ | `POST` | `/api/student/lessons/{id}/complete` | الطالب | تعليم الدرس مكتملًا + إعادة حساب التقدّم + فحص الإنهاء |
-| ⬜ | `PUT` | `/api/student/lessons/{id}/position` | الطالب | body: `seconds` لحفظ موضع الفيديو |
-| ⬜ | `GET` | `/api/student/home` | الطالب | ملخص: آخر كورس، تقدّمه، شهادات متاحة، تقييمات معلّقة، غير المقروء |
+| 🟩 | `GET` | `/api/student/courses/{id}/learn` | الطالب | محتوى الكورس الكامل مع حالة كل درس (مكتمل/لا) وآخر درس |
+| 🟩 | `POST` | `/api/student/lessons/{id}/complete` | الطالب | تعليم الدرس مكتملًا + إعادة حساب التقدّم + فحص الإنهاء |
+| 🟩 | `PUT` | `/api/student/lessons/{id}/position` | الطالب | body: `seconds` لحفظ موضع الفيديو |
+| 🟩 | `GET` | `/api/student/home` | الطالب | ملخص: آخر كورس، تقدّمه، شهادات متاحة، تقييمات معلّقة، غير المقروء |
 | 🟩 | `GET` | `/api/student/lessons/{id}/file` | الطالب | بثّ ملف PDF الدرس (للمسجَّل في الكورس فقط) |
 
 ### 9.6 الاختبارات Quizzes
@@ -1151,35 +1151,35 @@ app.MapFallbackToFile("index.html");
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `POST` | `/api/courses/{courseId}/quizzes` | المدرس | body: `title, sectionId?, passingPercent, timeLimitMinutes?, maxAttempts?, shuffleQuestions, showCorrectAnswers, isRequiredForCertificate` |
-| ⬜ | `GET` | `/api/quizzes/{id}` | المدرس | الكويز بأسئلته واختياراته مع الإجابات الصحيحة |
-| ⬜ | `PUT` | `/api/quizzes/{id}` | المدرس | تعديل الإعدادات |
-| ⬜ | `DELETE` | `/api/quizzes/{id}` | المدرس |  |
-| ⬜ | `PATCH` | `/api/quizzes/{id}/publish` | المدرس | يتطلب سؤالًا واحدًا على الأقل وإجابة صحيحة لكل سؤال |
-| ⬜ | `POST` | `/api/quizzes/{id}/questions` | المدرس | body: `text, questionType, points, imageUrl?, explanation?, options[{text, isCorrect}]` |
-| ⬜ | `PUT` | `/api/questions/{id}` | المدرس | تعديل السؤال واختياراته |
-| ⬜ | `DELETE` | `/api/questions/{id}` | المدرس |  |
-| ⬜ | `PUT` | `/api/quizzes/{id}/questions/reorder` | المدرس | body: `[{id, sortOrder}]` |
-| ⬜ | `GET` | `/api/quizzes/{id}/attempts` | المدرس | نتائج الطلاب: `student, attemptNumber, percent, isPassed, submittedAt` + متوسط ونسبة النجاح |
+| 🟩 | `POST` | `/api/courses/{courseId}/quizzes` | المدرس | body: `title, sectionId?, passingPercent, timeLimitMinutes?, maxAttempts?, shuffleQuestions, showCorrectAnswers, isRequiredForCertificate` |
+| 🟩 | `GET` | `/api/quizzes/{id}` | المدرس | الكويز بأسئلته واختياراته مع الإجابات الصحيحة |
+| 🟩 | `PUT` | `/api/quizzes/{id}` | المدرس | تعديل الإعدادات |
+| 🟩 | `DELETE` | `/api/quizzes/{id}` | المدرس |  |
+| 🟩 | `PATCH` | `/api/quizzes/{id}/publish` | المدرس | يتطلب سؤالًا واحدًا على الأقل وإجابة صحيحة لكل سؤال |
+| 🟩 | `POST` | `/api/quizzes/{id}/questions` | المدرس | body: `text, questionType, points, imageUrl?, explanation?, options[{text, isCorrect}]` |
+| 🟩 | `PUT` | `/api/questions/{id}` | المدرس | تعديل السؤال واختياراته |
+| 🟩 | `DELETE` | `/api/questions/{id}` | المدرس |  |
+| 🟩 | `PUT` | `/api/quizzes/{id}/questions/reorder` | المدرس | body: `[{id, sortOrder}]` |
+| 🟩 | `GET` | `/api/quizzes/{id}/attempts` | المدرس | نتائج الطلاب: `student, attemptNumber, percent, isPassed, submittedAt` + متوسط ونسبة النجاح |
 
 #### حل الاختبار (الطالب)
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/student/quizzes/{id}` | الطالب | بيانات الكويز (بدون الإجابات) وعدد المحاولات المتبقية وأفضل نتيجة |
-| ⬜ | `POST` | `/api/student/quizzes/{id}/start` | الطالب | ينشئ محاولة ويعيد الأسئلة بدون `isCorrect` |
-| ⬜ | `POST` | `/api/student/attempts/{attemptId}/submit` | الطالب | body: `answers[{questionId, optionIds[]}]` ← `percent, isPassed` ويُفحص الإنهاء |
-| ⬜ | `GET` | `/api/student/attempts/{attemptId}` | الطالب | نتيجة المحاولة (ومراجعة الإجابات لو `showCorrectAnswers`) |
+| 🟩 | `GET` | `/api/student/quizzes/{id}` | الطالب | بيانات الكويز (بدون الإجابات) وعدد المحاولات المتبقية وأفضل نتيجة |
+| 🟩 | `POST` | `/api/student/quizzes/{id}/start` | الطالب | ينشئ محاولة ويعيد الأسئلة بدون `isCorrect` |
+| 🟩 | `POST` | `/api/student/attempts/{attemptId}/submit` | الطالب | body: `answers[{questionId, optionIds[]}]` ← `percent, isPassed` ويُفحص الإنهاء |
+| 🟩 | `GET` | `/api/student/attempts/{attemptId}` | الطالب | نتيجة المحاولة (ومراجعة الإجابات لو `showCorrectAnswers`) |
 
 ### 9.7 الشهادات Certificates
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/student/certificates` | الطالب | شهاداتي: `available` و`claimed` |
-| ⬜ | `POST` | `/api/student/certificates/{id}/claim` | الطالب | استلام الشهادة ← `Claimed` + إشعار المدرس |
+| 🟩 | `GET` | `/api/student/certificates` | الطالب | شهاداتي: `available` و`claimed` |
+| 🟩 | `POST` | `/api/student/certificates/{id}/claim` | الطالب | استلام الشهادة ← `Claimed` + إشعار المدرس |
 | ⬜ | `GET` | `/api/student/certificates/{id}/download` | الطالب | ملف PDF (للشهادة المستلَمة فقط) |
-| ⬜ | `GET` | `/api/teacher/certificates` | المدرس | query: `courseId, studentId, status, from, to, page` ← من أنهى الكورس ومن استلم الشهادة |
-| ⬜ | `GET` | `/api/certificates/verify/{number}` | عام | التحقق من رقم الشهادة: اسم الطالب، الكورس، التاريخ |
+| 🟩 | `GET` | `/api/teacher/certificates` | المدرس | query: `courseId, studentId, status, from, to, page` ← من أنهى الكورس ومن استلم الشهادة |
+| 🟩 | `GET` | `/api/certificates/verify/{number}` | عام | التحقق من رقم الشهادة: اسم الطالب، الكورس، التاريخ |
 
 ### 9.8 المذكرات Notes
 
@@ -1231,14 +1231,14 @@ app.MapFallbackToFile("index.html");
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/student/courses/{id}/review` | الطالب | تقييمي للكورس (أو `null`) + `canReview` (الكورس منتهٍ) |
-| ⬜ | `POST` | `/api/student/courses/{id}/review` | الطالب | body: `rating(1-5), contentRating?, explanationRating?, likedText?, improveText?, wouldRecommend?, isAnonymous`، والرد `201` |
-| ⬜ | `PUT` | `/api/student/courses/{id}/review` | الطالب | تعديل التقييم نفسه |
-| ⬜ | `GET` | `/api/student/reviews/pending` | الطالب | الكورسات المنتهية التي لم تُقيَّم بعد (لعرض نموذج التقييم) |
-| ⬜ | `GET` | `/api/teacher/reviews` | المدرس | query: `courseId, rating, hasComment, unseenOnly, from, to, page` ← `id, courseTitle, rating, contentRating, explanationRating, likedText, improveText, wouldRecommend, createdAt, isSeen, student` (`student = null` للمجهول) |
-| ⬜ | `GET` | `/api/teacher/reviews/summary` | المدرس | query: `courseId?, from?, to?` ← `count, averageRating, distribution{1..5}, avgContent, avgExplanation, recommendPercent, monthlyTrend[], perCourse[]` |
-| ⬜ | `PATCH` | `/api/teacher/reviews/{id}/seen` | المدرس | تعليم تقييم كمقروء |
-| ⬜ | `POST` | `/api/teacher/reviews/seen-all` | المدرس | body: `courseId?` تعليم الكل كمقروء |
+| 🟩 | `GET` | `/api/student/courses/{id}/review` | الطالب | تقييمي للكورس (أو `null`) + `canReview` (الكورس منتهٍ) |
+| 🟩 | `POST` | `/api/student/courses/{id}/review` | الطالب | body: `rating(1-5), contentRating?, explanationRating?, likedText?, improveText?, wouldRecommend?, isAnonymous`، والرد `201` |
+| 🟩 | `PUT` | `/api/student/courses/{id}/review` | الطالب | تعديل التقييم نفسه |
+| 🟩 | `GET` | `/api/student/reviews/pending` | الطالب | الكورسات المنتهية التي لم تُقيَّم بعد (لعرض نموذج التقييم) |
+| 🟩 | `GET` | `/api/teacher/reviews` | المدرس | query: `courseId, rating, hasComment, unseenOnly, from, to, page` ← `id, courseTitle, rating, contentRating, explanationRating, likedText, improveText, wouldRecommend, createdAt, isSeen, student` (`student = null` للمجهول) |
+| 🟩 | `GET` | `/api/teacher/reviews/summary` | المدرس | query: `courseId?, from?, to?` ← `count, averageRating, distribution{1..5}, avgContent, avgExplanation, recommendPercent, monthlyTrend[], perCourse[]` |
+| 🟩 | `PATCH` | `/api/teacher/reviews/{id}/seen` | المدرس | تعليم تقييم كمقروء |
+| 🟩 | `POST` | `/api/teacher/reviews/seen-all` | المدرس | body: `courseId?` تعليم الكل كمقروء |
 
 > إجمالي مسارات الـ REST: **101**.
 
@@ -1367,20 +1367,20 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | 🟩 | الدرس (Video) | `contentUrl` رابط https صحيح |
 | 🟩 | الدرس (Pdf) | ملف PDF مرفوع |
 | 🟩 | الدرس (Text) | `textContent` غير فارغ ويُنظَّف من الـ HTML الخطر |
-| ⬜ | الكويز: `passingPercent` | من 1 إلى 100 |
-| ⬜ | الكويز: `timeLimitMinutes` / `maxAttempts` | فارغ أو أكبر من صفر |
-| ⬜ | السؤال: `points` | أكبر من 0 وحتى 100 |
-| ⬜ | السؤال SingleChoice | 2 اختيارات على الأقل وإجابة صحيحة **واحدة بالضبط** |
-| ⬜ | السؤال MultipleChoice | 3 اختيارات على الأقل وإجابة صحيحة **واحدة أو أكثر** |
-| ⬜ | السؤال TrueFalse | اختياران بالضبط وإجابة صحيحة واحدة |
+| 🟩 | الكويز: `passingPercent` | من 1 إلى 100 |
+| 🟩 | الكويز: `timeLimitMinutes` / `maxAttempts` | فارغ أو أكبر من صفر |
+| 🟩 | السؤال: `points` | أكبر من 0 وحتى 100 |
+| 🟩 | السؤال SingleChoice | 2 اختيارات على الأقل وإجابة صحيحة **واحدة بالضبط** |
+| 🟩 | السؤال MultipleChoice | 3 اختيارات على الأقل وإجابة صحيحة **واحدة أو أكثر** |
+| 🟩 | السؤال TrueFalse | اختياران بالضبط وإجابة صحيحة واحدة |
 | ⬜ | الرسالة: `content` | من 1 إلى 4000 (أو مرفق) |
 | ⬜ | طلب المذكرة: `message` | حتى 1000 |
 | ⬜ | رد المدرس: `reply` | حتى 1000 |
 | 🟩 | كود الدخول: `accessCode` | مطلوب، يُنظَّف (trim + أحرف كبيرة + إزالة `-` والمسافات)، 8 أحرف من الأبجدية المسموحة |
-| ⬜ | التقييم: `rating` | مطلوب، عدد صحيح من 1 إلى 5 |
-| ⬜ | `contentRating` / `explanationRating` | اختياري، من 1 إلى 5 |
-| ⬜ | `likedText` / `improveText` | اختياري، حتى 2000 حرف لكل حقل (تُنظَّف من الـ HTML) |
-| ⬜ | `wouldRecommend` / `isAnonymous` | منطقيان، الافتراضي `isAnonymous = false` |
+| 🟩 | التقييم: `rating` | مطلوب، عدد صحيح من 1 إلى 5 |
+| 🟩 | `contentRating` / `explanationRating` | اختياري، من 1 إلى 5 |
+| 🟩 | `likedText` / `improveText` | اختياري، حتى 2000 حرف لكل حقل (تُنظَّف من الـ HTML) |
+| 🟩 | `wouldRecommend` / `isAnonymous` | منطقيان، الافتراضي `isAnonymous = false` |
 
 ### الملفات المسموحة
 
@@ -1445,7 +1445,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | 🟩 | الجلسات | Access Token قصير (15–30 دقيقة) + Refresh Token بـ Rotation يُخزَّن Hash منه، وسحبها عند التعطيل أو تغيير كلمة المرور. |
 | ⬜ | محاولات الدخول | قفل مؤقت بعد 5 محاولات فاشلة + `Rate Limiting` على `/auth/login`. |
 | ⬜ | كود الكورس | 8 أحرف عشوائية (`RandomNumberGenerator`)، حد 5 محاولات خاطئة/10 دقائق لكل طالب + `Rate Limiting` على مسارات الانضمام، لا يظهر في أي رد للطالب، ولا يُسجَّل كاملًا في السجلات. |
-| ⬜ | التقييم المجهول | السيرفر لا يُرجع اسم الطالب أو معرّفه للمدرس لو `isAnonymous`، ولا يمكن استنتاجه من أي Endpoint آخر في نفس الرد. |
+| 🟩 | التقييم المجهول | السيرفر لا يُرجع اسم الطالب أو معرّفه للمدرس لو `isAnonymous`، ولا يمكن استنتاجه من أي Endpoint آخر في نفس الرد. |
 | ⬜ | الصلاحيات | Policies (`TeacherOnly`, `StudentOnly`) + فحص **ملكية المورد** والمستوى داخل الخدمات. |
 | ⬜ | السيرفر هو الحَكَم | فلترة الكورسات بالمستوى، حساب درجات الاختبار، وحالة الشهادة كلها في السيرفر، ولا يُعتمد على الواجهة. |
 | ⬜ | رفع الملفات | فحص الامتداد والحجم والـ ContentType، تسمية عشوائية، حفظ ملفات المذكرات والمرفقات **خارج** `wwwroot` وتقديمها عبر Endpoint يتحقق من الصلاحية. |
@@ -1544,15 +1544,15 @@ ng serve --proxy-config proxy.conf.json
 | ⬜ | Explore | طالب يفتح كورس مستوى آخر برابط مباشر | 403 `LEVEL_MISMATCH` |
 | ⬜ | التسجيل | طالب يدخل كود كورس مستواه | يظهر في كورساتي، وللمدرس إشعار لحظي + إيميل |
 | ⬜ | التسجيل | إدخال الكود مرتين لنفس الكورس | لا يتكرر التسجيل ولا الإشعار (`alreadyEnrolled`) |
-| ⬜ | التقدّم | إكمال 5 من 10 دروس | `progressPercent = 50` |
-| ⬜ | الفيديو | إغلاق الدرس وإعادة فتحه | يستكمل من آخر موضع محفوظ |
+| 🟩 | التقدّم | إكمال 5 من 10 دروس | `progressPercent = 50` |
+| 🟩 | الفيديو | إغلاق الدرس وإعادة فتحه | يستكمل من آخر موضع محفوظ |
 | ⬜ | الكويز | جلب أسئلة الكويز | لا يوجد `isCorrect` في الرد |
 | ⬜ | الكويز | تسليم بعد انتهاء الوقت | يُحتسب تلقائيًا بما أُجيب قبل الانتهاء |
 | ⬜ | الكويز | محاولة زائدة على `MaxAttempts` | خطأ `ATTEMPTS_EXCEEDED` |
 | ⬜ | الكويز | سؤال متعدد الإجابات باختيار ناقص | درجة صفر لذلك السؤال |
 | ⬜ | الشهادة | إنهاء كل الدروس والنجاح في الكويزات | تظهر شهادة `Available` مع إشعار |
 | ⬜ | الشهادة | الطالب يضغط استلام | تصبح `Claimed`، وللمدرس إشعار وتظهر في صفحة الشهادات |
-| ⬜ | الشهادة | التحقق برقمها من صفحة عامة | تظهر بيانات الطالب والكورس |
+| 🟩 | الشهادة | التحقق برقمها من صفحة عامة | تظهر بيانات الطالب والكورس |
 | ⬜ | المذكرات | طلب مذكرة لكورس غير مسجَّل فيه | يُرفض `NOT_ENROLLED` |
 | ⬜ | المذكرات | طلب ثانٍ لنفس الكورس وهناك طلب معلّق | يُرفض `NOTE_ALREADY_PENDING` |
 | ⬜ | المذكرات | المدرس يسلّم بملف PDF | للطالب إشعار لحظي + إيميل بالمرفق، ويحمّل الملف من الموقع |
@@ -1573,13 +1573,13 @@ ng serve --proxy-config proxy.conf.json
 | ⬜ | كود الكورس | كود كورس من مستوى آخر | يُرفض `LEVEL_MISMATCH` |
 | ⬜ | كود الكورس | المدرس يجدّد الكود | القديم لا يعمل للمنضمين الجدد، والمسجَّلون يستمرون بلا تأثر |
 | ⬜ | كود الكورس | فحص كل ردود الـ API للطالب | لا يظهر حقل `accessCode` في أي منها |
-| ⬜ | التقييم | طالب لم يُنهِ الكورس يحاول التقييم | يُرفض `REVIEW_NOT_ALLOWED` |
+| 🟩 | التقييم | طالب لم يُنهِ الكورس يحاول التقييم | يُرفض `REVIEW_NOT_ALLOWED` |
 | ⬜ | التقييم | إنهاء الكورس | يصل الطالب إشعار + إيميل بطلب التقييم ويظهر النموذج |
 | ⬜ | التقييم | إرسال تقييم | يُحفظ، ويصل المدرس إشعار لحظي + إيميل، ويظهر في صفحة التقييمات كجديد |
-| ⬜ | التقييم | تقييم مجهول | المدرس يرى التقييم بدون اسم الطالب في كل الردود |
-| ⬜ | التقييم | تقييم ثانٍ لنفس الكورس | يُرفض `REVIEW_ALREADY_EXISTS` والتعديل عبر PUT |
-| ⬜ | التقييم | اشتراط التقييم قبل الشهادة مفعّل | استلام الشهادة بدون تقييم يُرفض `REVIEW_REQUIRED` |
-| ⬜ | التقييم | ملخص التقييمات | المتوسط والتوزيع ونسبة التوصية صحيحة ويتغيران بفلتر الكورس |
+| 🟩 | التقييم | تقييم مجهول | المدرس يرى التقييم بدون اسم الطالب في كل الردود |
+| 🟩 | التقييم | تقييم ثانٍ لنفس الكورس | يُرفض `REVIEW_ALREADY_EXISTS` والتعديل عبر PUT |
+| 🟩 | التقييم | اشتراط التقييم قبل الشهادة مفعّل | استلام الشهادة بدون تقييم يُرفض `REVIEW_REQUIRED` |
+| 🟩 | التقييم | ملخص التقييمات | المتوسط والتوزيع ونسبة التوصية صحيحة ويتغيران بفلتر الكورس |
 
 ### الاختبارات الآلية المقترحة
 

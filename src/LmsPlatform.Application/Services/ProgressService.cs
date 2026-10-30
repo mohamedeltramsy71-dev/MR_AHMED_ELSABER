@@ -13,12 +13,15 @@ public class ProgressService : IProgressService
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _current;
     private readonly IDateTimeProvider _clock;
+    private readonly ICertificateService _certificates;
 
-    public ProgressService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock)
+    public ProgressService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock,
+        ICertificateService certificates)
     {
         _db = db;
         _current = current;
         _clock = clock;
+        _certificates = certificates;
     }
 
     public async Task<LessonCompleteResultDto> CompleteLessonAsync(int lessonId, CancellationToken ct = default)
@@ -111,8 +114,12 @@ public class ProgressService : IProgressService
         var enrollment = await _db.Enrollments.FirstOrDefaultAsync(e => e.Id == enrollmentId, ct)
             ?? throw new NotFoundException("التسجيل غير موجود");
 
-        // بعد الإنهاء يبقى منتهيًا (حتى لو أُضيف محتوى لاحقًا)
-        if (enrollment.CompletedAt != null) return true;
+        // بعد الإنهاء يبقى منتهيًا (حتى لو أُضيف محتوى لاحقًا)، ونتأكد أن الشهادة صدرت
+        if (enrollment.CompletedAt != null)
+        {
+            await _certificates.IssueIfEligibleAsync(enrollmentId, ct);
+            return true;
+        }
 
         var total = await _db.Lessons.CountAsync(l => l.Section.CourseId == enrollment.CourseId, ct);
         var done = await _db.LessonProgresses.CountAsync(
@@ -140,7 +147,9 @@ public class ProgressService : IProgressService
         enrollment.CompletedAt = _clock.UtcNow;
         await _db.SaveChangesAsync(ct);
 
-        // TODO (مرحلة 5/6): إنشاء الشهادة (لو مفعّلة للكورس) + إشعار الطالب بتقييم الكورس
+        await _certificates.IssueIfEligibleAsync(enrollmentId, ct);
+
+        // TODO (مرحلة 6): إشعار الطالب (موقع + إيميل) بطلب تقييم الكورس
         return true;
     }
 
