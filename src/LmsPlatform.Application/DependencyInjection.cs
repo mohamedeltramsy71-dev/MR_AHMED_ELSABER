@@ -24,6 +24,7 @@ public static class DependencyInjection
         services.AddScoped<IProgressService, ProgressService>();
         services.AddScoped<ILearningService, LearningService>();
         services.AddScoped<IQuizService, QuizService>();
+        services.AddScoped<IQuizAttemptService, QuizAttemptService>();
 
         return services;
     }
