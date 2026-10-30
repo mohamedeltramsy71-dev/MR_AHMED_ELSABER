@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<IEnrollmentService, EnrollmentService>();
         services.AddScoped<IProgressService, ProgressService>();
         services.AddScoped<ILearningService, LearningService>();
+        services.AddScoped<IQuizService, QuizService>();
 
         return services;
     }
