@@ -15,12 +15,15 @@ public class CertificateService : ICertificateService
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _current;
     private readonly IDateTimeProvider _clock;
+    private readonly INotificationService _notifications;
 
-    public CertificateService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock)
+    public CertificateService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock,
+        INotificationService notifications)
     {
         _db = db;
         _current = current;
         _clock = clock;
+        _notifications = notifications;
     }
 
     public async Task<bool> IssueIfEligibleAsync(int enrollmentId, CancellationToken ct = default)
@@ -33,7 +36,8 @@ public class CertificateService : ICertificateService
                 x.StudentId,
                 x.CourseId,
                 Completed = x.CompletedAt != null,
-                Enabled = x.Course.CertificateEnabled
+                Enabled = x.Course.CertificateEnabled,
+                CourseTitle = x.Course.Title
             })
             .FirstOrDefaultAsync(ct);
 
@@ -65,7 +69,13 @@ public class CertificateService : ICertificateService
             return false;
         }
 
-        // TODO (مرحلة 6): إشعار الطالب بأن الشهادة أصبحت متاحة (موقع + إيميل اختياري)
+        // إشعار الطالب بأن الشهادة أصبحت متاحة (موقع فقط، الإيميل اختياري ومُعطّل)
+        var (title, body) = NotificationTexts.CertificateAvailable(e.CourseTitle);
+        await _notifications.NotifyAsync(e.StudentId, NotificationType.CertificateAvailable, title, body,
+            relatedEntityType: "Certificate", relatedEntityId: cert.Id,
+            actionUrl: "/student/certificates",
+            sendEmail: false, emailTemplate: "CertificateAvailable", ct: ct);
+
         return true;
     }
 
@@ -84,7 +94,7 @@ public class CertificateService : ICertificateService
         // الطالب لا يستلم شهادة غيره
         if (cert.StudentId != sid) throw new ForbiddenException();
 
-        // الاستلام مرة ثانية آمن: نرجّع الشهادة كما هي
+        // الاستلام مرة ثانية آمن: نرجّع الشهادة كما هي (بدون إشعار مكرر)
         if (cert.Status == CertificateStatus.Claimed)
             return await QueryMine(sid).FirstAsync(c => c.Id == id, ct);
 
@@ -99,7 +109,18 @@ public class CertificateService : ICertificateService
         cert.ClaimedAt = _clock.UtcNow;
         await _db.SaveChangesAsync(ct);
 
-        // TODO (مرحلة 6/7): إشعار المدرس (موقع + إيميل) بأن الطالب استلم الشهادة
+        // إشعار المدرس (موقع + إيميل) بأن الطالب استلم الشهادة
+        var studentName = await _db.Users.IgnoreQueryFilters().AsNoTracking()
+            .Where(u => u.Id == cert.StudentId)
+            .Select(u => u.FullName)
+            .FirstOrDefaultAsync(ct) ?? "طالب";
+
+        var (title, body) = NotificationTexts.CertificateClaimed(studentName, cert.Course.Title, cert.CertificateNumber);
+        await _notifications.NotifyAsync(cert.Course.TeacherId, NotificationType.CertificateClaimed, title, body,
+            relatedEntityType: "Certificate", relatedEntityId: cert.Id,
+            actionUrl: "/teacher/certificates",
+            sendEmail: true, emailTemplate: "CertificateClaimed", ct: ct);
+
         return await QueryMine(sid).FirstAsync(c => c.Id == id, ct);
     }
 

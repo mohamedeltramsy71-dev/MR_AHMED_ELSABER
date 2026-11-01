@@ -22,15 +22,18 @@ public class CourseAccessService : ICourseAccessService
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _current;
     private readonly IDateTimeProvider _clock;
+    private readonly INotificationService _notifications;
     private readonly ILogger<CourseAccessService> _logger;
     private readonly AttemptTracker _tracker;
 
     public CourseAccessService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock,
-        IMemoryCache cache, IOptions<CourseCodeOptions> options, ILogger<CourseAccessService> logger)
+        INotificationService notifications, IMemoryCache cache, IOptions<CourseCodeOptions> options,
+        ILogger<CourseAccessService> logger)
     {
         _db = db;
         _current = current;
         _clock = clock;
+        _notifications = notifications;
         _logger = logger;
         _tracker = new AttemptTracker(cache,
             options.Value.MaxFailedAttempts,
@@ -81,7 +84,7 @@ public class CourseAccessService : ICourseAccessService
 
         var student = await _db.Users.AsNoTracking()
             .Where(u => u.Id == studentId)
-            .Select(u => new { u.LevelId, u.Role })
+            .Select(u => new { u.LevelId, u.Role, u.FullName })
             .FirstOrDefaultAsync(ct)
             ?? throw new NotFoundException("المستخدم غير موجود");
 
@@ -126,6 +129,8 @@ public class CourseAccessService : ICourseAccessService
         catch (DbUpdateException)
         {
             // سباق: طلبان متزامنان لنفس الانضمام، الفهرس الفريد يمنع التكرار
+            _db.Enrollments.Remove(enrollment);
+
             var dupId = await FindEnrollmentIdAsync(studentId, course.Id, ct);
             if (dupId != 0)
                 return new EnrollResultDto { EnrollmentId = dupId, CourseId = course.Id, AlreadyEnrolled = true };
@@ -134,7 +139,12 @@ public class CourseAccessService : ICourseAccessService
 
         _tracker.Reset(key);
 
-        // TODO (مرحلة الإشعارات): إشعار المدرس (موقع + إيميل) بانضمام الطالب
+        // إشعار المدرس (موقع + إيميل) بانضمام الطالب، مرة واحدة فقط
+        var (title, body) = NotificationTexts.StudentEnrolled(student.FullName, course.Title);
+        await _notifications.NotifyAsync(course.TeacherId, NotificationType.StudentEnrolled, title, body,
+            relatedEntityType: "Course", relatedEntityId: course.Id,
+            actionUrl: $"/teacher/courses/{course.Id}?tab=students",
+            sendEmail: true, emailTemplate: "StudentEnrolled", ct: ct);
 
         return new EnrollResultDto { EnrollmentId = enrollment.Id, CourseId = course.Id, AlreadyEnrolled = false };
     }

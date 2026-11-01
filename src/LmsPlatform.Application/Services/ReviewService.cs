@@ -3,6 +3,7 @@ using LmsPlatform.Application.Common.Exceptions;
 using LmsPlatform.Application.DTOs.Reviews;
 using LmsPlatform.Application.Interfaces;
 using LmsPlatform.Domain.Entities;
+using LmsPlatform.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace LmsPlatform.Application.Services;
@@ -14,12 +15,15 @@ public class ReviewService : IReviewService
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _current;
     private readonly IDateTimeProvider _clock;
+    private readonly INotificationService _notifications;
 
-    public ReviewService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock)
+    public ReviewService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock,
+        INotificationService notifications)
     {
         _db = db;
         _current = current;
         _clock = clock;
+        _notifications = notifications;
     }
 
     // ---------- الطالب ----------
@@ -81,7 +85,7 @@ public class ReviewService : IReviewService
             throw new ConflictException(ErrorCodes.ReviewAlreadyExists, "قدّمت تقييمك لهذا الكورس بالفعل، يمكنك تعديله");
         }
 
-        // TODO (مرحلة 6/7): إشعار المدرس (موقع + إيميل) بتقييم جديد
+        await NotifyTeacherAsync(review, ct);
         return ToDto(review);
     }
 
@@ -280,6 +284,34 @@ public class ReviewService : IReviewService
     }
 
     // ---------- Helpers ----------
+
+    // إشعار المدرس (موقع + إيميل). التقييم المجهول: لا اسم في النص إطلاقًا
+    private async Task NotifyTeacherAsync(CourseReview review, CancellationToken ct)
+    {
+        var course = await _db.Courses.AsNoTracking()
+            .Where(c => c.Id == review.CourseId)
+            .Select(c => new { c.TeacherId, c.Title })
+            .FirstOrDefaultAsync(ct);
+
+        if (course is null) return;
+
+        string? studentName = null;
+        if (!review.IsAnonymous)
+        {
+            studentName = await _db.Users.AsNoTracking()
+                .Where(u => u.Id == review.StudentId)
+                .Select(u => u.FullName)
+                .FirstOrDefaultAsync(ct);
+        }
+
+        var (title, body) = NotificationTexts.ReviewSubmitted(course.Title, review.Rating,
+            studentName, review.LikedText, review.ImproveText);
+
+        await _notifications.NotifyAsync(course.TeacherId, NotificationType.ReviewSubmitted, title, body,
+            relatedEntityType: "Review", relatedEntityId: review.Id,
+            actionUrl: "/teacher/reviews",
+            sendEmail: true, emailTemplate: "ReviewSubmitted", ct: ct);
+    }
 
     private async Task<EnrollmentInfo> GetEnrollmentAsync(int courseId, CancellationToken ct)
     {

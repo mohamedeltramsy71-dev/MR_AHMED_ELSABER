@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 مكتملة (ما عدا الإشعارات)، والمرحلة 3 شبه مكتملة، والمرحلة 6 (الوقت الفعلي) جارية.
+> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 7 (الإيميلات والمذكرات) جارية.
 
 ## طريقة الاستخدام
 
@@ -94,10 +94,10 @@ LmsPlatform/
 │   │   │   ├── 🟩 ICertificateService.cs
 │   │   │   ├── 🟩 ICertificatePdfGenerator.cs
 │   │   │   ├── ⬜ INoteService.cs
-│   │   │   ├── ⬜ IChatService.cs
-│   │   │   ├── ⬜ INotificationService.cs
-│   │   │   ├── ⬜ IRealtimeNotifier.cs
-│   │   │   ├── ⬜ IPresenceTracker.cs
+│   │   │   ├── 🟩 IChatService.cs
+│   │   │   ├── 🟩 INotificationService.cs
+│   │   │   ├── 🟩 IRealtimeNotifier.cs
+│   │   │   ├── 🟩 IPresenceTracker.cs
 │   │   │   ├── ⬜ IEmailSender.cs
 │   │   │   ├── ⬜ IEmailQueue.cs
 │   │   │   ├── ⬜ IEmailTemplateRenderer.cs
@@ -179,11 +179,11 @@ LmsPlatform/
 │   │   │   │   ├── 🟩 ReviewFilter.cs
 │   │   │   │   └── 🟩 ReviewSummaryDto.cs
 │   │   │   ├── Chat/
-│   │   │   │   ├── ⬜ ConversationDto.cs
-│   │   │   │   ├── ⬜ ChatMessageDto.cs
-│   │   │   │   └── ⬜ SendMessageRequest.cs
+│   │   │   │   ├── 🟩 ConversationDto.cs
+│   │   │   │   ├── 🟩 ChatMessageDto.cs
+│   │   │   │   └── 🟩 SendMessageRequest.cs
 │   │   │   ├── Notifications/
-│   │   │   │   └── ⬜ NotificationDto.cs
+│   │   │   │   └── 🟩 NotificationDto.cs
 │   │   │   ├── Dashboard/
 │   │   │   │   └── ⬜ TeacherDashboardDto.cs
 │   │   │   └── Profile/
@@ -224,8 +224,8 @@ LmsPlatform/
 │   │   │   ├── 🟩 ReviewService.cs
 │   │   │   ├── 🟩 CertificateService.cs
 │   │   │   ├── ⬜ NoteService.cs
-│   │   │   ├── ⬜ ChatService.cs
-│   │   │   ├── ⬜ NotificationService.cs
+│   │   │   ├── 🟩 ChatService.cs
+│   │   │   ├── 🟩 NotificationService.cs
 │   │   │   ├── ⬜ DashboardService.cs
 │   │   │   └── ⬜ ProfileService.cs
 │   │   └── 🟩 DependencyInjection.cs
@@ -300,15 +300,15 @@ LmsPlatform/
 │       │   ├── 🟩 CertificatesController.cs   # /api/student|teacher/certificates + verify
 │       │   ├── ⬜ NotesController.cs   # /api/student|teacher/notes
 │       │   ├── 🟩 ReviewsController.cs   # /api/student|teacher/reviews
-│       │   ├── ⬜ ChatController.cs   # /api/chat
-│       │   ├── ⬜ NotificationsController.cs   # /api/notifications
+│       │   ├── 🟩 ChatController.cs   # /api/chat
+│       │   ├── 🟩 NotificationsController.cs   # /api/notifications
 │       │   ├── ⬜ DashboardController.cs   # /api/teacher/dashboard
 │       │   ├── ⬜ ProfileController.cs   # /api/profile
 │       │   └── ⬜ HealthController.cs   # /health
 │       ├── Hubs/
-│       │   ├── ⬜ AppHub.cs   # /hubs/app
-│       │   ├── ⬜ PresenceTracker.cs
-│       │   ├── ⬜ SignalRRealtimeNotifier.cs
+│       │   ├── 🟩 AppHub.cs   # /hubs/app
+│       │   ├── 🟩 PresenceTracker.cs
+│       │   ├── 🟩 SignalRRealtimeNotifier.cs
 │       │   └── ⬜ UserIdProvider.cs
 │       ├── Middleware/
 │       │   └── 🟩 ExceptionHandlingMiddleware.cs
@@ -347,8 +347,8 @@ LmsPlatform/
 - ⬜ **3. الكورسات** — Courses، Sections، Lessons، رفع الملفات، كود الدخول، Explore والانضمام بالكود _(جارية: اكتمل الكود والـ CRUD والرفع وتجربة الطالب؛ الباقي: تجربة alreadyEnrolled وLEVEL_MISMATCH وإلغاء النشر، إشعار المدرس (مرحلة 6/7)، روابط Bunny الموقّعة)_
 - 🟩 **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء _(مكتملة واتجرّبت: learn وcomplete وposition وhome وشروط الإنهاء)_
 - 🟩 **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(مكتملة ما عدا الإشعارات)_
-- ⬜ **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات _(جارية: 6.1 الإشعارات + AppHub + الحضور، 6.2 الشات، 6.3 ربط الإشعارات بالأحداث)_
-- ⬜ **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes
+- 🟩 **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات _(مكتملة واتجرّبت لحظيًا؛ إشعارات الإنهاء والشهادة والتقييم لم تُجرَّب يدويًا؛ الإيميل في مرحلة 7)_
+- ⬜ **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes _(جارية: 7.1 طابور الإيميل، 7.2 المذكرات، 7.3 إيميل ترحيب الطالب)_
 - ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات
 - ⬜ **9. النشر** — إعداد الاستضافة وSQL Server وSMTP وSSL، ديبلوي (Angular داخل wwwroot)
 
@@ -356,7 +356,7 @@ LmsPlatform/
 
 - 🟩 **الاعتماديات:** `Domain` بلا اعتماديات ← `Application` يعتمد على `Domain` فقط (يستخدم `IAppDbContext` بدل الاعتماد على Infrastructure) ← `Infrastructure` و`API` يعتمدان على `Application`.
 - 🟩 **لا Repositories:** الخدمات تستعلم عن `IAppDbContext` مباشرة (`AsNoTracking` للقراءة، و`Select` إلى DTO) لتبسيط الكود وتخفيف الذاكرة (512 MB).
-- ⬜ **الـ Push اللحظي:** الخدمات تنادي `IRealtimeNotifier` (واجهة في Application) وتنفيذها `SignalRRealtimeNotifier` في طبقة API لأنه يحتاج `IHubContext<AppHub>`.
+- 🟩 **الـ Push اللحظي:** الخدمات تنادي `IRealtimeNotifier` (واجهة في Application) وتنفيذها `SignalRRealtimeNotifier` في طبقة API لأنه يحتاج `IHubContext<AppHub>`.
 - 🟩 **القفل المؤقت** لمحاولات الدخول الخاطئة ومحاولات كود الكورس يُخزَّن في `IMemoryCache` (لا يوجد جدول له)، فيُصفَّر عند Recycle؛ لذلك يوجد أيضًا `Rate Limiting` كحماية إضافية.
 - ⬜ **الإيميلات** لا تُرسل داخل الـ Request؛ تُكتب في `EmailOutbox` ثم `EmailOutboxWorker` يرسلها (حتى 5 محاولات).
 - ⬜ **الملفات الخاصة** (دروس PDF، مرفقات الشات، المذكرات، الشهادات) تُحفظ في `App_Data/private` وتُقدَّم فقط عبر Endpoints تتحقق من الصلاحية والملكية.
@@ -935,37 +935,37 @@ app.MapFallbackToFile("index.html");
 - ⬜ `DeliverAsync(id, files, reply)` (حفظ الملفات + إشعار + إيميل بالمرفقات)
 - ⬜ `RejectAsync(id, reply)`
 
-#### ⬜ `IChatService` — Application
+#### 🟩 `IChatService` — Application
 
-- ⬜ `GetConversationsAsync()` (المدرس)
-- ⬜ `StartWithAsync(studentId)`
-- ⬜ `GetMyConversationAsync()` (الطالب)
-- ⬜ `GetMessagesAsync(conversationId, beforeId, take)`
-- ⬜ `SendAsync(conversationId, content, attachment?)` (حفظ + عدّادات + Push + إشعار + إيميل بـ Throttling)
-- ⬜ `MarkReadAsync(conversationId)`
-- ⬜ `GetUnreadCountAsync()`
-- ⬜ `SaveAttachmentAsync(...)` / `GetAttachmentAsync(messageId)`
+- 🟩 `GetConversationsAsync()` (المدرس)
+- 🟩 `StartWithAsync(studentId)`
+- 🟩 `GetMyConversationAsync()` (الطالب)
+- 🟩 `GetMessagesAsync(conversationId, beforeId, take)`
+- 🟩 `SendAsync(conversationId, content, attachment?)` (حفظ + عدّادات + Push + إشعار + إيميل بـ Throttling) _(الإيميل مؤجّل للمرحلة 7)_
+- 🟩 `MarkReadAsync(conversationId)`
+- 🟩 `GetUnreadCountAsync()`
+- 🟩 `SaveAttachmentAsync(...)` / `GetAttachmentAsync(messageId)`
 
-#### ⬜ `INotificationService` — Application
+#### 🟩 `INotificationService` — Application
 
-- ⬜ `NotifyAsync(userId, type, title, body, entityType?, entityId?, actionUrl?, sendEmail, template?)` (يحفظ + Push + يضيف الإيميل للطابور)
-- ⬜ `ListAsync(unreadOnly, page)`
-- ⬜ `GetUnreadCountAsync()`
-- ⬜ `MarkReadAsync(id)` / `MarkAllReadAsync()`
-- ⬜ `DeleteAsync(id)`
+- 🟩 `NotifyAsync(userId, type, title, body, entityType?, entityId?, actionUrl?, sendEmail, template?)` (يحفظ + Push + يضيف الإيميل للطابور) _(الإيميل مؤجّل للمرحلة 7)_
+- 🟩 `ListAsync(unreadOnly, page)`
+- 🟩 `GetUnreadCountAsync()`
+- 🟩 `MarkReadAsync(id)` / `MarkAllReadAsync()`
+- 🟩 `DeleteAsync(id)`
 
-#### ⬜ `IRealtimeNotifier` — API (SignalRRealtimeNotifier)
+#### 🟩 `IRealtimeNotifier` — API (SignalRRealtimeNotifier)
 
-- ⬜ `PushNotificationAsync(userId, dto)`
-- ⬜ `PushMessageAsync(userId, dto)`
-- ⬜ `PushMessagesReadAsync(userId, conversationId)`
-- ⬜ `PushUnreadCountAsync(userId, counts)`
-- ⬜ `PushPresenceAsync(userIds, userId, isOnline)`
+- 🟩 `PushNotificationAsync(userId, dto)`
+- 🟩 `PushMessageAsync(userId, dto)`
+- 🟩 `PushMessagesReadAsync(userId, conversationId)`
+- 🟩 `PushUnreadCountAsync(userId, counts)`
+- 🟩 `PushPresenceAsync(userIds, userId, isOnline)`
 
-#### ⬜ `IPresenceTracker` — API
+#### 🟩 `IPresenceTracker` — API
 
-- ⬜ `UserConnected` / `UserDisconnected` (عدّاد اتصالات لكل مستخدم)
-- ⬜ `IsOnline(userId)`
+- 🟩 `UserConnected` / `UserDisconnected` (عدّاد اتصالات لكل مستخدم)
+- 🟩 `IsOnline(userId)`
 
 #### ⬜ `IEmailSender` — Infrastructure
 
@@ -1010,7 +1010,7 @@ app.MapFallbackToFile("index.html");
 - 🟩 الكورس غير المنشور لا يظهر للطلاب مطلقًا، ولا يمكن التسجيل فيه.
 - 🟩 الطالب يرى ويسجّل فقط في الكورسات المنشورة التي يطابق `LevelId` الخاص بها مستواه. الفحص يتم **في السيرفر** وليس في الواجهة فقط.
 - ⬜ التسجيل مرة واحدة لكل (طالب، كورس)؛ التكرار يعيد التسجيل القائم.
-- ⬜ عند الانضمام بالكود ينشأ إشعار للمدرس (موقع + إيميل).
+- 🟩 عند الانضمام بالكود ينشأ إشعار للمدرس (موقع + إيميل). _(الإيميل مؤجّل للمرحلة 7)_
 - ⬜ تعديل كورس منشور مسموح، وعند حذف درس تُعاد حسابات نسب التقدّم لاحقًا.
 
 ### كود دخول الكورس
@@ -1020,7 +1020,7 @@ app.MapFallbackToFile("index.html");
 - 🟩 الطالب يكتب الكود **مرة واحدة فقط**؛ عند صحته ينشأ `Enrollment` ويُفتح له الكورس دائمًا بدون كود بعدها.
 - 🟩 تُنظَّف المدخلات (إزالة المسافات والشرطة وتحويل لأحرف كبيرة) قبل المقارنة.
 - ⬜ الفحوصات بالترتيب: الكورس موجود ← منشور ← من مستوى الطالب (`LEVEL_MISMATCH`) ← الكود صحيح (`INVALID_ACCESS_CODE`). المدرس لا يمكنه الانضمام كطالب.
-- ⬜ لو الطالب مسجَّل بالفعل يُعاد التسجيل القائم (`alreadyEnrolled = true`) دون إشعار مكرر.
+- 🟩 لو الطالب مسجَّل بالفعل يُعاد التسجيل القائم (`alreadyEnrolled = true`) دون إشعار مكرر.
 - 🟩 **تجديد الكود** من المدرس يُبطل الكود القديم للمنضمين الجدد فقط، والطلاب المسجَّلون لا يتأثرون.
 - 🟩 حماية من التخمين: 5 محاولات خاطئة خلال 10 دقائق لنفس الطالب ← قفل 10 دقائق (`ACCESS_CODE_LOCKED`) + `Rate Limiting` على مسارات الانضمام، وتُسجَّل المحاولات الفاشلة.
 
@@ -1028,18 +1028,18 @@ app.MapFallbackToFile("index.html");
 
 - 🟩 يحق للطالب تقييم الكورس فقط بعد **إنهائه** (`CompletedAt` غير فارغ)، وإلا `REVIEW_NOT_ALLOWED`.
 - 🟩 تقييم **واحد** لكل (طالب، كورس)، ويمكن تعديله لاحقًا (`UpdatedAt`).
-- ⬜ عند إنهاء الكورس: يصل الطالب إشعار (+ إيميل) بطلب التقييم، ويظهر له نموذج التقييم في المشغّل وأيقونة "قيّم الكورس" في كورساتي. التقييم **اختياري** افتراضيًا ولا يتكرر التذكير.
+- 🟩 عند إنهاء الكورس: يصل الطالب إشعار (+ إيميل) بطلب التقييم، ويظهر له نموذج التقييم في المشغّل وأيقونة "قيّم الكورس" في كورساتي. التقييم **اختياري** افتراضيًا ولا يتكرر التذكير. _(الإيميل مؤجّل للمرحلة 7)_
 - 🟩 لو فعّل المدرس `ReviewRequiredForCertificate` على الكورس لا يستلم الطالب الشهادة قبل التقييم (`REVIEW_REQUIRED`).
 - 🟩 التقييم **المجهول**: لا يُرجع السيرفر اسم الطالب ولا معرّفه للمدرس إطلاقًا.
-- ⬜ عند إرسال تقييم يصل المدرس إشعار (موقع + إيميل) ويُعدّ تقييمًا "جديدًا" حتى يطّلع عليه (`TeacherSeenAt`).
+- 🟩 عند إرسال تقييم يصل المدرس إشعار (موقع + إيميل) ويُعدّ تقييمًا "جديدًا" حتى يطّلع عليه (`TeacherSeenAt`). _(الإيميل مؤجّل للمرحلة 7)_
 - 🟩 إحصائيات المدرس (المتوسط، التوزيع، نسبة التوصية، الاتجاه الشهري) تُحسب في السيرفر ويمكن تصفيتها بالكورس والفترة.
 
 ### التقدّم والإنهاء والشهادة
 
 - 🟩 `ProgressPercent = الدروس المكتملة ÷ إجمالي الدروس × 100`.
 - 🟩 يُعتبر الكورس **منتهيًا** عندما: يكتمل 100% من الدروس **و**ينجح الطالب في كل كويز مفعّل فيه `IsRequiredForCertificate`.
-- ⬜ عند الإنهاء يُملأ `CompletedAt` وتُنشأ شهادة بحالة `Available` وتظهر للطالب مع إشعار.
-- ⬜ عندما يضغط الطالب **استلام الشهادة** تصبح `Claimed` ويُسجَّل `ClaimedAt` ويصل المدرس إشعار، وتظهر في صفحة شهادات المدرس.
+- 🟩 عند الإنهاء يُملأ `CompletedAt` وتُنشأ شهادة بحالة `Available` وتظهر للطالب مع إشعار.
+- 🟩 عندما يضغط الطالب **استلام الشهادة** تصبح `Claimed` ويُسجَّل `ClaimedAt` ويصل المدرس إشعار، وتظهر في صفحة شهادات المدرس.
 - 🟩 إن كان `ReviewRequiredForCertificate` مفعّلًا يُشترط أن يكون الطالب قد قدّم تقييمه قبل الاستلام.
 - 🟩 الشهادة تُولَّد PDF باسم الطالب والكورس والتاريخ ورقم الشهادة، ويمكن التحقق منها برقمها.
 
@@ -1059,8 +1059,8 @@ app.MapFallbackToFile("index.html");
 ### الشات
 
 - ⬜ الطالب يتحدث مع المدرس فقط، ولا يوجد شات بين الطلاب.
-- ⬜ عند أول رسالة تُنشأ `Conversation` تلقائيًا.
-- ⬜ تُعتبر الرسائل مقروءة عندما يفتح الطرف الآخر المحادثة، وتصفَّر عدّاداته.
+- 🟩 عند أول رسالة تُنشأ `Conversation` تلقائيًا.
+- 🟩 تُعتبر الرسائل مقروءة عندما يفتح الطرف الآخر المحادثة، وتصفَّر عدّاداته.
 - ⬜ لتفادي إغراق الإيميل: إيميل الرسالة يُرسل إذا لم يُرسَل إيميل لنفس المحادثة خلال آخر 10 دقائق ولم يقرأ المستقبِل الرسائل (الفترة قابلة للضبط).
 
 ## 9) الـ Endpoints (REST)
@@ -1197,25 +1197,25 @@ app.MapFallbackToFile("index.html");
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/chat/conversations` | المدرس | قائمة المحادثات: الطالب، آخر رسالة، غير المقروء، متصل/لا |
-| ⬜ | `POST` | `/api/chat/conversations/with/{studentId}` | المدرس | يبدأ أو يجلب محادثة مع طالب |
-| ⬜ | `GET` | `/api/chat/conversation` | الطالب | محادثة الطالب مع المدرس (تُنشأ إن لم توجد) |
-| ⬜ | `GET` | `/api/chat/conversations/{id}/messages` | أي مستخدم | query: `beforeId, take=30` للتحميل بالصفحات |
-| ⬜ | `POST` | `/api/chat/conversations/{id}/messages` | أي مستخدم | body: `content` (احتياط عند انقطاع SignalR) |
-| ⬜ | `POST` | `/api/chat/conversations/{id}/attachment` | أي مستخدم | multipart: مرفق (صورة/PDF، حد 10MB) |
-| ⬜ | `POST` | `/api/chat/conversations/{id}/read` | أي مستخدم | تعليم رسائل المحادثة مقروءة وتصفير العدّاد |
-| ⬜ | `GET` | `/api/chat/unread-count` | أي مستخدم | إجمالي غير المقروء |
-| ⬜ | `GET` | `/api/chat/attachments/{messageId}` | أي مستخدم | تحميل مرفق رسالة (لطرفي المحادثة فقط) |
+| 🟩 | `GET` | `/api/chat/conversations` | المدرس | قائمة المحادثات: الطالب، آخر رسالة، غير المقروء، متصل/لا |
+| 🟩 | `POST` | `/api/chat/conversations/with/{studentId}` | المدرس | يبدأ أو يجلب محادثة مع طالب |
+| 🟩 | `GET` | `/api/chat/conversation` | الطالب | محادثة الطالب مع المدرس (تُنشأ إن لم توجد) |
+| 🟩 | `GET` | `/api/chat/conversations/{id}/messages` | أي مستخدم | query: `beforeId, take=30` للتحميل بالصفحات |
+| 🟩 | `POST` | `/api/chat/conversations/{id}/messages` | أي مستخدم | body: `content` (احتياط عند انقطاع SignalR) |
+| 🟩 | `POST` | `/api/chat/conversations/{id}/attachment` | أي مستخدم | multipart: مرفق (صورة/PDF، حد 10MB) |
+| 🟩 | `POST` | `/api/chat/conversations/{id}/read` | أي مستخدم | تعليم رسائل المحادثة مقروءة وتصفير العدّاد |
+| 🟩 | `GET` | `/api/chat/unread-count` | أي مستخدم | إجمالي غير المقروء |
+| 🟩 | `GET` | `/api/chat/attachments/{messageId}` | أي مستخدم | تحميل مرفق رسالة (لطرفي المحادثة فقط) |
 
 ### 9.10 الإشعارات Notifications
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/notifications` | أي مستخدم | query: `unreadOnly, page, pageSize` |
-| ⬜ | `GET` | `/api/notifications/unread-count` | أي مستخدم | عدد غير المقروء للجرس |
-| ⬜ | `PATCH` | `/api/notifications/{id}/read` | أي مستخدم | تعليم إشعار مقروءًا |
-| ⬜ | `POST` | `/api/notifications/read-all` | أي مستخدم | تعليم الكل مقروءًا |
-| ⬜ | `DELETE` | `/api/notifications/{id}` | أي مستخدم |  |
+| 🟩 | `GET` | `/api/notifications` | أي مستخدم | query: `unreadOnly, page, pageSize` |
+| 🟩 | `GET` | `/api/notifications/unread-count` | أي مستخدم | عدد غير المقروء للجرس |
+| 🟩 | `PATCH` | `/api/notifications/{id}/read` | أي مستخدم | تعليم إشعار مقروءًا |
+| 🟩 | `POST` | `/api/notifications/read-all` | أي مستخدم | تعليم الكل مقروءًا |
+| 🟩 | `DELETE` | `/api/notifications/{id}` | أي مستخدم |  |
 
 ### 9.11 لوحة التحكم والملف الشخصي
 
@@ -1248,27 +1248,27 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 
 ### المجموعات (Groups)
 
-- ⬜ عند الاتصال يُضاف المستخدم إلى مجموعة خاصة به `user-{id}` تُستخدم لدفع الإشعارات والرسائل إليه.
-- ⬜ لا حاجة لمجموعات للمحادثات لأن كل محادثة بين طرفين معروفين.
+- 🟩 عند الاتصال يُضاف المستخدم إلى مجموعة خاصة به `user-{id}` تُستخدم لدفع الإشعارات والرسائل إليه.
+- 🟩 لا حاجة لمجموعات للمحادثات لأن كل محادثة بين طرفين معروفين.
 
 ### الدوال التي يستدعيها العميل (Client → Server)
 
 |  | الدالة | المعاملات | الوظيفة |
 |---|---|---|---|
-| ⬜ | `SendMessage` | conversationId, content | يحفظ الرسالة، يحدّث العدّادات، يدفعها للطرف الآخر، وينشئ إشعارًا (+ إيميل عند الشروط) |
-| ⬜ | `MarkAsRead` | conversationId | يعلّم الرسائل مقروءة ويبلّغ المرسِل |
-| ⬜ | `Typing` | conversationId, isTyping | مؤشر "يكتب الآن" للطرف الآخر |
+| 🟩 | `SendMessage` | conversationId, content | يحفظ الرسالة، يحدّث العدّادات، يدفعها للطرف الآخر، وينشئ إشعارًا (+ إيميل عند الشروط) |
+| 🟩 | `MarkAsRead` | conversationId | يعلّم الرسائل مقروءة ويبلّغ المرسِل |
+| 🟩 | `Typing` | conversationId, isTyping | مؤشر "يكتب الآن" للطرف الآخر |
 
 ### الأحداث التي يستقبلها العميل (Server → Client)
 
 |  | الحدث | البيانات | الاستخدام في Angular |
 |---|---|---|---|
-| ⬜ | `ReceiveMessage` | message{id, conversationId, senderId, content, sentAt} | يضاف للمحادثة المفتوحة أو يزيد العدّاد |
-| ⬜ | `MessagesRead` | conversationId, readAt | يحوّل علامة الرسائل إلى "مقروءة" |
-| ⬜ | `UserTyping` | conversationId, isTyping | يظهر مؤشر الكتابة |
-| ⬜ | `ReceiveNotification` | notification{id, type, title, body, actionUrl, createdAt} | يضاف لقائمة الجرس ويزيد العدّاد ويظهر Toast |
-| ⬜ | `UnreadCountChanged` | notifications, messages | تحديث شارات الجرس والشات |
-| ⬜ | `PresenceChanged` | userId, isOnline | نقطة "متصل" بجانب الطالب |
+| 🟩 | `ReceiveMessage` | message{id, conversationId, senderId, content, sentAt} | يضاف للمحادثة المفتوحة أو يزيد العدّاد |
+| 🟩 | `MessagesRead` | conversationId, readAt | يحوّل علامة الرسائل إلى "مقروءة" |
+| 🟩 | `UserTyping` | conversationId, isTyping | يظهر مؤشر الكتابة |
+| 🟩 | `ReceiveNotification` | notification{id, type, title, body, actionUrl, createdAt} | يضاف لقائمة الجرس ويزيد العدّاد ويظهر Toast |
+| 🟩 | `UnreadCountChanged` | notifications, messages | تحديث شارات الجرس والشات |
+| 🟩 | `PresenceChanged` | userId, isOnline | نقطة "متصل" بجانب الطالب |
 
 ### في Angular
 
@@ -1289,7 +1289,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | ⬜ | طالب طلب مذكرة | المدرس | ✔ | ✔ | صفحة طلبات المذكرات |
 | ⬜ | المدرس سلّم المذكرة | الطالب | ✔ | ✔ + مرفقات | صفحة مذكراتي |
 | ⬜ | المدرس رفض الطلب | الطالب | ✔ | ✔ | صفحة مذكراتي |
-| ⬜ | الشهادة أصبحت متاحة | الطالب | ✔ | اختياري | صفحة شهاداتي |
+| 🟩 | الشهادة أصبحت متاحة | الطالب | ✔ | اختياري | صفحة شهاداتي |
 | ⬜ | الطالب أنهى الكورس (طلب تقييم) | الطالب | ✔ | ✔ | صفحة تقييم الكورس |
 | ⬜ | الطالب أرسل تقييمًا | المدرس | ✔ | ✔ | صفحة التقييمات |
 | ⬜ | الطالب استلم الشهادة | المدرس | ✔ | ✔ | صفحة الشهادات |
@@ -1373,7 +1373,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | 🟩 | السؤال SingleChoice | 2 اختيارات على الأقل وإجابة صحيحة **واحدة بالضبط** |
 | 🟩 | السؤال MultipleChoice | 3 اختيارات على الأقل وإجابة صحيحة **واحدة أو أكثر** |
 | 🟩 | السؤال TrueFalse | اختياران بالضبط وإجابة صحيحة واحدة |
-| ⬜ | الرسالة: `content` | من 1 إلى 4000 (أو مرفق) |
+| 🟩 | الرسالة: `content` | من 1 إلى 4000 (أو مرفق) |
 | ⬜ | طلب المذكرة: `message` | حتى 1000 |
 | ⬜ | رد المدرس: `reply` | حتى 1000 |
 | 🟩 | كود الدخول: `accessCode` | مطلوب، يُنظَّف (trim + أحرف كبيرة + إزالة `-` والمسافات)، 8 أحرف من الأبجدية المسموحة |
@@ -1388,7 +1388,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 |---|---|---|---|---|
 | ⬜ | غلاف الكورس / الصورة الشخصية | jpg, png, webp | 2 MB / 1 MB | `wwwroot/uploads` (عام) |
 | 🟩 | ملف درس PDF | pdf | 20 MB | `App_Data/private/lessons` (خاص) |
-| ⬜ | مرفق الشات | jpg, png, webp, pdf | 10 MB | `App_Data/private/chat` (خاص) |
+| 🟩 | مرفق الشات | jpg, png, webp, pdf | 10 MB | `App_Data/private/chat` (خاص) |
 | ⬜ | ملفات المذكرات | pdf, docx, pptx, zip, jpg, png | 25 MB للملف، 5 ملفات | `App_Data/private/notes` (خاص) |
 | — | الشهادات المولَّدة | pdf | — | `App_Data/private/certificates` (خاص) | _(غير مستخدم: الشهادة لا تُحفظ)_
 
@@ -1449,7 +1449,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | ⬜ | الصلاحيات | Policies (`TeacherOnly`, `StudentOnly`) + فحص **ملكية المورد** والمستوى داخل الخدمات. |
 | ⬜ | السيرفر هو الحَكَم | فلترة الكورسات بالمستوى، حساب درجات الاختبار، وحالة الشهادة كلها في السيرفر، ولا يُعتمد على الواجهة. |
 | ⬜ | رفع الملفات | فحص الامتداد والحجم والـ ContentType، تسمية عشوائية، حفظ ملفات المذكرات والمرفقات **خارج** `wwwroot` وتقديمها عبر Endpoint يتحقق من الصلاحية. |
-| ⬜ | SignalR | JWT إجباري على الـ Hub، والتحقق من أن المرسِل طرف في المحادثة قبل الإرسال، وحد أقصى لطول الرسالة ومعدلها. |
+| 🟩 | SignalR | JWT إجباري على الـ Hub، والتحقق من أن المرسِل طرف في المحادثة قبل الإرسال، وحد أقصى لطول الرسالة ومعدلها. |
 | ⬜ | XSS / الحقن | EF Core Parameterized Queries، و Angular يهرب المخرجات افتراضيًا، وتنظيف HTML لدروس النص. |
 | ⬜ | النقل | HTTPS إجباري + HSTS + Security Headers. |
 | ⬜ | السجلات | Serilog، ولا تُسجَّل كلمات المرور أو التوكنات، وتُتتبَّع أخطاء الإيميل. |
@@ -1543,7 +1543,7 @@ ng serve --proxy-config proxy.conf.json
 | 🟩 | Explore | طالب مستوى 2 | يرى كورسات المستوى 2 المنشورة فقط |
 | ⬜ | Explore | طالب يفتح كورس مستوى آخر برابط مباشر | 403 `LEVEL_MISMATCH` |
 | ⬜ | التسجيل | طالب يدخل كود كورس مستواه | يظهر في كورساتي، وللمدرس إشعار لحظي + إيميل |
-| ⬜ | التسجيل | إدخال الكود مرتين لنفس الكورس | لا يتكرر التسجيل ولا الإشعار (`alreadyEnrolled`) |
+| 🟩 | التسجيل | إدخال الكود مرتين لنفس الكورس | لا يتكرر التسجيل ولا الإشعار (`alreadyEnrolled`) |
 | 🟩 | التقدّم | إكمال 5 من 10 دروس | `progressPercent = 50` |
 | 🟩 | الفيديو | إغلاق الدرس وإعادة فتحه | يستكمل من آخر موضع محفوظ |
 | ⬜ | الكويز | جلب أسئلة الكويز | لا يوجد `isCorrect` في الرد |
@@ -1558,7 +1558,7 @@ ng serve --proxy-config proxy.conf.json
 | ⬜ | المذكرات | المدرس يسلّم بملف PDF | للطالب إشعار لحظي + إيميل بالمرفق، ويحمّل الملف من الموقع |
 | ⬜ | المذكرات | طالب آخر يطلب رابط الملف | 403 |
 | ⬜ | الشات | الطالب يرسل رسالة والمدرس متصل | تصل فورًا مع إشعار، ويُرسل إيميل بحسب الـ Throttling |
-| ⬜ | الشات | المدرس يفتح المحادثة | تُعلَّم مقروءة، ويظهر للطالب "مقروء" ويُصفَّر العدّاد |
+| 🟩 | الشات | المدرس يفتح المحادثة | تُعلَّم مقروءة، ويظهر للطالب "مقروء" ويُصفَّر العدّاد |
 | ⬜ | الشات | انقطاع الإنترنت ثم عودته | يعيد الاتصال تلقائيًا ويجلب الرسائل الفائتة |
 | ⬜ | الإشعارات | تعليم الكل كمقروء | العدّاد يصبح صفرًا في كل التبويبات المفتوحة |
 | ⬜ | الإيميل | فشل SMTP مؤقت | يُعاد إرساله حتى 5 محاولات ولا يتعطل الطلب الأصلي |
@@ -1648,7 +1648,7 @@ builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 30 * 1024 * 
 | ⬜ | الصفحة الرئيسية | فتح الدومين | تظهر صفحة الدخول بدون أخطاء Console |
 | ⬜ | Deep Link | فتح `/student/explore` مباشرة ثم Refresh | لا يظهر 404 |
 | ⬜ | الدخول | تسجيل دخول المدرس ثم طالب | تحويل صحيح حسب الدور |
-| ⬜ | WebSockets | DevTools ← Network ← WS | اتصال `/hubs/app` بحالة 101 وليس LongPolling |
+| 🟩 | WebSockets | DevTools ← Network ← WS | اتصال `/hubs/app` بحالة 101 وليس LongPolling |
 | ⬜ | الشات اللحظي | نافذتان (مدرس وطالب) | الرسالة تصل فورًا بدون Refresh |
 | ⬜ | الإشعار اللحظي | تسجيل طالب في كورس | يصل المدرس إشعار فوري وإيميل |
 | ⬜ | SMTP | إشعار إيميل حقيقي | يصل للـ Gmail خلال دقيقة |

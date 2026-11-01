@@ -14,14 +14,16 @@ public class ProgressService : IProgressService
     private readonly ICurrentUser _current;
     private readonly IDateTimeProvider _clock;
     private readonly ICertificateService _certificates;
+    private readonly INotificationService _notifications;
 
     public ProgressService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock,
-        ICertificateService certificates)
+        ICertificateService certificates, INotificationService notifications)
     {
         _db = db;
         _current = current;
         _clock = clock;
         _certificates = certificates;
+        _notifications = notifications;
     }
 
     public async Task<LessonCompleteResultDto> CompleteLessonAsync(int lessonId, CancellationToken ct = default)
@@ -149,7 +151,18 @@ public class ProgressService : IProgressService
 
         await _certificates.IssueIfEligibleAsync(enrollmentId, ct);
 
-        // TODO (مرحلة 6): إشعار الطالب (موقع + إيميل) بطلب تقييم الكورس
+        // إشعار الطالب (موقع + إيميل) بطلب تقييم الكورس: مرة واحدة فقط عند لحظة الإنهاء
+        var courseTitle = await _db.Courses.AsNoTracking()
+            .Where(c => c.Id == enrollment.CourseId)
+            .Select(c => c.Title)
+            .FirstOrDefaultAsync(ct) ?? string.Empty;
+
+        var (title, body) = NotificationTexts.ReviewRequested(courseTitle);
+        await _notifications.NotifyAsync(enrollment.StudentId, NotificationType.ReviewRequested, title, body,
+            relatedEntityType: "Course", relatedEntityId: enrollment.CourseId,
+            actionUrl: $"/student/courses/{enrollment.CourseId}/review",
+            sendEmail: true, emailTemplate: "ReviewRequested", ct: ct);
+
         return true;
     }
 
