@@ -6,17 +6,35 @@
     <style>
         body {
             font-family: sans-serif;
-            max-width: 760px;
+            max-width: 780px;
             margin: 24px auto;
             padding: 0 12px;
         }
 
-        textarea {
+        textarea, input {
             width: 100%;
             box-sizing: border-box;
-            margin: 6px 0;
+            margin: 4px 0;
+        }
+
+        textarea {
             font: 12px monospace;
             direction: ltr;
+        }
+
+        .row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin: 6px 0;
+        }
+
+            .row input {
+                flex: 1;
+            }
+
+        button {
+            cursor: pointer;
         }
 
         #log {
@@ -34,54 +52,84 @@
 </head>
 <body>
     <h3>SignalR test (Development only)</h3>
-<textarea id="token" rows="4" placeholder="الصق accessToken هنا"></textarea>
-    <button id="connect">Connect</button>
-    <button id="disconnect">Disconnect</button>
-    <strong id="state">disconnected</strong>
+
+<textarea id="token" rows="3" placeholder="الصق accessToken هنا"></textarea>
+    <div class="row">
+        <button id="connect">Connect</button>
+        <button id="disconnect">Disconnect</button>
+        <strong id="state">disconnected</strong>
+    </div>
+
+    <div class="row">
+        <input id="conv" type="number" placeholder="conversationId" style="max-width:160px">
+        <input id="text" type="text" placeholder="اكتب رسالة">
+        <button id="send">Send</button>
+    </div>
+    <div class="row">
+        <button id="read">MarkAsRead</button>
+        <button id="typingOn">Typing: on</button>
+        <button id="typingOff">Typing: off</button>
+        <button id="clear">Clear log</button>
+    </div>
+
     <div id="log"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
     <script>
-        let conn = null;
-        const state = (s) => document.getElementById('state').textContent = s;
-        const log = (m, d) => {
-        const el = document.getElementById('log');
-        el.textContent += new Date().toLocaleTimeString() + '  ' + m +
-        (d !== undefined ? '  ' + JSON.stringify(d) : '') + '\n';
-        el.scrollTop = el.scrollHeight;
-        };
+          let conn = null;
+          const $ = (id) => document.getElementById(id);
+          const state = (s) => $('state').textContent = s;
+          const log = (m, d) => {
+            const el = $('log');
+            el.textContent += new Date().toLocaleTimeString() + '  ' + m +
+              (d !== undefined ? '  ' + JSON.stringify(d) : '') + '\n';
+            el.scrollTop = el.scrollHeight;
+          };
+          const convId = () => Number($('conv').value);
+          const call = async (method, ...args) => {
+            if (!conn) return log('اتصل الأول');
+            try {
+              const result = await conn.invoke(method, ...args);
+              log(method + ' ok', result);
+            } catch (e) {
+              log(method + ' failed: ' + e.message);
+            }
+          };
 
-        document.getElementById('connect').onclick = async () => {
-        const token = document.getElementById('token').value.trim();
-        if (!token) return log('الصق التوكن الأول');
-        if (conn) await conn.stop();
+          $('connect').onclick = async () => {
+            const token = $('token').value.trim();
+            if (!token) return log('الصق التوكن الأول');
+            if (conn) await conn.stop();
 
-        conn = new signalR.HubConnectionBuilder()
-        .withUrl('/hubs/app', { accessTokenFactory: () => token })
-        .withAutomaticReconnect()
-        .build();
+            conn = new signalR.HubConnectionBuilder()
+              .withUrl('/hubs/app', { accessTokenFactory: () => token })
+              .withAutomaticReconnect()
+              .build();
 
-        ['ReceiveNotification', 'UnreadCountChanged', 'PresenceChanged',
-        'ReceiveMessage', 'MessagesRead', 'UserTyping']
-        .forEach(ev => conn.on(ev, (...args) => log(ev, args)));
+            ['ReceiveNotification', 'UnreadCountChanged', 'PresenceChanged',
+             'ReceiveMessage', 'MessagesRead', 'UserTyping']
+              .forEach(ev => conn.on(ev, (...args) => log(ev, args)));
 
-        conn.onreconnecting(() => { state('reconnecting'); log('reconnecting...'); });
-        conn.onreconnected(() => { state('connected'); log('reconnected'); });
-        conn.onclose(() => { state('disconnected'); log('closed'); });
+            conn.onreconnecting(() => { state('reconnecting'); log('reconnecting...'); });
+            conn.onreconnected(() => { state('connected'); log('reconnected'); });
+            conn.onclose(() => { state('disconnected'); log('closed'); });
 
-        try {
-        await conn.start();
-        state('connected');
-        log('connected');
-        } catch (e) {
-        state('failed');
-        log('failed: ' + e);
-        }
-        };
+            try {
+              await conn.start();
+              state('connected');
+              log('connected');
+            } catch (e) {
+              state('failed');
+              log('failed: ' + e);
+            }
+          };
 
-        document.getElementById('disconnect').onclick = async () => {
-        if (conn) await conn.stop();
-        };
+          $('disconnect').onclick = async () => { if (conn) await conn.stop(); };
+          $('send').onclick = () => call('SendMessage', convId(), $('text').value);
+          $('read').onclick = () => call('MarkAsRead', convId());
+          $('typingOn').onclick = () => call('Typing', convId(), true);
+          $('typingOff').onclick = () => call('Typing', convId(), false);
+          $('clear').onclick = () => { $('log').textContent = ''; };
     </script>
 </body>
 </html>

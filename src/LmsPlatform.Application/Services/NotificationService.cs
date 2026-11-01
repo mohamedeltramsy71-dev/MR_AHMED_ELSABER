@@ -172,18 +172,8 @@ public class NotificationService : INotificationService
         }
     }
 
-    private async Task<UnreadCountsDto> CountsAsync(int userId, CancellationToken ct)
-    {
-        var notifications = await _db.Notifications.AsNoTracking()
-            .CountAsync(n => n.UserId == userId && !n.IsRead, ct);
-
-        // غير المقروء من الشات: عدّاد المدرس أو الطالب حسب دور المستخدم في كل محادثة
-        var messages = await _db.Conversations.AsNoTracking()
-            .Where(c => c.TeacherId == userId || c.StudentId == userId)
-            .SumAsync(c => c.TeacherId == userId ? c.TeacherUnreadCount : c.StudentUnreadCount, ct);
-
-        return new UnreadCountsDto { Notifications = notifications, Messages = messages };
-    }
+    private Task<UnreadCountsDto> CountsAsync(int userId, CancellationToken ct)
+        => UnreadCountsQuery.GetAsync(_db, userId, ct);
 
     private static NotificationDto ToDto(Notification n) => Map.Compile()(n);
 

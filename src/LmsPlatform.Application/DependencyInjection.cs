@@ -29,6 +29,7 @@ public static class DependencyInjection
         services.AddScoped<IQuizAttemptService, QuizAttemptService>();
         services.AddScoped<IReviewService, ReviewService>();
         services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<IChatService, ChatService>();
 
         return services;
     }
