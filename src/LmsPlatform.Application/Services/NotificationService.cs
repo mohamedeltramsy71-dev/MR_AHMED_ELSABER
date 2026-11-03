@@ -1,6 +1,7 @@
 ﻿using System.Linq.Expressions;
 using LmsPlatform.Application.Common;
 using LmsPlatform.Application.Common.Exceptions;
+using LmsPlatform.Application.DTOs.Email;
 using LmsPlatform.Application.DTOs.Notifications;
 using LmsPlatform.Application.Interfaces;
 using LmsPlatform.Domain.Entities;
@@ -29,15 +30,20 @@ public class NotificationService : INotificationService
     private readonly ICurrentUser _current;
     private readonly IDateTimeProvider _clock;
     private readonly IRealtimeNotifier _realtime;
+    private readonly IEmailQueue _email;
+    private readonly IEmailTemplateRenderer _templates;
     private readonly ILogger<NotificationService> _logger;
 
     public NotificationService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock,
-        IRealtimeNotifier realtime, ILogger<NotificationService> logger)
+        IRealtimeNotifier realtime, IEmailQueue email, IEmailTemplateRenderer templates,
+        ILogger<NotificationService> logger)
     {
         _db = db;
         _current = current;
         _clock = clock;
         _realtime = realtime;
+        _email = email;
+        _templates = templates;
         _logger = logger;
     }
 
@@ -80,7 +86,9 @@ public class NotificationService : INotificationService
             _logger.LogWarning(ex, "Failed to push notification {Id} to user {UserId}", notification.Id, userId);
         }
 
-        // TODO (مرحلة 7): لو sendEmail نضيف إيميلًا في EmailOutbox بالقالب emailTemplate
+        if (sendEmail)
+            await QueueEmailSafeAsync(userId, notification.Title, notification.Body, notification.ActionUrl,
+                emailTemplate, ct);
     }
 
     public async Task<PagedResult<NotificationDto>> ListAsync(bool unreadOnly, int page, int pageSize,
@@ -158,6 +166,28 @@ public class NotificationService : INotificationService
     }
 
     // ---------- Helpers ----------
+
+    // الإيميل best-effort: فشله لا يكسر العملية الأصلية ولا الإشعار
+    private async Task QueueEmailSafeAsync(int userId, string title, string body, string? actionUrl,
+        string? template, CancellationToken ct)
+    {
+        try
+        {
+            var email = await _db.Users.AsNoTracking()
+                .Where(u => u.Id == userId && u.IsActive)
+                .Select(u => u.Email)
+                .FirstOrDefaultAsync(ct);
+
+            if (string.IsNullOrWhiteSpace(email)) return;
+
+            var rendered = _templates.Render(template, new EmailModel(title, body, actionUrl));
+            await _email.EnqueueAsync(email, rendered.Subject, rendered.Html, null, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogError(ex, "Failed to queue email for user {UserId}", userId);
+        }
+    }
 
     /// يحدّث شارات كل تبويبات المستخدم المفتوحة
     private async Task PushCountsSafeAsync(int userId, CancellationToken ct)

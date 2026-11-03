@@ -1,11 +1,13 @@
 ﻿using LmsPlatform.Application.Common;
 using LmsPlatform.Application.Common.Exceptions;
+using LmsPlatform.Application.DTOs.Email;
 using LmsPlatform.Application.DTOs.Students;
 using LmsPlatform.Application.Interfaces;
 using LmsPlatform.Domain.Entities;
 using LmsPlatform.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace LmsPlatform.Application.Services;
 
@@ -16,12 +18,24 @@ public class StudentService : IStudentService
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _current;
     private readonly IDateTimeProvider _clock;
+    private readonly IEmailQueue _emailQueue;
+    private readonly IEmailTemplateRenderer _templates;
+    private readonly ILogger<StudentService> _logger;
 
-    public StudentService(IAppDbContext db, ICurrentUser current, IDateTimeProvider clock)
+    public StudentService(
+        IAppDbContext db,
+        ICurrentUser current,
+        IDateTimeProvider clock,
+        IEmailQueue emailQueue,
+        IEmailTemplateRenderer templates,
+        ILogger<StudentService> logger)
     {
         _db = db;
         _current = current;
         _clock = clock;
+        _emailQueue = emailQueue;
+        _templates = templates;
+        _logger = logger;
     }
 
     public async Task<PagedResult<StudentListItemDto>> SearchAsync(StudentFilter f, CancellationToken ct = default)
@@ -96,7 +110,8 @@ public class StudentService : IStudentService
         _db.Users.Add(student);
         await _db.SaveChangesAsync(ct);
 
-        // TODO (مرحلة الإيميلات): إرسال WelcomeStudent لو r.SendWelcomeEmail
+        if (r.SendWelcomeEmail)
+            await TryQueueWelcomeEmailAsync(student, ct);
 
         return ToListItem(student, level.Name);
     }
@@ -225,6 +240,29 @@ public class StudentService : IStudentService
     }
 
     // ---------- Helpers ----------
+
+    // إيميل الترحيب بدون كلمة المرور، بالتخطيط الموحّد وزر "تسجيل الدخول"
+    private async Task TryQueueWelcomeEmailAsync(User student, CancellationToken ct)
+    {
+        try
+        {
+            const string title = "مرحبًا بك في المنصة";
+
+            var body =
+                $"مرحبًا {student.FullName}،\n" +
+                "تم إنشاء حسابك على المنصة بنجاح.\n" +
+                $"اسم المستخدم: {student.UserName}\n" +
+                "سيتم تزويدك بكلمة المرور من الإدارة، وستُطلب منك تغييرها عند أول تسجيل دخول.";
+
+            var rendered = _templates.Render("WelcomeStudent", new EmailModel(title, body, "/login"));
+            await _emailQueue.EnqueueAsync(student.Email, rendered.Subject, rendered.Html, null, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // فشل الإيميل لا يجب أن يلغي إنشاء الحساب
+            _logger.LogError(ex, "Failed to queue welcome email for student {StudentId}", student.Id);
+        }
+    }
 
     private async Task<User> GetStudentAsync(int id, CancellationToken ct)
         => await _db.Users.FirstOrDefaultAsync(u => u.Id == id && u.Role == UserRole.Student, ct)

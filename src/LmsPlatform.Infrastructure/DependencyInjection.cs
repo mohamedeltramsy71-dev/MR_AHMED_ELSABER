@@ -1,5 +1,7 @@
-﻿using LmsPlatform.Application.Interfaces;
+﻿using System.Threading.Channels;
+using LmsPlatform.Application.Interfaces;
 using LmsPlatform.Application.Options;
+using LmsPlatform.Infrastructure.Background;
 using LmsPlatform.Infrastructure.Persistence;
 using LmsPlatform.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +26,13 @@ public static class DependencyInjection
         services.AddSingleton<ITokenService, JwtTokenService>();
         services.AddSingleton<IFileStorage, LocalFileStorage>();
         services.AddSingleton<ICertificatePdfGenerator, CertificatePdfGenerator>();
+
+        // الإيميل: Outbox في الداتابيز + Channel للإيقاظ + Worker في الخلفية
+        services.AddSingleton(Channel.CreateUnbounded<EmailJob>());
+        services.AddSingleton<IEmailSender, SmtpEmailSender>();
+        services.AddSingleton<IEmailTemplateRenderer, EmailTemplateRenderer>();
+        services.AddScoped<IEmailQueue, EmailQueue>();
+        services.AddHostedService<EmailOutboxWorker>();
 
         services.AddDbContext<AppDbContext>(o =>
             o.UseSqlServer(config.GetConnectionString("Default"),
