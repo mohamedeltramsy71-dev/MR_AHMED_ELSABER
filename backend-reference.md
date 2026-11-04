@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 7 (الإيميلات والمذكرات) جارية.
+> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 و7 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 8 (Dashboard والتجهيز للنشر) جارية.
 
 ## طريقة الاستخدام
 
@@ -93,14 +93,14 @@ LmsPlatform/
 │   │   │   ├── 🟩 IReviewService.cs
 │   │   │   ├── 🟩 ICertificateService.cs
 │   │   │   ├── 🟩 ICertificatePdfGenerator.cs
-│   │   │   ├── ⬜ INoteService.cs
+│   │   │   ├── 🟩 INoteService.cs
 │   │   │   ├── 🟩 IChatService.cs
 │   │   │   ├── 🟩 INotificationService.cs
 │   │   │   ├── 🟩 IRealtimeNotifier.cs
 │   │   │   ├── 🟩 IPresenceTracker.cs
-│   │   │   ├── ⬜ IEmailSender.cs
-│   │   │   ├── ⬜ IEmailQueue.cs
-│   │   │   ├── ⬜ IEmailTemplateRenderer.cs
+│   │   │   ├── 🟩 IEmailSender.cs
+│   │   │   ├── 🟩 IEmailQueue.cs
+│   │   │   ├── 🟩 IEmailTemplateRenderer.cs
 │   │   │   ├── 🟩 IFileStorage.cs
 │   │   │   ├── ⬜ IDashboardService.cs
 │   │   │   └── ⬜ IProfileService.cs
@@ -165,12 +165,12 @@ LmsPlatform/
 │   │   │   │   ├── 🟩 VerifyCertificateDto.cs
 │   │   │   │   └── 🟩 CertificateFilter.cs
 │   │   │   ├── Notes/
-│   │   │   │   ├── ⬜ CreateNoteRequest.cs
-│   │   │   │   ├── ⬜ NoteRequestDto.cs
-│   │   │   │   ├── ⬜ NoteFileDto.cs
-│   │   │   │   ├── ⬜ DeliverNoteRequest.cs
-│   │   │   │   ├── ⬜ RejectNoteRequest.cs
-│   │   │   │   └── ⬜ NoteFilter.cs
+│   │   │   │   ├── 🟩 CreateNoteRequest.cs
+│   │   │   │   ├── 🟩 NoteRequestDto.cs
+│   │   │   │   ├── 🟩 NoteFileDto.cs
+│   │   │   │   ├── 🟩 DeliverNoteRequest.cs
+│   │   │   │   ├── 🟩 RejectNoteRequest.cs
+│   │   │   │   └── 🟩 NoteFilter.cs
 │   │   │   ├── Reviews/
 │   │   │   │   ├── 🟩 UpsertReviewRequest.cs
 │   │   │   │   ├── 🟩 ReviewDto.cs
@@ -204,8 +204,8 @@ LmsPlatform/
 │   │   │   ├── 🟩 UpsertQuizRequestValidator.cs
 │   │   │   ├── 🟩 UpsertQuestionRequestValidator.cs
 │   │   │   ├── 🟩 SubmitAttemptRequestValidator.cs
-│   │   │   ├── ⬜ CreateNoteRequestValidator.cs
-│   │   │   ├── ⬜ DeliverNoteRequestValidator.cs
+│   │   │   ├── 🟩 CreateNoteRequestValidator.cs
+│   │   │   ├── 🟩 DeliverNoteRequestValidator.cs
 │   │   │   ├── 🟩 UpsertReviewRequestValidator.cs
 │   │   │   ├── ⬜ SendMessageRequestValidator.cs
 │   │   │   └── ⬜ UpdateProfileRequestValidator.cs
@@ -223,7 +223,7 @@ LmsPlatform/
 │   │   │   ├── 🟩 QuizAttemptService.cs
 │   │   │   ├── 🟩 ReviewService.cs
 │   │   │   ├── 🟩 CertificateService.cs
-│   │   │   ├── ⬜ NoteService.cs
+│   │   │   ├── 🟩 NoteService.cs
 │   │   │   ├── 🟩 ChatService.cs
 │   │   │   ├── 🟩 NotificationService.cs
 │   │   │   ├── ⬜ DashboardService.cs
@@ -260,25 +260,25 @@ LmsPlatform/
 │   │   │   ├── 🟩 JwtTokenService.cs
 │   │   │   ├── 🟩 DateTimeProvider.cs
 │   │   │   ├── 🟩 LocalFileStorage.cs
-│   │   │   ├── ⬜ SmtpEmailSender.cs
-│   │   │   ├── ⬜ EmailQueue.cs
-│   │   │   ├── ⬜ EmailTemplateRenderer.cs
+│   │   │   ├── 🟩 SmtpEmailSender.cs
+│   │   │   ├── 🟩 EmailQueue.cs
+│   │   │   ├── 🟩 EmailTemplateRenderer.cs
 │   │   │   └── 🟩 CertificatePdfGenerator.cs
 │   │   ├── Background/
-│   │   │   └── ⬜ EmailOutboxWorker.cs
+│   │   │   └── 🟩 EmailOutboxWorker.cs
 │   │   ├── EmailTemplates/
-│   │   │   ├── ⬜ _layout.html
-│   │   │   ├── ⬜ StudentEnrolled.html
-│   │   │   ├── ⬜ ChatToTeacher.html
-│   │   │   ├── ⬜ ChatToStudent.html
-│   │   │   ├── ⬜ NoteRequested.html
-│   │   │   ├── ⬜ NoteDelivered.html
-│   │   │   ├── ⬜ NoteRejected.html
-│   │   │   ├── ⬜ CertificateAvailable.html
-│   │   │   ├── ⬜ CertificateClaimed.html
-│   │   │   ├── ⬜ WelcomeStudent.html
-│   │   │   ├── ⬜ ReviewRequested.html
-│   │   │   └── ⬜ ReviewSubmitted.html
+│   │   │   ├── 🟩 _layout.html
+│   │   │   ├── 🟩 StudentEnrolled.html
+│   │   │   ├── 🟩 ChatToTeacher.html
+│   │   │   ├── 🟩 ChatToStudent.html
+│   │   │   ├── 🟩 NoteRequested.html
+│   │   │   ├── 🟩 NoteDelivered.html
+│   │   │   ├── 🟩 NoteRejected.html
+│   │   │   ├── 🟩 CertificateAvailable.html
+│   │   │   ├── 🟩 CertificateClaimed.html
+│   │   │   ├── 🟩 WelcomeStudent.html
+│   │   │   ├── 🟩 ReviewRequested.html
+│   │   │   └── 🟩 ReviewSubmitted.html
 │   │   ├── Assets/
 │   │   │   ├── Fonts/
 │   │   │   │   ├── 🟩 Cairo-Regular.ttf
@@ -298,7 +298,7 @@ LmsPlatform/
 │       │   ├── 🟩 StudentCoursesController.cs   # /api/student/courses + lessons
 │       │   ├── 🟩 StudentQuizzesController.cs   # /api/student/quizzes + attempts
 │       │   ├── 🟩 CertificatesController.cs   # /api/student|teacher/certificates + verify
-│       │   ├── ⬜ NotesController.cs   # /api/student|teacher/notes
+│       │   ├── 🟩 NotesController.cs   # /api/student|teacher/notes
 │       │   ├── 🟩 ReviewsController.cs   # /api/student|teacher/reviews
 │       │   ├── 🟩 ChatController.cs   # /api/chat
 │       │   ├── 🟩 NotificationsController.cs   # /api/notifications
@@ -337,7 +337,7 @@ LmsPlatform/
         ├── ⬜ LevelAccessTests.cs
         ├── ⬜ EnrollmentFlowTests.cs
         ├── ⬜ ReviewFlowTests.cs
-        └── ⬜ NotesFlowTests.cs
+        └── 🟩 NotesFlowTests.cs
 ```
 
 ## 2) مراحل تنفيذ الباك إند
@@ -348,8 +348,8 @@ LmsPlatform/
 - 🟩 **4. التعلّم والتقدّم** — Progress، قواعد الإنهاء _(مكتملة واتجرّبت: learn وcomplete وposition وhome وشروط الإنهاء)_
 - 🟩 **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(مكتملة ما عدا الإشعارات)_
 - 🟩 **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات _(مكتملة واتجرّبت لحظيًا؛ إشعارات الإنهاء والشهادة والتقييم لم تُجرَّب يدويًا؛ الإيميل في مرحلة 7)_
-- ⬜ **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes _(جارية: 7.1 طابور الإيميل، 7.2 المذكرات، 7.3 إيميل ترحيب الطالب)_
-- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات
+- 🟩 **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes _(مكتملة؛ المذكرات مبنية وعليها اختبارات وحدة وتحتاج تجربة يدوية)_
+- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات _(جارية: 8.1 لوحة المدرس والملف الشخصي و/health، 8.2 التأمين، 8.3 تنظيف PDF اليتيمة وإعدادات الإنتاج)_
 - ⬜ **9. النشر** — إعداد الاستضافة وSQL Server وSMTP وSSL، ديبلوي (Angular داخل wwwroot)
 
 ## 3) قرارات معمارية وقواعد عامة
@@ -358,7 +358,7 @@ LmsPlatform/
 - 🟩 **لا Repositories:** الخدمات تستعلم عن `IAppDbContext` مباشرة (`AsNoTracking` للقراءة، و`Select` إلى DTO) لتبسيط الكود وتخفيف الذاكرة (512 MB).
 - 🟩 **الـ Push اللحظي:** الخدمات تنادي `IRealtimeNotifier` (واجهة في Application) وتنفيذها `SignalRRealtimeNotifier` في طبقة API لأنه يحتاج `IHubContext<AppHub>`.
 - 🟩 **القفل المؤقت** لمحاولات الدخول الخاطئة ومحاولات كود الكورس يُخزَّن في `IMemoryCache` (لا يوجد جدول له)، فيُصفَّر عند Recycle؛ لذلك يوجد أيضًا `Rate Limiting` كحماية إضافية.
-- ⬜ **الإيميلات** لا تُرسل داخل الـ Request؛ تُكتب في `EmailOutbox` ثم `EmailOutboxWorker` يرسلها (حتى 5 محاولات).
+- 🟩 **الإيميلات** لا تُرسل داخل الـ Request؛ تُكتب في `EmailOutbox` ثم `EmailOutboxWorker` يرسلها (حتى 5 محاولات).
 - ⬜ **الملفات الخاصة** (دروس PDF، مرفقات الشات، المذكرات، الشهادات) تُحفظ في `App_Data/private` وتُقدَّم فقط عبر Endpoints تتحقق من الصلاحية والملكية.
 - 🟩 **Soft Delete** عبر `IsDeleted` مع Global Query Filter على `Users` و`Courses`.
 - 🟩 **الـ Enums** تُخزَّن `tinyint` (`HasConversion<byte>()`) وتُرسل في الـ JSON كنصوص.
@@ -925,15 +925,15 @@ app.MapFallbackToFile("index.html");
 
 - 🟩 `Generate(CertificateData)` ← `byte[]` (QuestPDF + خط Cairo + QR)
 
-#### ⬜ `INoteService` — Application
+#### 🟩 `INoteService` — Application
 
-- ⬜ `RequestAsync(studentId, request)` (`NOT_ENROLLED` / `NOTE_ALREADY_PENDING`)
-- ⬜ `GetMineAsync(studentId)`
-- ⬜ `GetFileAsync(studentId, fileId)`
-- ⬜ `SearchAsync(NoteFilter)`
-- ⬜ `GetAsync(id)`
-- ⬜ `DeliverAsync(id, files, reply)` (حفظ الملفات + إشعار + إيميل بالمرفقات)
-- ⬜ `RejectAsync(id, reply)`
+- 🟩 `RequestAsync(studentId, request)` (`NOT_ENROLLED` / `NOTE_ALREADY_PENDING`)
+- 🟩 `GetMineAsync(studentId)`
+- 🟩 `GetFileAsync(studentId, fileId)`
+- 🟩 `SearchAsync(NoteFilter)`
+- 🟩 `GetAsync(id)`
+- 🟩 `DeliverAsync(id, files, reply)` (حفظ الملفات + إشعار + إيميل بالمرفقات) _(مبني وعليه اختبارات وحدة؛ لم يُجرَّب يدويًا)_
+- 🟩 `RejectAsync(id, reply)`
 
 #### 🟩 `IChatService` — Application
 
@@ -941,14 +941,14 @@ app.MapFallbackToFile("index.html");
 - 🟩 `StartWithAsync(studentId)`
 - 🟩 `GetMyConversationAsync()` (الطالب)
 - 🟩 `GetMessagesAsync(conversationId, beforeId, take)`
-- 🟩 `SendAsync(conversationId, content, attachment?)` (حفظ + عدّادات + Push + إشعار + إيميل بـ Throttling) _(الإيميل مؤجّل للمرحلة 7)_
+- 🟩 `SendAsync(conversationId, content, attachment?)` (حفظ + عدّادات + Push + إشعار + إيميل بـ Throttling) _(Throttling إيميل الشات لم يُنجز بعد)_
 - 🟩 `MarkReadAsync(conversationId)`
 - 🟩 `GetUnreadCountAsync()`
 - 🟩 `SaveAttachmentAsync(...)` / `GetAttachmentAsync(messageId)`
 
 #### 🟩 `INotificationService` — Application
 
-- 🟩 `NotifyAsync(userId, type, title, body, entityType?, entityId?, actionUrl?, sendEmail, template?)` (يحفظ + Push + يضيف الإيميل للطابور) _(الإيميل مؤجّل للمرحلة 7)_
+- 🟩 `NotifyAsync(userId, type, title, body, entityType?, entityId?, actionUrl?, sendEmail, template?)` (يحفظ + Push + يضيف الإيميل للطابور)
 - 🟩 `ListAsync(unreadOnly, page)`
 - 🟩 `GetUnreadCountAsync()`
 - 🟩 `MarkReadAsync(id)` / `MarkAllReadAsync()`
@@ -967,17 +967,17 @@ app.MapFallbackToFile("index.html");
 - 🟩 `UserConnected` / `UserDisconnected` (عدّاد اتصالات لكل مستخدم)
 - 🟩 `IsOnline(userId)`
 
-#### ⬜ `IEmailSender` — Infrastructure
+#### 🟩 `IEmailSender` — Infrastructure
 
-- ⬜ `SendAsync(EmailMessage)` عبر MailKit (STARTTLS 587)
+- 🟩 `SendAsync(EmailMessage)` عبر MailKit (STARTTLS 587)
 
-#### ⬜ `IEmailQueue` — Infrastructure
+#### 🟩 `IEmailQueue` — Infrastructure
 
-- ⬜ `EnqueueAsync(to, subject, bodyHtml, attachmentPaths?)` (صف `EmailOutbox` + إشارة في `Channel<EmailJob>`)
+- 🟩 `EnqueueAsync(to, subject, bodyHtml, attachmentPaths?)` (صف `EmailOutbox` + إشارة في `Channel<EmailJob>`)
 
-#### ⬜ `IEmailTemplateRenderer` — Infrastructure
+#### 🟩 `IEmailTemplateRenderer` — Infrastructure
 
-- ⬜ `Render(template, model, lang)` ← HTML + نسخة نصية
+- 🟩 `Render(template, model, lang)` ← HTML + نسخة نصية
 
 #### 🟩 `IFileStorage` — Infrastructure
 
@@ -1010,7 +1010,7 @@ app.MapFallbackToFile("index.html");
 - 🟩 الكورس غير المنشور لا يظهر للطلاب مطلقًا، ولا يمكن التسجيل فيه.
 - 🟩 الطالب يرى ويسجّل فقط في الكورسات المنشورة التي يطابق `LevelId` الخاص بها مستواه. الفحص يتم **في السيرفر** وليس في الواجهة فقط.
 - ⬜ التسجيل مرة واحدة لكل (طالب، كورس)؛ التكرار يعيد التسجيل القائم.
-- 🟩 عند الانضمام بالكود ينشأ إشعار للمدرس (موقع + إيميل). _(الإيميل مؤجّل للمرحلة 7)_
+- 🟩 عند الانضمام بالكود ينشأ إشعار للمدرس (موقع + إيميل).
 - ⬜ تعديل كورس منشور مسموح، وعند حذف درس تُعاد حسابات نسب التقدّم لاحقًا.
 
 ### كود دخول الكورس
@@ -1028,10 +1028,10 @@ app.MapFallbackToFile("index.html");
 
 - 🟩 يحق للطالب تقييم الكورس فقط بعد **إنهائه** (`CompletedAt` غير فارغ)، وإلا `REVIEW_NOT_ALLOWED`.
 - 🟩 تقييم **واحد** لكل (طالب، كورس)، ويمكن تعديله لاحقًا (`UpdatedAt`).
-- 🟩 عند إنهاء الكورس: يصل الطالب إشعار (+ إيميل) بطلب التقييم، ويظهر له نموذج التقييم في المشغّل وأيقونة "قيّم الكورس" في كورساتي. التقييم **اختياري** افتراضيًا ولا يتكرر التذكير. _(الإيميل مؤجّل للمرحلة 7)_
+- 🟩 عند إنهاء الكورس: يصل الطالب إشعار (+ إيميل) بطلب التقييم، ويظهر له نموذج التقييم في المشغّل وأيقونة "قيّم الكورس" في كورساتي. التقييم **اختياري** افتراضيًا ولا يتكرر التذكير.
 - 🟩 لو فعّل المدرس `ReviewRequiredForCertificate` على الكورس لا يستلم الطالب الشهادة قبل التقييم (`REVIEW_REQUIRED`).
 - 🟩 التقييم **المجهول**: لا يُرجع السيرفر اسم الطالب ولا معرّفه للمدرس إطلاقًا.
-- 🟩 عند إرسال تقييم يصل المدرس إشعار (موقع + إيميل) ويُعدّ تقييمًا "جديدًا" حتى يطّلع عليه (`TeacherSeenAt`). _(الإيميل مؤجّل للمرحلة 7)_
+- 🟩 عند إرسال تقييم يصل المدرس إشعار (موقع + إيميل) ويُعدّ تقييمًا "جديدًا" حتى يطّلع عليه (`TeacherSeenAt`).
 - 🟩 إحصائيات المدرس (المتوسط، التوزيع، نسبة التوصية، الاتجاه الشهري) تُحسب في السيرفر ويمكن تصفيتها بالكورس والفترة.
 
 ### التقدّم والإنهاء والشهادة
@@ -1052,9 +1052,9 @@ app.MapFallbackToFile("index.html");
 
 ### المذكرات
 
-- ⬜ الطالب يطلب مذكرة لكورس **مسجَّل فيه فقط**.
-- ⬜ لا يُسمح بطلب جديد لنفس الكورس ما دام هناك طلب `Pending`.
-- ⬜ عند التسليم يرفع المدرس ملفًا أو أكثر (PDF غالبًا) مع رد اختياري، فتصل للطالب إشعارًا وإيميلًا بالمرفقات ورابط تحميل داخل الموقع.
+- 🟩 الطالب يطلب مذكرة لكورس **مسجَّل فيه فقط**.
+- 🟩 لا يُسمح بطلب جديد لنفس الكورس ما دام هناك طلب `Pending`.
+- 🟩 عند التسليم يرفع المدرس ملفًا أو أكثر (PDF غالبًا) مع رد اختياري، فتصل للطالب إشعارًا وإيميلًا بالمرفقات ورابط تحميل داخل الموقع. _(مبني وعليه اختبارات وحدة؛ لم يُجرَّب يدويًا)_
 
 ### الشات
 
@@ -1185,13 +1185,13 @@ app.MapFallbackToFile("index.html");
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `POST` | `/api/student/notes` | الطالب | body: `courseId, message?` |
-| ⬜ | `GET` | `/api/student/notes` | الطالب | طلباتي وحالتها وملفات المستلَم منها |
-| ⬜ | `GET` | `/api/student/notes/files/{fileId}` | الطالب | تحميل ملف (يتحقق أنه ملف طلبه) |
-| ⬜ | `GET` | `/api/teacher/notes` | المدرس | query: `status, courseId, studentId, page` |
-| ⬜ | `GET` | `/api/teacher/notes/{id}` | المدرس | تفاصيل الطلب |
-| ⬜ | `POST` | `/api/teacher/notes/{id}/deliver` | المدرس | multipart: `files[]` + `reply?` ← Delivered + إشعار وإيميل بالمرفقات |
-| ⬜ | `PATCH` | `/api/teacher/notes/{id}/reject` | المدرس | body: `reply?` |
+| 🟩 | `POST` | `/api/student/notes` | الطالب | body: `courseId, message?` |
+| 🟩 | `GET` | `/api/student/notes` | الطالب | طلباتي وحالتها وملفات المستلَم منها |
+| 🟩 | `GET` | `/api/student/notes/files/{fileId}` | الطالب | تحميل ملف (يتحقق أنه ملف طلبه) |
+| 🟩 | `GET` | `/api/teacher/notes` | المدرس | query: `status, courseId, studentId, page` |
+| 🟩 | `GET` | `/api/teacher/notes/{id}` | المدرس | تفاصيل الطلب |
+| 🟩 | `POST` | `/api/teacher/notes/{id}/deliver` | المدرس | multipart: `files[]` + `reply?` ← Delivered + إشعار وإيميل بالمرفقات |
+| 🟩 | `PATCH` | `/api/teacher/notes/{id}/reject` | المدرس | body: `reply?` |
 
 ### 9.9 الشات Chat (REST)
 
@@ -1293,7 +1293,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | ⬜ | الطالب أنهى الكورس (طلب تقييم) | الطالب | ✔ | ✔ | صفحة تقييم الكورس |
 | ⬜ | الطالب أرسل تقييمًا | المدرس | ✔ | ✔ | صفحة التقييمات |
 | ⬜ | الطالب استلم الشهادة | المدرس | ✔ | ✔ | صفحة الشهادات |
-| ⬜ | إنشاء حساب طالب | الطالب | — | اختياري (ترحيب) | — |
+| 🟩 | إنشاء حساب طالب | الطالب | — | اختياري (ترحيب) | — |
 
 ### مسار الحدث
 
@@ -1305,11 +1305,11 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 
 ### طابور الإيميل (Outbox Pattern)
 
-- ⬜ الخدمة لا ترسل الإيميل داخل الـ Request؛ تكتب صفًا في `EmailOutbox` وتدفع إشارة في `Channel<EmailJob>`.
-- ⬜ `EmailOutboxWorker` (BackgroundService) يقرأ من الـ Channel، ويقرأ الصفوف `Pending` عند بدء التشغيل حتى لا يضيع شيء بعد إعادة التشغيل.
-- ⬜ الإرسال عبر `MailKit` إلى Gmail SMTP (`smtp.gmail.com:587` STARTTLS) باستخدام **App Password** وليس كلمة مرور الحساب.
+- 🟩 الخدمة لا ترسل الإيميل داخل الـ Request؛ تكتب صفًا في `EmailOutbox` وتدفع إشارة في `Channel<EmailJob>`.
+- 🟩 `EmailOutboxWorker` (BackgroundService) يقرأ من الـ Channel، ويقرأ الصفوف `Pending` عند بدء التشغيل حتى لا يضيع شيء بعد إعادة التشغيل.
+- 🟩 الإرسال عبر `MailKit` إلى Gmail SMTP (`smtp.gmail.com:587` STARTTLS) باستخدام **App Password** وليس كلمة مرور الحساب.
 - ⬜ عند الفشل: إعادة محاولة بتأخير متزايد حتى 5 محاولات، ثم `Failed` مع حفظ الخطأ.
-- ⬜ قوالب الإيميل HTML عربية/إنجليزية حسب لغة المستلم، وتحتوي زرًا يفتح الصفحة المناسبة في الموقع.
+- 🟩 قوالب الإيميل HTML عربية/إنجليزية حسب لغة المستلم، وتحتوي زرًا يفتح الصفحة المناسبة في الموقع.
 
 ### قوالب الإيميل والشهادة
 
@@ -1322,14 +1322,14 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | ⬜ | `StudentEnrolled` | المدرس | تسجيل جديد: {student} في {course} | student, course, time | فتح الكورس |
 | ⬜ | `ChatToTeacher` | المدرس | رسالة جديدة من {student} | student, preview | فتح المحادثة |
 | ⬜ | `ChatToStudent` | الطالب | رد جديد من المدرس | preview | فتح المحادثة |
-| ⬜ | `NoteRequested` | المدرس | طلب مذكرة جديد من {student} | student, course, message | فتح الطلبات |
-| ⬜ | `NoteDelivered` | الطالب | تم تسليم مذكرة {course} | course, reply (+ ملفات مرفقة) | تحميل المذكرة |
-| ⬜ | `NoteRejected` | الطالب | بخصوص طلب مذكرة {course} | course, reply | فتح مذكراتي |
+| 🟩 | `NoteRequested` | المدرس | طلب مذكرة جديد من {student} | student, course, message | فتح الطلبات |
+| 🟩 | `NoteDelivered` | الطالب | تم تسليم مذكرة {course} | course, reply (+ ملفات مرفقة) | تحميل المذكرة |
+| 🟩 | `NoteRejected` | الطالب | بخصوص طلب مذكرة {course} | course, reply | فتح مذكراتي |
 | ⬜ | `CertificateAvailable` | الطالب | مبروك! شهادتك جاهزة | course | استلام الشهادة |
 | ⬜ | `CertificateClaimed` | المدرس | {student} أنهى {course} واستلم الشهادة | student, course, number | فتح الشهادات |
 | ⬜ | `ReviewRequested` | الطالب | شاركنا رأيك في كورس {course} | course | تقييم الكورس |
 | ⬜ | `ReviewSubmitted` | المدرس | تقييم جديد على {course} ({rating}/5) | course, rating, student أو "مجهول", preview | فتح التقييمات |
-| ⬜ | `WelcomeStudent` | الطالب | مرحبًا بك في المنصة | fullName, userName, loginUrl | تسجيل الدخول |
+| 🟩 | `WelcomeStudent` | الطالب | مرحبًا بك في المنصة | fullName, userName, loginUrl | تسجيل الدخول |
 
 إيميل `WelcomeStudent` **لا يحتوي كلمة المرور** افتراضيًا؛ المدرس يسلّمها للطالب بنفسه.
 
@@ -1374,7 +1374,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | 🟩 | السؤال MultipleChoice | 3 اختيارات على الأقل وإجابة صحيحة **واحدة أو أكثر** |
 | 🟩 | السؤال TrueFalse | اختياران بالضبط وإجابة صحيحة واحدة |
 | 🟩 | الرسالة: `content` | من 1 إلى 4000 (أو مرفق) |
-| ⬜ | طلب المذكرة: `message` | حتى 1000 |
+| 🟩 | طلب المذكرة: `message` | حتى 1000 |
 | ⬜ | رد المدرس: `reply` | حتى 1000 |
 | 🟩 | كود الدخول: `accessCode` | مطلوب، يُنظَّف (trim + أحرف كبيرة + إزالة `-` والمسافات)، 8 أحرف من الأبجدية المسموحة |
 | 🟩 | التقييم: `rating` | مطلوب، عدد صحيح من 1 إلى 5 |
@@ -1389,7 +1389,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | ⬜ | غلاف الكورس / الصورة الشخصية | jpg, png, webp | 2 MB / 1 MB | `wwwroot/uploads` (عام) |
 | 🟩 | ملف درس PDF | pdf | 20 MB | `App_Data/private/lessons` (خاص) |
 | 🟩 | مرفق الشات | jpg, png, webp, pdf | 10 MB | `App_Data/private/chat` (خاص) |
-| ⬜ | ملفات المذكرات | pdf, docx, pptx, zip, jpg, png | 25 MB للملف، 5 ملفات | `App_Data/private/notes` (خاص) |
+| 🟩 | ملفات المذكرات | pdf, docx, pptx, zip, jpg, png | 25 MB للملف، 5 ملفات | `App_Data/private/notes` (خاص) |
 | — | الشهادات المولَّدة | pdf | — | `App_Data/private/certificates` (خاص) | _(غير مستخدم: الشهادة لا تُحفظ)_
 
 يُتحقق من **الامتداد والـ ContentType والـ Magic Bytes**، وتُسمّى الملفات بـ GUID ويُحفظ الاسم الأصلي في الداتابيز فقط.
@@ -1448,7 +1448,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 | 🟩 | التقييم المجهول | السيرفر لا يُرجع اسم الطالب أو معرّفه للمدرس لو `isAnonymous`، ولا يمكن استنتاجه من أي Endpoint آخر في نفس الرد. |
 | ⬜ | الصلاحيات | Policies (`TeacherOnly`, `StudentOnly`) + فحص **ملكية المورد** والمستوى داخل الخدمات. |
 | ⬜ | السيرفر هو الحَكَم | فلترة الكورسات بالمستوى، حساب درجات الاختبار، وحالة الشهادة كلها في السيرفر، ولا يُعتمد على الواجهة. |
-| ⬜ | رفع الملفات | فحص الامتداد والحجم والـ ContentType، تسمية عشوائية، حفظ ملفات المذكرات والمرفقات **خارج** `wwwroot` وتقديمها عبر Endpoint يتحقق من الصلاحية. |
+| 🟩 | رفع الملفات | فحص الامتداد والحجم والـ ContentType، تسمية عشوائية، حفظ ملفات المذكرات والمرفقات **خارج** `wwwroot` وتقديمها عبر Endpoint يتحقق من الصلاحية. |
 | 🟩 | SignalR | JWT إجباري على الـ Hub، والتحقق من أن المرسِل طرف في المحادثة قبل الإرسال، وحد أقصى لطول الرسالة ومعدلها. |
 | ⬜ | XSS / الحقن | EF Core Parameterized Queries، و Angular يهرب المخرجات افتراضيًا، وتنظيف HTML لدروس النص. |
 | ⬜ | النقل | HTTPS إجباري + HSTS + Security Headers. |
@@ -1651,7 +1651,7 @@ builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 30 * 1024 * 
 | 🟩 | WebSockets | DevTools ← Network ← WS | اتصال `/hubs/app` بحالة 101 وليس LongPolling |
 | ⬜ | الشات اللحظي | نافذتان (مدرس وطالب) | الرسالة تصل فورًا بدون Refresh |
 | ⬜ | الإشعار اللحظي | تسجيل طالب في كورس | يصل المدرس إشعار فوري وإيميل |
-| ⬜ | SMTP | إشعار إيميل حقيقي | يصل للـ Gmail خلال دقيقة |
+| 🟩 | SMTP | إشعار إيميل حقيقي | يصل للـ Gmail خلال دقيقة |
 | ⬜ | الـ Worker بعد خمول | ترك الموقع 30 دقيقة ثم إرسال إشعار | يصل الإيميل |
 | ⬜ | رفع الملفات | رفع PDF بحجم قريب من 20 MB | ينجح، والتحميل يتطلب صلاحية |
 | ⬜ | الشهادة | استلام وتحميل PDF | عربي سليم وQR يعمل |
