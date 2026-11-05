@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 و7 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 8 (Dashboard والتجهيز للنشر) جارية.
+> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 و7 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 8 جارية: 8.1 (Dashboard والملف الشخصي و/health) تمّت، والباقي التأمين وRate Limiting والتنظيف.
 
 ## طريقة الاستخدام
 
@@ -102,8 +102,8 @@ LmsPlatform/
 │   │   │   ├── 🟩 IEmailQueue.cs
 │   │   │   ├── 🟩 IEmailTemplateRenderer.cs
 │   │   │   ├── 🟩 IFileStorage.cs
-│   │   │   ├── ⬜ IDashboardService.cs
-│   │   │   └── ⬜ IProfileService.cs
+│   │   │   ├── 🟩 IDashboardService.cs
+│   │   │   └── 🟩 IProfileService.cs
 │   │   ├── DTOs/
 │   │   │   ├── Auth/
 │   │   │   │   ├── 🟩 LoginRequest.cs
@@ -185,10 +185,10 @@ LmsPlatform/
 │   │   │   ├── Notifications/
 │   │   │   │   └── 🟩 NotificationDto.cs
 │   │   │   ├── Dashboard/
-│   │   │   │   └── ⬜ TeacherDashboardDto.cs
+│   │   │   │   └── 🟩 TeacherDashboardDto.cs
 │   │   │   └── Profile/
-│   │   │       ├── ⬜ ProfileDto.cs
-│   │   │       └── ⬜ UpdateProfileRequest.cs
+│   │   │       ├── 🟩 ProfileDto.cs
+│   │   │       └── 🟩 UpdateProfileRequest.cs
 │   │   ├── Validators/
 │   │   │   ├── 🟩 LoginRequestValidator.cs
 │   │   │   ├── 🟩 ChangePasswordRequestValidator.cs
@@ -208,7 +208,7 @@ LmsPlatform/
 │   │   │   ├── 🟩 DeliverNoteRequestValidator.cs
 │   │   │   ├── 🟩 UpsertReviewRequestValidator.cs
 │   │   │   ├── ⬜ SendMessageRequestValidator.cs
-│   │   │   └── ⬜ UpdateProfileRequestValidator.cs
+│   │   │   └── 🟩 UpdateProfileRequestValidator.cs
 │   │   ├── Services/
 │   │   │   ├── 🟩 AuthService.cs
 │   │   │   ├── 🟩 LevelService.cs
@@ -226,8 +226,8 @@ LmsPlatform/
 │   │   │   ├── 🟩 NoteService.cs
 │   │   │   ├── 🟩 ChatService.cs
 │   │   │   ├── 🟩 NotificationService.cs
-│   │   │   ├── ⬜ DashboardService.cs
-│   │   │   └── ⬜ ProfileService.cs
+│   │   │   ├── 🟩 DashboardService.cs
+│   │   │   └── 🟩 ProfileService.cs
 │   │   └── 🟩 DependencyInjection.cs
 │   ├── ⬜ LmsPlatform.Infrastructure/
 │   │   ├── Persistence/
@@ -302,9 +302,9 @@ LmsPlatform/
 │       │   ├── 🟩 ReviewsController.cs   # /api/student|teacher/reviews
 │       │   ├── 🟩 ChatController.cs   # /api/chat
 │       │   ├── 🟩 NotificationsController.cs   # /api/notifications
-│       │   ├── ⬜ DashboardController.cs   # /api/teacher/dashboard
-│       │   ├── ⬜ ProfileController.cs   # /api/profile
-│       │   └── ⬜ HealthController.cs   # /health
+│       │   ├── 🟩 DashboardController.cs   # /api/teacher/dashboard
+│       │   ├── 🟩 ProfileController.cs   # /api/profile
+│       │   └── 🟩 HealthController.cs   # /health
 │       ├── Hubs/
 │       │   ├── 🟩 AppHub.cs   # /hubs/app
 │       │   ├── 🟩 PresenceTracker.cs
@@ -349,7 +349,7 @@ LmsPlatform/
 - 🟩 **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(مكتملة ما عدا الإشعارات)_
 - 🟩 **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات _(مكتملة واتجرّبت لحظيًا؛ إشعارات الإنهاء والشهادة والتقييم لم تُجرَّب يدويًا؛ الإيميل في مرحلة 7)_
 - 🟩 **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes _(مكتملة؛ المذكرات مبنية وعليها اختبارات وحدة وتحتاج تجربة يدوية)_
-- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات _(جارية: 8.1 لوحة المدرس والملف الشخصي و/health، 8.2 التأمين، 8.3 تنظيف PDF اليتيمة وإعدادات الإنتاج)_
+- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات _(جارية: تم 8.1 لوحة المدرس والملف الشخصي والصورة و`/health` (واتجرّبت)؛ الباقي 8.2 التأمين (Serilog وSecurity Headers وإجبار تغيير كلمة المرور)، 8.3 Rate Limiting، 8.4 تنظيف PDF اليتيمة وإعدادات الإنتاج واختبارات التكامل)_
 - ⬜ **9. النشر** — إعداد الاستضافة وSQL Server وSMTP وSSL، ديبلوي (Angular داخل wwwroot)
 
 ## 3) قرارات معمارية وقواعد عامة
@@ -985,15 +985,15 @@ app.MapFallbackToFile("index.html");
 - 🟩 `OpenReadAsync(path)`
 - 🟩 `DeleteAsync(path)`
 
-#### ⬜ `IDashboardService` — Application
+#### 🟩 `IDashboardService` — Application
 
-- ⬜ `GetTeacherDashboardAsync()`
+- 🟩 `GetTeacherDashboardAsync()`
 
-#### ⬜ `IProfileService` — Application
+#### 🟩 `IProfileService` — Application
 
-- ⬜ `GetAsync()`
-- ⬜ `UpdateAsync(request)`
-- ⬜ `SetAvatarAsync(file)`
+- 🟩 `GetAsync()`
+- 🟩 `UpdateAsync(request)`
+- 🟩 `SetAvatarAsync(file)`
 
 ## 8) قواعد العمل (Business Rules)
 
@@ -1221,11 +1221,11 @@ app.MapFallbackToFile("index.html");
 
 |  | Method | Route | الصلاحية | الوصف / الحقول |
 |---|---|---|---|---|
-| ⬜ | `GET` | `/api/teacher/dashboard` | المدرس | `totals{students, courses, publishedCourses, enrollments, certificatesClaimed, pendingNotes, unreadMessages, newReviews, averageRating}`، `enrollmentsLast30Days[]`، `studentsPerLevel[]`، `topCourses[]`، `latestEnrollments[]`، `latestCertificates[]`، `latestReviews[]` |
-| ⬜ | `GET` | `/api/profile` | أي مستخدم | الملف الشخصي |
-| ⬜ | `PUT` | `/api/profile` | أي مستخدم | تعديل الاسم والهاتف (والإيميل للمدرس فقط) |
-| ⬜ | `POST` | `/api/profile/avatar` | أي مستخدم | multipart: صورة شخصية |
-| ⬜ | `GET` | `/health` | عام | فحص صحة التطبيق والاتصال بالداتابيز |
+| 🟩 | `GET` | `/api/teacher/dashboard` | المدرس | `totals{students, courses, publishedCourses, enrollments, certificatesClaimed, pendingNotes, unreadMessages, newReviews, averageRating}`، `enrollmentsLast30Days[]`، `studentsPerLevel[]`، `topCourses[]`، `latestEnrollments[]`، `latestCertificates[]`، `latestReviews[]` |
+| 🟩 | `GET` | `/api/profile` | أي مستخدم | الملف الشخصي |
+| 🟩 | `PUT` | `/api/profile` | أي مستخدم | تعديل الاسم والهاتف (والإيميل للمدرس فقط) |
+| 🟩 | `POST` | `/api/profile/avatar` | أي مستخدم | multipart: صورة شخصية |
+| 🟩 | `GET` | `/health` | عام | فحص صحة التطبيق والاتصال بالداتابيز |
 
 ### 9.12 التقييمات Reviews
 
@@ -1386,7 +1386,7 @@ Hub واحد `AppHub` على `/hubs/app` يخدم الشات والإشعارا�
 
 |  | الاستخدام | الأنواع | الحد الأقصى | مكان الحفظ |
 |---|---|---|---|---|
-| ⬜ | غلاف الكورس / الصورة الشخصية | jpg, png, webp | 2 MB / 1 MB | `wwwroot/uploads` (عام) |
+| 🟩 | غلاف الكورس / الصورة الشخصية | jpg, png, webp | 2 MB / 1 MB | `wwwroot/uploads` (عام) |
 | 🟩 | ملف درس PDF | pdf | 20 MB | `App_Data/private/lessons` (خاص) |
 | 🟩 | مرفق الشات | jpg, png, webp, pdf | 10 MB | `App_Data/private/chat` (خاص) |
 | 🟩 | ملفات المذكرات | pdf, docx, pptx, zip, jpg, png | 25 MB للملف، 5 ملفات | `App_Data/private/notes` (خاص) |
@@ -1655,12 +1655,12 @@ builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 30 * 1024 * 
 | ⬜ | الـ Worker بعد خمول | ترك الموقع 30 دقيقة ثم إرسال إشعار | يصل الإيميل |
 | ⬜ | رفع الملفات | رفع PDF بحجم قريب من 20 MB | ينجح، والتحميل يتطلب صلاحية |
 | ⬜ | الشهادة | استلام وتحميل PDF | عربي سليم وQR يعمل |
-| ⬜ | الصحة | `GET /health` | `200 Healthy` (يشمل الاتصال بالداتابيز) |
+| 🟩 | الصحة | `GET /health` | `200 Healthy` (يشمل الاتصال بالداتابيز) |
 
 ### 17.5 المراقبة والنسخ الاحتياطي
 
 - ⬜ Serilog إلى ملفات يومية في `App_Data/logs` مع حذف الأقدم من 30 يومًا.
-- ⬜ Endpoint `GET /health` لفحص التطبيق والداتابيز.
+- 🟩 Endpoint `GET /health` لفحص التطبيق والداتابيز.
 - ⬜ نسخ احتياطي دوري للداتابيز من لوحة الاستضافة، ونسخة أسبوعية لمجلد `App_Data` و`uploads` (يدويًا أو بسكريبت).
 - ⬜ مراقبة مساحة الداتابيز (2 GB) ومساحة الملفات (25 GB) شهريًا.
 

@@ -12,25 +12,18 @@ public static class DependencyInjection
     {
         services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
 
-        services.AddScoped<IAuthService, AuthService>();
-        services.AddScoped<ILevelService, LevelService>();
-        services.AddScoped<IStudentService, StudentService>();
-        services.AddScoped<ICourseAccessService, CourseAccessService>();
-        services.AddScoped<ICourseService, CourseService>();
-        services.AddScoped<ICourseMediaService, CourseMediaService>();
-        services.AddScoped<ISectionService, SectionService>();
-        services.AddScoped<ILessonService, LessonService>();
-        services.AddScoped<IEnrollmentService, EnrollmentService>();
-        services.AddScoped<ICertificateService, CertificateService>();
-        services.AddScoped<ICertificateDownloadService, CertificateDownloadService>();
-        services.AddScoped<IProgressService, ProgressService>();
-        services.AddScoped<ILearningService, LearningService>();
-        services.AddScoped<IQuizService, QuizService>();
-        services.AddScoped<IQuizAttemptService, QuizAttemptService>();
-        services.AddScoped<IReviewService, ReviewService>();
-        services.AddScoped<INotificationService, NotificationService>();
-        services.AddScoped<IChatService, ChatService>();
-        services.AddScoped<INoteService, NoteService>();
+        // كل كلاس في Services يُسجَّل (Scoped) بواجهاته الموجودة في Interfaces
+        var servicesNamespace = typeof(AuthService).Namespace;
+        var interfacesNamespace = typeof(IAuthService).Namespace;
+
+        var implementations = typeof(AuthService).Assembly.GetTypes()
+            .Where(t => t.IsClass && !t.IsAbstract && t.Namespace == servicesNamespace);
+
+        foreach (var impl in implementations)
+        {
+            foreach (var iface in impl.GetInterfaces().Where(i => i.Namespace == interfacesNamespace))
+                services.AddScoped(iface, impl);
+        }
 
         return services;
     }
