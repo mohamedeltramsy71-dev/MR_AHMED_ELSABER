@@ -2,6 +2,7 @@
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
+using LmsPlatform.Application.Common;
 using LmsPlatform.Application.Interfaces;
 using LmsPlatform.Application.Options;
 using LmsPlatform.Domain.Entities;
@@ -34,6 +35,10 @@ public class JwtTokenService : ITokenService
             new(ClaimTypes.Role, user.Role.ToString()),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
+
+        // من عليه تغيير كلمة المرور لا يصل إلا لمسارات التغيير (يفرضها MustChangePasswordMiddleware)
+        if (user.MustChangePassword)
+            claims.Add(new Claim(PasswordChangeGate.ClaimType, "true"));
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_opt.Key));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

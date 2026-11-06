@@ -144,6 +144,7 @@ public class AuthService : IAuthService
     // ---------- Helpers ----------
 
     // اسم المستخدم أو الإيميل (اسم المستخدم لا يحتوي @ حسب قواعد التحقق)
+    // اسم المستخدم أو الإيميل (اسم المستخدم لا يحتوي @ حسب قواعد التحقق)
     private async Task<User?> FindByIdentifierAsync(string identifier, CancellationToken ct)
     {
         if (!identifier.Contains('@'))
@@ -152,6 +153,7 @@ public class AuthService : IAuthService
 
         var matches = await _db.Users.Include(u => u.Level)
             .Where(u => u.Email == identifier)
+            .OrderBy(u => u.Id)
             .Take(2)
             .ToListAsync(ct);
 

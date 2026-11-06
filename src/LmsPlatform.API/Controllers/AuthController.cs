@@ -2,6 +2,7 @@ using LmsPlatform.Application.DTOs.Auth;
 using LmsPlatform.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace LmsPlatform.API.Controllers;
 
@@ -16,11 +17,13 @@ public class AuthController : ControllerBase
     private string? Ip => HttpContext.Connection.RemoteIpAddress?.ToString();
 
     [AllowAnonymous]
+    [EnableRateLimiting("login")]
     [HttpPost("login")]
     public async Task<ActionResult<LoginResponse>> Login(LoginRequest request, CancellationToken ct)
         => Ok(await _auth.LoginAsync(request, Ip, ct));
 
     [AllowAnonymous]
+    [EnableRateLimiting("login")]
     [HttpPost("refresh")]
     public async Task<ActionResult<LoginResponse>> Refresh(RefreshRequest request, CancellationToken ct)
         => Ok(await _auth.RefreshAsync(request.RefreshToken, Ip, ct));

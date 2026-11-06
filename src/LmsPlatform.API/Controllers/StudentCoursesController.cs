@@ -3,6 +3,7 @@ using LmsPlatform.Application.DTOs.StudentCourses;
 using LmsPlatform.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace LmsPlatform.API.Controllers;
 
@@ -31,10 +32,12 @@ public class StudentCoursesController : ControllerBase
         => Ok(await _enrollments.GetCourseDetailsAsync(id, ct));
 
     [HttpPost("courses/{id:int}/enroll")]
+    [EnableRateLimiting("join")]
     public async Task<ActionResult<EnrollResultDto>> Enroll(int id, JoinCourseRequest request, CancellationToken ct)
         => Ok(await _access.JoinAsync(id, request.AccessCode, ct));
 
     [HttpPost("courses/join")]
+    [EnableRateLimiting("join")]
     public async Task<ActionResult<EnrollResultDto>> Join(JoinCourseRequest request, CancellationToken ct)
         => Ok(await _access.JoinAsync(null, request.AccessCode, ct));
 

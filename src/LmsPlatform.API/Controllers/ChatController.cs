@@ -3,6 +3,7 @@ using LmsPlatform.Application.DTOs.Chat;
 using LmsPlatform.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace LmsPlatform.API.Controllers;
 
@@ -44,10 +45,12 @@ public class ChatController : ControllerBase
 
     // احتياط عند انقطاع SignalR
     [HttpPost("conversations/{id:int}/messages")]
+    [EnableRateLimiting("chat")]
     public async Task<ActionResult<ChatMessageDto>> Send(int id, SendMessageRequest request, CancellationToken ct)
         => Ok(await _chat.SendAsync(_current.UserId, id, request.Content, null, ct));
 
     [HttpPost("conversations/{id:int}/attachment")]
+    [EnableRateLimiting("chat")]
     [RequestSizeLimit(AttachmentRequestLimit)]
     public async Task<ActionResult<ChatMessageDto>> Attach(
         int id, IFormFile? file, [FromForm] string? content, CancellationToken ct)
