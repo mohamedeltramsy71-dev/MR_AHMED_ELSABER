@@ -45,9 +45,14 @@ builder.Services.AddAppRateLimiting(builder.Configuration);
 builder.Services.Configure<ForwardedHeadersOptions>(o =>
     o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
-// الوقت الفعلي: Hub واحد للشات والإشعارات، والـ Enums تُرسل نصوصًا، وحدود الإرسال بفلتر
+// الوقت الفعلي: Hub واحد للشات والإشعارات، والـ Enums تُرسل نصوصًا، وحدود الإرسال بفلتر.
+// تفاصيل أخطاء الـ Hub تظهر في Development فقط
 builder.Services.AddSingleton<HubRateLimiter>();
-builder.Services.AddSignalR(o => o.AddFilter<HubRateLimitFilter>())
+builder.Services.AddSignalR(o =>
+{
+    o.AddFilter<HubRateLimitFilter>();
+    o.EnableDetailedErrors = builder.Environment.IsDevelopment();
+})
     .AddJsonProtocol(o => o.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddSingleton<IUserIdProvider, UserIdProvider>();
 builder.Services.AddSingleton<IPresenceTracker, PresenceTracker>();
@@ -55,7 +60,11 @@ builder.Services.AddSingleton<IRealtimeNotifier, SignalRRealtimeNotifier>();
 
 // حدود رفع الملفات (30 MB) وكل نوع ملف له حده الخاص داخل LocalFileStorage
 builder.Services.Configure<FormOptions>(o => o.MultipartBodyLengthLimit = 30 * 1024 * 1024);
-builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 30 * 1024 * 1024);
+builder.WebHost.ConfigureKestrel(o =>
+{
+    o.AddServerHeader = false;
+    o.Limits.MaxRequestBodySize = 30 * 1024 * 1024;
+});
 
 builder.Services.AddControllers(o => o.Filters.Add<ValidationFilter>())
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -64,6 +73,19 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerWithJwt();
 
 var app = builder.Build();
+
+// في غير Development: لا إقلاع بإعدادات تطوير أو Placeholders (الرسائل لا تحتوي قيم الأسرار)
+if (!app.Environment.IsDevelopment())
+{
+    var check = StartupChecks.Validate(app.Configuration);
+
+    foreach (var warning in check.Warnings)
+        app.Logger.LogWarning("Configuration warning: {Warning}", warning);
+
+    if (check.Errors.Count > 0)
+        throw new InvalidOperationException("Invalid production configuration:" + Environment.NewLine
+            + "- " + string.Join(Environment.NewLine + "- ", check.Errors));
+}
 
 app.UseForwardedHeaders();
 

@@ -3,7 +3,9 @@ using LmsPlatform.Application.Common.Exceptions;
 using LmsPlatform.Application.DTOs.Courses;
 using LmsPlatform.Application.Interfaces;
 using LmsPlatform.Domain.Entities;
+using LmsPlatform.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace LmsPlatform.Application.Services;
 
@@ -11,11 +13,16 @@ public class SectionService : ISectionService
 {
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _current;
+    private readonly IFileStorage _storage;
+    private readonly ILogger<SectionService> _logger;
 
-    public SectionService(IAppDbContext db, ICurrentUser current)
+    public SectionService(IAppDbContext db, ICurrentUser current, IFileStorage storage,
+        ILogger<SectionService> logger)
     {
         _db = db;
         _current = current;
+        _storage = storage;
+        _logger = logger;
     }
 
     public async Task<SectionDto> CreateAsync(int courseId, UpsertSectionRequest r, CancellationToken ct = default)
@@ -46,6 +53,12 @@ public class SectionService : ISectionService
     {
         var section = await GetOwnedAsync(id, ct);
 
+        // ملفات PDF لدروس القسم (تُحذف من القرص بعد نجاح الحفظ)
+        var pdfPaths = await _db.Lessons
+            .Where(l => l.SectionId == id && l.LessonType == LessonType.Pdf && l.ContentUrl != null)
+            .Select(l => l.ContentUrl!)
+            .ToListAsync(ct);
+
         // الـ FK على Quizzes.SectionId بدون Cascade: نصفّرها أولًا فتصبح كويزات عامة للكورس
         var quizzes = await _db.Quizzes.Where(q => q.SectionId == id).ToListAsync(ct);
         foreach (var q in quizzes) q.SectionId = null;
@@ -55,6 +68,18 @@ public class SectionService : ISectionService
 
         await CourseProgressCalculator.RecalculateCourseAsync(_db, section.CourseId, ct);
         await _db.SaveChangesAsync(ct);
+
+        foreach (var path in pdfPaths)
+        {
+            try
+            {
+                await _storage.DeleteAsync(path, CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to delete lesson file {Path}", path);
+            }
+        }
     }
 
     public async Task ReorderAsync(int courseId, IReadOnlyList<ReorderItem> items, CancellationToken ct = default)

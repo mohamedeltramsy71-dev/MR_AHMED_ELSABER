@@ -5,6 +5,7 @@ using LmsPlatform.Application.Interfaces;
 using LmsPlatform.Domain.Entities;
 using LmsPlatform.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace LmsPlatform.Application.Services;
 
@@ -12,11 +13,16 @@ public class LessonService : ILessonService
 {
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _current;
+    private readonly IFileStorage _storage;
+    private readonly ILogger<LessonService> _logger;
 
-    public LessonService(IAppDbContext db, ICurrentUser current)
+    public LessonService(IAppDbContext db, ICurrentUser current, IFileStorage storage,
+        ILogger<LessonService> logger)
     {
         _db = db;
         _current = current;
+        _storage = storage;
+        _logger = logger;
     }
 
     public async Task<LessonDto> CreateAsync(int sectionId, UpsertLessonRequest r, CancellationToken ct = default)
@@ -42,9 +48,14 @@ public class LessonService : ILessonService
     public async Task<LessonDto> UpdateAsync(int id, UpsertLessonRequest r, CancellationToken ct = default)
     {
         var lesson = await GetOwnedAsync(id, ct);
+        var oldPdf = PdfPath(lesson);
 
         Apply(lesson, r);
         await _db.SaveChangesAsync(ct);
+
+        // الدرس اتحوّل من PDF لنوع آخر: الملف القديم لم يعد مرتبطًا بشيء
+        if (oldPdf is not null && lesson.LessonType != LessonType.Pdf)
+            await DeleteFilesSafeAsync(new[] { oldPdf });
 
         return ToDto(lesson);
     }
@@ -53,13 +64,16 @@ public class LessonService : ILessonService
     {
         var lesson = await GetOwnedAsync(id, ct);
         var courseId = lesson.Section.CourseId;
+        var pdf = PdfPath(lesson);
 
-        // TODO (دفعة 4): حذف ملف الـ PDF من التخزين لو الدرس من نوع Pdf
         _db.Lessons.Remove(lesson); // يحذف LessonProgress بالـ Cascade
         await _db.SaveChangesAsync(ct);
 
         await CourseProgressCalculator.RecalculateCourseAsync(_db, courseId, ct);
         await _db.SaveChangesAsync(ct);
+
+        // الملف يُحذف بعد نجاح الحفظ فقط
+        if (pdf is not null) await DeleteFilesSafeAsync(new[] { pdf });
     }
 
     public async Task ReorderAsync(int sectionId, IReadOnlyList<ReorderItem> items, CancellationToken ct = default)
@@ -95,6 +109,25 @@ public class LessonService : ILessonService
 
         if (lesson.Section.Course.TeacherId != _current.UserId) throw new ForbiddenException();
         return lesson;
+    }
+
+    private static string? PdfPath(Lesson l)
+        => l.LessonType == LessonType.Pdf && !string.IsNullOrEmpty(l.ContentUrl) ? l.ContentUrl : null;
+
+    // فشل حذف ملف لا يكسر العملية (يُسجَّل تحذير فقط)
+    private async Task DeleteFilesSafeAsync(IEnumerable<string> paths)
+    {
+        foreach (var path in paths)
+        {
+            try
+            {
+                await _storage.DeleteAsync(path, CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to delete lesson file {Path}", path);
+            }
+        }
     }
 
     private static void Apply(Lesson lesson, UpsertLessonRequest r)
