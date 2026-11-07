@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 و7 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 8 جارية: 8.1 إلى 8.4 تمّت، والباقي 8.5 (اختبارات التكامل وCSP) ثم النشر.
+> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 و7 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 8 جارية: 8.1 إلى 8.5 تمّت (منها 96 اختبار تكامل)، والباقي 8.6 النشر على MonsterASP وفحوصات ما بعده.
 
 ## طريقة الاستخدام
 
@@ -332,11 +332,11 @@ LmsPlatform/
     │   ├── 🟩 CourseCodeTests.cs
     │   ├── ⬜ CertificateEligibilityTests.cs
     │   └── ⬜ EmailThrottleTests.cs
-    └── ⬜ LmsPlatform.Tests.Integration/
-        ├── ⬜ AuthorizationTests.cs
-        ├── ⬜ LevelAccessTests.cs
-        ├── ⬜ EnrollmentFlowTests.cs
-        ├── ⬜ ReviewFlowTests.cs
+    └── 🟩 LmsPlatform.Tests.Integration/
+        ├── 🟩 AuthorizationTests.cs
+        ├── 🟩 LevelAccessTests.cs
+        ├── 🟩 EnrollmentFlowTests.cs
+        ├── 🟩 ReviewFlowTests.cs
         └── 🟩 NotesFlowTests.cs
 ```
 
@@ -349,7 +349,7 @@ LmsPlatform/
 - 🟩 **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(مكتملة ما عدا الإشعارات)_
 - 🟩 **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات _(مكتملة واتجرّبت لحظيًا؛ إشعارات الإنهاء والشهادة والتقييم لم تُجرَّب يدويًا؛ الإيميل في مرحلة 7)_
 - 🟩 **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes _(مكتملة؛ المذكرات مبنية وعليها اختبارات وحدة وتحتاج تجربة يدوية)_
-- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات _(جارية: تمّت 8.1 لوحة المدرس والملف الشخصي و`/health`، و8.2 التأمين، و8.3 Rate Limiting، و8.4 تهيئة الإنتاج (تنظيف PDF اليتيمة، فحص إعدادات الإنتاج Fail-fast، حذف `DevController`، `appsettings.Production.example.json`)؛ الباقي 8.5 اختبارات التكامل بـ WebApplicationFactory وCSP مع الواجهة)_
+- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات _(جارية: تمّت 8.1 إلى 8.5 (لوحة المدرس، التأمين، Rate Limiting، تهيئة الإنتاج، و96 اختبار تكامل)؛ الباقي 8.6 النشر على MonsterASP (Web Deploy) وفحوصات ما بعد النشر وCORS وCSP مع الواجهة)_
 - ⬜ **9. النشر** — إعداد الاستضافة وSQL Server وSMTP وSSL، ديبلوي (Angular داخل wwwroot)
 
 ## 3) قرارات معمارية وقواعد عامة
@@ -1584,7 +1584,7 @@ ng serve --proxy-config proxy.conf.json
 ### الاختبارات الآلية المقترحة
 
 - ⬜ **Unit Tests** (xUnit): حساب التقدّم، شروط الإنهاء، تصحيح الكويز بأنواع الأسئلة، قواعد الـ Throttling.
-- ⬜ **Integration Tests** (`WebApplicationFactory` + SQL Server محلي): الصلاحيات ومطابقة المستوى والملكية على كل Endpoint.
+- 🟩 **Integration Tests** (`WebApplicationFactory` + SQL Server محلي): الصلاحيات ومطابقة المستوى والملكية على كل Endpoint. _(تم 96 اختبار تكامل؛ غير مغطّى آليًا: الكويزات، الشات/Hub، إرسال الإيميل، تحميل PDF الشهادة)_
 - ⬜ **Angular**: اختبارات للـ Guards والـ Interceptors والـ Stores الأساسية.
 
 ## 17) النشر والاستضافة (MonsterASP.NET — Premium Single)
