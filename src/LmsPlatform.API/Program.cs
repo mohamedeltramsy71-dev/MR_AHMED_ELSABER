@@ -109,7 +109,13 @@ else
 
 app.UseHttpsRedirection();
 app.UseMiddleware<SecurityHeadersMiddleware>();
-app.UseStaticFiles();
+
+// ملفات الـ Angular (wwwroot) والرفع: كاش حسب نوع الملف
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+        ctx.Context.Response.Headers["Cache-Control"] = StaticCachePolicy.CacheControlFor(ctx.Context.Request.Path)
+});
 
 // أدوات التطوير (صفحة اختبار الـ Hub) تُخدم في Development فقط
 if (app.Environment.IsDevelopment())
@@ -131,6 +137,9 @@ app.UseAuthorization();
 app.UseMiddleware<MustChangePasswordMiddleware>();
 app.MapControllers();
 app.MapHub<AppHub>("/hubs/app");
+
+// آخر أولوية: مسارات الـ Angular ترجع index.html، وأي شيء آخر 404
+app.MapFallback(SpaFallback.HandleAsync);
 
 using (var scope = app.Services.CreateScope())
 {
