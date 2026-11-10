@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 و7 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 8 جارية: 8.1 إلى 8.5 تمّت، و8.6 (التجهيز قبل الفرونت) تمّ منها تقديم الـ Angular ومراجعة المرجع، و8.7 النشر في الآخر بعد الفرونت.
+> **آخر تحديث: 2026-10-27** — المراحل 1 و2 و4 و5 و6 و7 مكتملة (والمرحلة 3 شبه مكتملة)، والمرحلة 8 جارية: 8.1 إلى 8.6 تمّت، والباقي 8.7 النشر بعد الفرونت.
 
 ## طريقة الاستخدام
 
@@ -19,7 +19,7 @@
 LmsPlatform/
 ├── 🟩 LmsPlatform.sln
 ├── 🟩 .gitignore
-├── ⬜ README.md
+├── 🟩 README.md
 ├── src/
 │   ├── 🟩 LmsPlatform.Domain/
 │   │   ├── Common/
@@ -349,7 +349,7 @@ LmsPlatform/
 - 🟩 **5. الاختبارات والشهادات** — Quizzes وAttempts وتصحيحها، Certificates وتوليد PDF، Reviews _(مكتملة ما عدا الإشعارات)_
 - 🟩 **6. الوقت الفعلي** — `AppHub`، الشات، الإشعارات _(مكتملة واتجرّبت لحظيًا؛ إشعارات الإنهاء والشهادة والتقييم لم تُجرَّب يدويًا؛ الإيميل في مرحلة 7)_
 - 🟩 **7. الإيميلات والمذكرات** — `EmailOutbox` والـ Worker والقوالب، Notes _(مكتملة؛ المذكرات مبنية وعليها اختبارات وحدة وتحتاج تجربة يدوية)_
-- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات _(جارية: تمّت 8.1 إلى 8.5؛ 8.6 (جارية) التجهيز قبل الفرونت: تمّ تقديم الـ Angular من نفس الموقع (SPA Fallback + كاش، 128 اختبار تكامل) ومراجعة هذا المرجع مقابل المبني؛ الباقي تصدير `swagger.json` وجدول المسارات ومقارنته بالـ 101 مسار، و`FRONTEND_GUIDE.md` و`proxy.conf.json`؛ 8.7 النشر على MonsterASP في الآخر بعد الفرونت (نفس الموقع فمفيش CORS) + فحوصات ما بعد النشر وCSP وتوقيع روابط Bunny وترخيص QuestPDF)_
+- ⬜ **8. لوحة التحكم والتجهيز** — Dashboard، Rate Limiting، Logging، اختبارات _(جارية: تمّت 8.1 إلى 8.6 (التجهيز قبل الفرونت: تقديم الـ Angular وREADME و138 اختبار تكامل وتصدير `docs/swagger.json` و`docs/routes.md` (102 مسار) و`FRONTEND_GUIDE.md` و`proxy.conf.json`)؛ الباقي 8.7 النشر على MonsterASP بعد الفرونت (نفس الموقع فمفيش CORS) + فحوصات ما بعد النشر وCSP وتوقيع روابط Bunny وترخيص QuestPDF)_
 - ⬜ **9. النشر** — إعداد الاستضافة وSQL Server وSMTP وSSL، ديبلوي (Angular داخل wwwroot)
 
 ## 3) قرارات معمارية وقواعد عامة
@@ -1156,6 +1156,7 @@ app.MapFallbackToFile("index.html");
 | 🟩  | `PUT`    | `/api/quizzes/{id}`                   | المدرس   | تعديل الإعدادات                                                                                                                            |
 | 🟩  | `DELETE` | `/api/quizzes/{id}`                   | المدرس   |                                                                                                                                            |
 | 🟩  | `PATCH`  | `/api/quizzes/{id}/publish`           | المدرس   | يتطلب سؤالًا واحدًا على الأقل وإجابة صحيحة لكل سؤال                                                                                        |
+| 🟩  | `PATCH`  | `/api/quizzes/{id}/unpublish`         | المدرس   | إلغاء نشر الاختبار (مسار مضاف أثناء التنفيذ، يرفع إجمالي المسارات إلى 102)                                                                 |
 | 🟩  | `POST`   | `/api/quizzes/{id}/questions`         | المدرس   | body: `text, questionType, points, imageUrl?, explanation?, options[{text, isCorrect}]`                                                    |
 | 🟩  | `PUT`    | `/api/questions/{id}`                 | المدرس   | تعديل السؤال واختياراته                                                                                                                    |
 | 🟩  | `DELETE` | `/api/questions/{id}`                 | المدرس   |                                                                                                                                            |
