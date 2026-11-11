@@ -1,6 +1,6 @@
-﻿param(
+param(
     [string]$BaseUrl = "http://localhost:5206",
-    [string]$OutDir = "docs"
+    [string]$OutDir = "..\docs"
 )
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null

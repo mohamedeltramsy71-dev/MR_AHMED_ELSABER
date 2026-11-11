@@ -1,0 +1,835 @@
+2026-11-08 01:23:01.997 +02:00 [INF] Default levels seeded
+2026-11-08 01:23:02.196 +02:00 [INF] Teacher account seeded: teacher
+2026-11-08 01:23:02.570 +02:00 [WRN] Failed to determine the https port for redirect.
+2026-11-08 01:23:02.732 +02:00 [INF] HTTP POST /api/auth/login responded 401 in 175.9823 ms
+2026-11-08 01:23:02.824 +02:00 [INF] HTTP POST /api/auth/login responded 401 in 77.9678 ms
+2026-11-08 01:23:02.835 +02:00 [INF] HTTP GET /api/chat/unread-count responded 401 in 8.5390 ms
+2026-11-08 01:23:02.838 +02:00 [INF] HTTP GET /api/notifications responded 401 in 1.2384 ms
+2026-11-08 01:23:02.839 +02:00 [INF] HTTP GET /api/courses responded 401 in 0.9754 ms
+2026-11-08 01:23:02.841 +02:00 [INF] HTTP GET /api/student/explore responded 401 in 0.1609 ms
+2026-11-08 01:23:02.841 +02:00 [INF] HTTP GET /api/students responded 401 in 0.1029 ms
+2026-11-08 01:23:02.842 +02:00 [INF] HTTP GET /api/levels responded 401 in 0.1015 ms
+2026-11-08 01:23:02.843 +02:00 [INF] HTTP GET /api/teacher/dashboard responded 401 in 0.1024 ms
+2026-11-08 01:23:02.843 +02:00 [INF] HTTP GET /api/profile responded 401 in 0.0986 ms
+2026-11-08 01:23:02.845 +02:00 [INF] HTTP GET /api/student/home responded 401 in 0.1395 ms
+2026-11-08 01:23:03.014 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 166.5931 ms
+2026-11-08 01:23:03.046 +02:00 [INF] HTTP GET /api/student/explore responded 403 in 31.1684 ms
+2026-11-08 01:23:03.047 +02:00 [INF] HTTP GET /api/student/home responded 403 in 0.5034 ms
+2026-11-08 01:23:03.047 +02:00 [INF] HTTP GET /api/student/my-courses responded 403 in 0.2337 ms
+2026-11-08 01:23:03.048 +02:00 [INF] HTTP GET /api/student/certificates responded 403 in 0.2170 ms
+2026-11-08 01:23:03.049 +02:00 [INF] HTTP GET /api/student/notes responded 403 in 0.2137 ms
+2026-11-08 01:23:03.050 +02:00 [INF] HTTP GET /api/chat/conversation responded 403 in 0.3213 ms
+2026-11-08 01:23:03.054 +02:00 [INF] HTTP POST /hubs/app/negotiate responded 401 in 3.0731 ms
+2026-11-08 01:23:03.101 +02:00 [INF] HTTP GET /api/levels responded 200 in 44.7203 ms
+2026-11-08 01:23:03.221 +02:00 [INF] HTTP POST /api/students responded 201 in 112.7796 ms
+2026-11-08 01:23:03.312 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 89.9070 ms
+2026-11-08 01:23:03.534 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 220.9289 ms
+2026-11-08 01:23:03.535 +02:00 [INF] HTTP GET /api/students responded 403 in 0.5154 ms
+2026-11-08 01:23:03.536 +02:00 [INF] HTTP GET /api/courses responded 403 in 0.2457 ms
+2026-11-08 01:23:03.538 +02:00 [INF] HTTP GET /api/teacher/dashboard responded 403 in 0.2877 ms
+2026-11-08 01:23:03.539 +02:00 [INF] HTTP GET /api/teacher/reviews responded 403 in 0.3118 ms
+2026-11-08 01:23:03.539 +02:00 [INF] HTTP GET /api/teacher/notes responded 403 in 0.3087 ms
+2026-11-08 01:23:03.540 +02:00 [INF] HTTP GET /api/teacher/certificates responded 403 in 0.3441 ms
+2026-11-08 01:23:03.541 +02:00 [INF] HTTP GET /api/chat/conversations responded 403 in 0.2526 ms
+2026-11-08 01:23:03.543 +02:00 [INF] HTTP POST /api/levels responded 403 in 0.3744 ms
+2026-11-08 01:23:03.559 +02:00 [INF] HTTP GET /api/levels responded 200 in 14.7134 ms
+2026-11-08 01:23:03.642 +02:00 [INF] HTTP POST /api/students responded 201 in 81.9746 ms
+2026-11-08 01:23:03.726 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 82.6868 ms
+2026-11-08 01:23:03.910 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 183.2308 ms
+2026-11-08 01:23:03.995 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 84.0439 ms
+2026-11-08 01:23:04.094 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 98.6326 ms
+2026-11-08 01:23:04.134 +02:00 [INF] HTTP GET /api/certificates/verify/LMS-2026-ABCDEF responded 404 in 24.9762 ms
+2026-11-08 01:23:04.146 +02:00 [INF] HTTP GET /api/levels responded 200 in 9.7241 ms
+2026-11-08 01:23:04.220 +02:00 [INF] HTTP POST /api/students responded 201 in 73.6554 ms
+2026-11-08 01:23:04.306 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 84.9075 ms
+2026-11-08 01:23:04.307 +02:00 [INF] HTTP GET /api/student/explore responded 403 in 0.5026 ms
+2026-11-08 01:23:04.308 +02:00 [INF] HTTP POST /hubs/app/negotiate responded 403 in 0.3897 ms
+2026-11-08 01:23:04.324 +02:00 [INF] HTTP GET /api/auth/me responded 200 in 15.8790 ms
+2026-11-08 01:23:04.502 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 177.8159 ms
+2026-11-08 01:23:04.598 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 95.2535 ms
+2026-11-08 01:23:04.605 +02:00 [INF] HTTP POST /hubs/app/negotiate responded 200 in 5.7416 ms
+2026-11-08 01:23:04.627 +02:00 [INF] HTTP GET /api/levels responded 200 in 17.1211 ms
+2026-11-08 01:23:04.761 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-08 01:23:04.814 +02:00 [INF] HTTP POST /api/courses responded 201 in 182.9781 ms
+2026-11-08 01:23:04.855 +02:00 [INF] HTTP GET /api/courses/1 responded 200 in 39.9003 ms
+2026-11-08 01:23:04.900 +02:00 [INF] HTTP POST /api/courses/1/sections responded 201 in 42.7759 ms
+2026-11-08 01:23:05.294 +02:00 [INF] HTTP POST /api/sections/1/lessons responded 201 in 392.2770 ms
+2026-11-08 01:23:05.322 +02:00 [INF] HTTP PATCH /api/courses/1/publish responded 204 in 26.9714 ms
+2026-11-08 01:23:05.370 +02:00 [INF] HTTP POST /api/courses responded 201 in 46.4700 ms
+2026-11-08 01:23:05.375 +02:00 [INF] HTTP GET /api/courses/2 responded 200 in 5.0093 ms
+2026-11-08 01:23:05.403 +02:00 [INF] HTTP POST /api/courses/2/sections responded 201 in 27.0388 ms
+2026-11-08 01:23:05.416 +02:00 [INF] HTTP POST /api/sections/2/lessons responded 201 in 12.2017 ms
+2026-11-08 01:23:05.427 +02:00 [INF] HTTP PATCH /api/courses/2/publish responded 204 in 10.2388 ms
+2026-11-08 01:23:05.440 +02:00 [INF] HTTP PATCH /api/courses/2/unpublish responded 204 in 12.4733 ms
+2026-11-08 01:23:05.534 +02:00 [INF] HTTP POST /api/students responded 201 in 93.3988 ms
+2026-11-08 01:23:05.645 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 110.2416 ms
+2026-11-08 01:23:05.839 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 193.9265 ms
+2026-11-08 01:23:06.018 +02:00 [INF] HTTP POST /api/student/courses/join responded 200 in 175.8303 ms
+2026-11-08 01:23:06.031 +02:00 [WRN] Failed course join attempt. StudentId: 5, CourseId: null, AttemptsLeft: 4
+2026-11-08 01:23:06.034 +02:00 [INF] HTTP POST /api/student/courses/join responded 400 in 15.6447 ms
+2026-11-08 01:23:06.039 +02:00 [WRN] Email 1 marked as failed: SMTP is not configured
+2026-11-08 01:23:06.046 +02:00 [INF] HTTP GET /api/levels responded 200 in 10.2201 ms
+2026-11-08 01:23:06.079 +02:00 [INF] HTTP POST /api/courses responded 201 in 32.4425 ms
+2026-11-08 01:23:06.087 +02:00 [INF] HTTP GET /api/courses/3 responded 200 in 7.3091 ms
+2026-11-08 01:23:06.095 +02:00 [INF] HTTP POST /api/courses/3/sections responded 201 in 7.2792 ms
+2026-11-08 01:23:06.105 +02:00 [INF] HTTP POST /api/sections/3/lessons responded 201 in 9.5301 ms
+2026-11-08 01:23:06.114 +02:00 [INF] HTTP PATCH /api/courses/3/publish responded 204 in 9.0768 ms
+2026-11-08 01:23:06.203 +02:00 [INF] HTTP POST /api/students responded 201 in 87.7374 ms
+2026-11-08 01:23:06.285 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 81.2416 ms
+2026-11-08 01:23:06.423 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 137.5742 ms
+2026-11-08 01:23:06.441 +02:00 [WRN] Failed course join attempt. StudentId: 6, CourseId: 3, AttemptsLeft: 4
+2026-11-08 01:23:06.442 +02:00 [INF] HTTP POST /api/student/courses/3/enroll responded 400 in 18.4992 ms
+2026-11-08 01:23:06.467 +02:00 [INF] HTTP POST /api/student/courses/3/enroll responded 200 in 23.9564 ms
+2026-11-08 01:23:06.472 +02:00 [WRN] Email 2 marked as failed: SMTP is not configured
+2026-11-08 01:23:06.479 +02:00 [INF] HTTP POST /api/student/courses/3/enroll responded 200 in 10.3307 ms
+2026-11-08 01:23:06.518 +02:00 [INF] HTTP GET /api/student/my-courses responded 200 in 38.0558 ms
+2026-11-08 01:23:06.533 +02:00 [INF] HTTP GET /api/levels responded 200 in 11.3322 ms
+2026-11-08 01:23:06.572 +02:00 [INF] HTTP POST /api/courses responded 201 in 38.9152 ms
+2026-11-08 01:23:06.576 +02:00 [INF] HTTP GET /api/courses/4 responded 200 in 3.0936 ms
+2026-11-08 01:23:06.584 +02:00 [INF] HTTP POST /api/courses/4/sections responded 201 in 7.2953 ms
+2026-11-08 01:23:06.593 +02:00 [INF] HTTP POST /api/sections/4/lessons responded 201 in 8.7068 ms
+2026-11-08 01:23:06.602 +02:00 [INF] HTTP PATCH /api/courses/4/publish responded 204 in 8.5338 ms
+2026-11-08 01:23:06.688 +02:00 [INF] HTTP POST /api/students responded 201 in 84.9210 ms
+2026-11-08 01:23:06.780 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 91.3236 ms
+2026-11-08 01:23:06.954 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 174.2434 ms
+2026-11-08 01:23:06.964 +02:00 [WRN] Failed course join attempt. StudentId: 7, CourseId: 4, AttemptsLeft: 4
+2026-11-08 01:23:06.965 +02:00 [INF] HTTP POST /api/student/courses/4/enroll responded 400 in 10.4219 ms
+2026-11-08 01:23:06.980 +02:00 [WRN] Failed course join attempt. StudentId: 7, CourseId: 4, AttemptsLeft: 3
+2026-11-08 01:23:06.980 +02:00 [INF] HTTP POST /api/student/courses/4/enroll responded 400 in 14.4514 ms
+2026-11-08 01:23:06.990 +02:00 [WRN] Failed course join attempt. StudentId: 7, CourseId: 4, AttemptsLeft: 2
+2026-11-08 01:23:06.991 +02:00 [INF] HTTP POST /api/student/courses/4/enroll responded 400 in 9.7240 ms
+2026-11-08 01:23:07.001 +02:00 [WRN] Failed course join attempt. StudentId: 7, CourseId: 4, AttemptsLeft: 1
+2026-11-08 01:23:07.001 +02:00 [INF] HTTP POST /api/student/courses/4/enroll responded 400 in 9.9759 ms
+2026-11-08 01:23:07.011 +02:00 [WRN] Failed course join attempt. StudentId: 7, CourseId: 4, AttemptsLeft: 0
+2026-11-08 01:23:07.012 +02:00 [INF] HTTP POST /api/student/courses/4/enroll responded 400 in 10.1207 ms
+2026-11-08 01:23:07.014 +02:00 [INF] HTTP POST /api/student/courses/4/enroll responded 429 in 1.8479 ms
+2026-11-08 01:23:07.016 +02:00 [INF] HTTP POST /api/student/courses/4/enroll responded 429 in 1.2012 ms
+2026-11-08 01:23:07.034 +02:00 [INF] HTTP GET /api/levels responded 200 in 14.0645 ms
+2026-11-08 01:23:07.077 +02:00 [INF] HTTP POST /api/courses responded 201 in 42.7794 ms
+2026-11-08 01:23:07.081 +02:00 [INF] HTTP GET /api/courses/5 responded 200 in 3.1494 ms
+2026-11-08 01:23:07.088 +02:00 [INF] HTTP POST /api/courses/5/sections responded 201 in 6.9150 ms
+2026-11-08 01:23:07.099 +02:00 [INF] HTTP POST /api/sections/5/lessons responded 201 in 9.5769 ms
+2026-11-08 01:23:07.107 +02:00 [INF] HTTP PATCH /api/courses/5/publish responded 204 in 8.2122 ms
+2026-11-08 01:23:07.195 +02:00 [INF] HTTP POST /api/students responded 201 in 86.8630 ms
+2026-11-08 01:23:07.273 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 77.7153 ms
+2026-11-08 01:23:07.464 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 190.1492 ms
+2026-11-08 01:23:07.489 +02:00 [INF] HTTP POST /api/student/courses/5/enroll responded 200 in 24.5773 ms
+2026-11-08 01:23:07.493 +02:00 [WRN] Email 3 marked as failed: SMTP is not configured
+2026-11-08 01:23:07.643 +02:00 [WRN] Email 4 marked as failed: SMTP is not configured
+2026-11-08 01:23:07.652 +02:00 [INF] HTTP POST /api/student/lessons/5/complete responded 200 in 161.3269 ms
+2026-11-08 01:23:07.685 +02:00 [INF] HTTP POST /api/student/lessons/5/complete responded 200 in 26.0945 ms
+2026-11-08 01:23:07.712 +02:00 [INF] HTTP GET /api/student/certificates responded 200 in 27.1348 ms
+2026-11-08 01:23:07.722 +02:00 [INF] HTTP GET /api/certificates/verify/LMS-2026-X6PJNY responded 404 in 8.8614 ms
+2026-11-08 01:23:07.761 +02:00 [WRN] Email 5 marked as failed: SMTP is not configured
+2026-11-08 01:23:07.770 +02:00 [INF] HTTP POST /api/student/certificates/1/claim responded 200 in 47.0899 ms
+2026-11-08 01:23:07.778 +02:00 [INF] HTTP GET /api/certificates/verify/LMS-2026-X6PJNY responded 200 in 7.5705 ms
+2026-11-08 01:23:07.821 +02:00 [INF] HTTP GET /api/courses/5/students responded 200 in 42.6656 ms
+2026-11-08 01:23:07.833 +02:00 [INF] HTTP GET /api/levels responded 200 in 10.5621 ms
+2026-11-08 01:23:07.868 +02:00 [INF] HTTP POST /api/courses responded 201 in 34.2807 ms
+2026-11-08 01:23:07.872 +02:00 [INF] HTTP GET /api/courses/6 responded 200 in 3.1767 ms
+2026-11-08 01:23:07.880 +02:00 [INF] HTTP POST /api/courses/6/sections responded 201 in 7.9402 ms
+2026-11-08 01:23:07.891 +02:00 [INF] HTTP POST /api/sections/6/lessons responded 201 in 9.6889 ms
+2026-11-08 01:23:07.900 +02:00 [INF] HTTP PATCH /api/courses/6/publish responded 204 in 9.4830 ms
+2026-11-08 01:23:08.007 +02:00 [INF] HTTP POST /api/students responded 201 in 105.6134 ms
+2026-11-08 01:23:08.101 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 93.6742 ms
+2026-11-08 01:23:08.258 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 156.8252 ms
+2026-11-08 01:23:08.270 +02:00 [INF] HTTP POST /api/student/lessons/6/complete responded 403 in 10.7858 ms
+2026-11-08 01:23:08.286 +02:00 [INF] HTTP GET /api/levels responded 200 in 12.5815 ms
+2026-11-08 01:23:08.331 +02:00 [INF] HTTP POST /api/courses responded 201 in 43.4999 ms
+2026-11-08 01:23:08.338 +02:00 [INF] HTTP GET /api/courses/7 responded 200 in 6.1998 ms
+2026-11-08 01:23:08.348 +02:00 [INF] HTTP POST /api/courses/7/sections responded 201 in 9.3407 ms
+2026-11-08 01:23:08.361 +02:00 [INF] HTTP POST /api/sections/7/lessons responded 201 in 12.9676 ms
+2026-11-08 01:23:08.370 +02:00 [INF] HTTP PATCH /api/courses/7/publish responded 204 in 8.1160 ms
+2026-11-08 01:23:08.377 +02:00 [INF] HTTP POST /api/courses/7/sections responded 201 in 6.0332 ms
+2026-11-08 01:23:08.386 +02:00 [INF] HTTP POST /api/sections/8/lessons responded 201 in 7.1792 ms
+2026-11-08 01:23:08.389 +02:00 [INF] HTTP POST /api/sections/8/lessons responded 201 in 3.1961 ms
+2026-11-08 01:23:08.393 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 01:23:08.396 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 01:23:08.428 +02:00 [INF] HTTP POST /api/lessons/8/file responded 204 in 34.4884 ms
+2026-11-08 01:23:08.428 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 01:23:08.429 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 01:23:08.434 +02:00 [INF] HTTP POST /api/lessons/9/file responded 204 in 5.0607 ms
+2026-11-08 01:23:08.522 +02:00 [INF] HTTP DELETE /api/sections/8 responded 204 in 87.3210 ms
+2026-11-08 01:23:08.535 +02:00 [INF] HTTP GET /api/levels responded 200 in 10.8609 ms
+2026-11-08 01:23:08.572 +02:00 [INF] HTTP POST /api/courses responded 201 in 36.4768 ms
+2026-11-08 01:23:08.577 +02:00 [INF] HTTP GET /api/courses/8 responded 200 in 5.3504 ms
+2026-11-08 01:23:08.586 +02:00 [INF] HTTP POST /api/courses/8/sections responded 201 in 7.6739 ms
+2026-11-08 01:23:08.601 +02:00 [INF] HTTP POST /api/sections/9/lessons responded 201 in 14.7851 ms
+2026-11-08 01:23:08.611 +02:00 [INF] HTTP PATCH /api/courses/8/publish responded 204 in 10.0100 ms
+2026-11-08 01:23:08.622 +02:00 [INF] HTTP POST /api/sections/9/lessons responded 201 in 9.5874 ms
+2026-11-08 01:23:08.622 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 01:23:08.623 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 01:23:08.633 +02:00 [INF] HTTP POST /api/lessons/11/file responded 204 in 10.5695 ms
+2026-11-08 01:23:08.669 +02:00 [INF] HTTP DELETE /api/lessons/11 responded 204 in 34.9778 ms
+2026-11-08 01:23:08.679 +02:00 [INF] HTTP GET /api/levels responded 200 in 8.9158 ms
+2026-11-08 01:23:08.710 +02:00 [INF] HTTP POST /api/courses responded 201 in 30.2614 ms
+2026-11-08 01:23:08.714 +02:00 [INF] HTTP GET /api/courses/9 responded 200 in 3.4383 ms
+2026-11-08 01:23:08.724 +02:00 [INF] HTTP POST /api/courses/9/sections responded 201 in 8.9508 ms
+2026-11-08 01:23:08.735 +02:00 [INF] HTTP POST /api/sections/10/lessons responded 201 in 11.0124 ms
+2026-11-08 01:23:08.746 +02:00 [INF] HTTP PATCH /api/courses/9/publish responded 204 in 9.6130 ms
+2026-11-08 01:23:08.756 +02:00 [INF] HTTP POST /api/sections/10/lessons responded 201 in 9.3612 ms
+2026-11-08 01:23:08.757 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 01:23:08.757 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 01:23:08.766 +02:00 [INF] HTTP POST /api/lessons/13/file responded 204 in 9.4457 ms
+2026-11-08 01:23:08.798 +02:00 [INF] HTTP PUT /api/lessons/13 responded 200 in 30.5259 ms
+2026-11-08 01:23:08.810 +02:00 [INF] HTTP GET /api/levels responded 200 in 11.1605 ms
+2026-11-08 01:23:08.854 +02:00 [INF] HTTP POST /api/courses responded 201 in 43.3405 ms
+2026-11-08 01:23:08.860 +02:00 [INF] HTTP GET /api/courses/10 responded 200 in 5.4809 ms
+2026-11-08 01:23:08.870 +02:00 [INF] HTTP POST /api/courses/10/sections responded 201 in 8.9816 ms
+2026-11-08 01:23:08.883 +02:00 [INF] HTTP POST /api/sections/11/lessons responded 201 in 12.4224 ms
+2026-11-08 01:23:08.893 +02:00 [INF] HTTP PATCH /api/courses/10/publish responded 204 in 9.2859 ms
+2026-11-08 01:23:08.901 +02:00 [INF] HTTP POST /api/sections/11/lessons responded 201 in 7.5578 ms
+2026-11-08 01:23:08.901 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 01:23:08.902 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 01:23:08.911 +02:00 [INF] HTTP POST /api/lessons/15/file responded 204 in 9.5987 ms
+2026-11-08 01:23:08.912 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 01:23:08.912 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 01:23:09.060 +02:00 [INF] HTTP POST /api/lessons/15/file responded 204 in 147.7038 ms
+2026-11-08 01:23:09.077 +02:00 [INF] HTTP GET /api/levels responded 200 in 13.6907 ms
+2026-11-08 01:23:09.121 +02:00 [INF] HTTP POST /api/courses responded 201 in 43.8370 ms
+2026-11-08 01:23:09.129 +02:00 [INF] HTTP GET /api/courses/11 responded 200 in 7.0004 ms
+2026-11-08 01:23:09.138 +02:00 [INF] HTTP POST /api/courses/11/sections responded 201 in 8.6421 ms
+2026-11-08 01:23:09.148 +02:00 [INF] HTTP POST /api/sections/12/lessons responded 201 in 9.7687 ms
+2026-11-08 01:23:09.159 +02:00 [INF] HTTP PATCH /api/courses/11/publish responded 204 in 9.8615 ms
+2026-11-08 01:23:09.231 +02:00 [INF] HTTP POST /api/students responded 201 in 72.0654 ms
+2026-11-08 01:23:09.321 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 89.4418 ms
+2026-11-08 01:23:09.514 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 191.7927 ms
+2026-11-08 01:23:09.569 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 53.5317 ms
+2026-11-08 01:23:09.584 +02:00 [INF] HTTP PATCH /api/courses/11/unpublish responded 204 in 10.8014 ms
+2026-11-08 01:23:09.617 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 32.3636 ms
+2026-11-08 01:23:09.659 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-08 01:23:09.685 +02:00 [INF] HTTP GET /api/student/courses/11 responded 404 in 66.6334 ms
+2026-11-08 01:23:09.699 +02:00 [INF] HTTP GET /api/levels responded 200 in 11.3850 ms
+2026-11-08 01:23:09.747 +02:00 [INF] HTTP POST /api/courses responded 201 in 45.5908 ms
+2026-11-08 01:23:09.755 +02:00 [INF] HTTP GET /api/courses/12 responded 200 in 7.1427 ms
+2026-11-08 01:23:09.765 +02:00 [INF] HTTP POST /api/courses/12/sections responded 201 in 9.0031 ms
+2026-11-08 01:23:09.780 +02:00 [INF] HTTP POST /api/sections/13/lessons responded 201 in 14.9807 ms
+2026-11-08 01:23:09.793 +02:00 [INF] HTTP PATCH /api/courses/12/publish responded 204 in 12.2809 ms
+2026-11-08 01:23:09.876 +02:00 [INF] HTTP POST /api/students responded 201 in 81.9132 ms
+2026-11-08 01:23:09.954 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 77.6557 ms
+2026-11-08 01:23:10.108 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 153.6637 ms
+2026-11-08 01:23:10.152 +02:00 [INF] HTTP GET /api/student/courses/12 responded 200 in 43.6249 ms
+2026-11-08 01:23:10.183 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 29.7147 ms
+2026-11-08 01:23:10.196 +02:00 [INF] HTTP GET /api/levels responded 200 in 11.1400 ms
+2026-11-08 01:23:10.230 +02:00 [INF] HTTP POST /api/courses responded 201 in 33.9391 ms
+2026-11-08 01:23:10.233 +02:00 [INF] HTTP GET /api/courses/13 responded 200 in 2.7820 ms
+2026-11-08 01:23:10.240 +02:00 [INF] HTTP POST /api/courses/13/sections responded 201 in 6.6337 ms
+2026-11-08 01:23:10.250 +02:00 [INF] HTTP POST /api/sections/14/lessons responded 201 in 9.2137 ms
+2026-11-08 01:23:10.259 +02:00 [INF] HTTP PATCH /api/courses/13/publish responded 204 in 8.2573 ms
+2026-11-08 01:23:10.347 +02:00 [INF] HTTP POST /api/students responded 201 in 87.2840 ms
+2026-11-08 01:23:10.430 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 83.0690 ms
+2026-11-08 01:23:10.593 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 161.7678 ms
+2026-11-08 01:23:10.615 +02:00 [INF] HTTP GET /api/student/courses/13 responded 403 in 21.9134 ms
+2026-11-08 01:23:10.625 +02:00 [INF] HTTP POST /api/student/courses/13/enroll responded 403 in 8.9440 ms
+2026-11-08 01:23:10.635 +02:00 [INF] HTTP POST /api/student/courses/join responded 403 in 9.7634 ms
+2026-11-08 01:23:10.657 +02:00 [INF] HTTP GET /api/levels responded 200 in 20.4513 ms
+2026-11-08 01:23:10.712 +02:00 [INF] HTTP POST /api/courses responded 201 in 53.8446 ms
+2026-11-08 01:23:10.718 +02:00 [INF] HTTP GET /api/courses/14 responded 200 in 4.9313 ms
+2026-11-08 01:23:10.726 +02:00 [INF] HTTP POST /api/courses/14/sections responded 201 in 7.8086 ms
+2026-11-08 01:23:10.739 +02:00 [INF] HTTP POST /api/sections/15/lessons responded 201 in 12.3186 ms
+2026-11-08 01:23:10.748 +02:00 [INF] HTTP PATCH /api/courses/14/publish responded 204 in 8.7188 ms
+2026-11-08 01:23:10.836 +02:00 [INF] HTTP POST /api/students responded 201 in 87.6257 ms
+2026-11-08 01:23:10.924 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 87.0076 ms
+2026-11-08 01:23:11.060 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 134.9040 ms
+2026-11-08 01:23:11.138 +02:00 [INF] HTTP POST /api/students responded 201 in 78.0737 ms
+2026-11-08 01:23:11.218 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 79.7774 ms
+2026-11-08 01:23:11.388 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 169.3097 ms
+2026-11-08 01:23:11.423 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 34.2613 ms
+2026-11-08 01:23:11.434 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 10.9010 ms
+2026-11-08 01:23:11.452 +02:00 [INF] HTTP GET /api/levels responded 200 in 13.0459 ms
+2026-11-08 01:23:11.493 +02:00 [INF] HTTP POST /api/courses responded 201 in 41.1008 ms
+2026-11-08 01:23:11.499 +02:00 [INF] HTTP GET /api/courses/15 responded 200 in 4.9956 ms
+2026-11-08 01:23:11.509 +02:00 [INF] HTTP POST /api/courses/15/sections responded 201 in 9.3727 ms
+2026-11-08 01:23:11.523 +02:00 [INF] HTTP POST /api/sections/16/lessons responded 201 in 13.4776 ms
+2026-11-08 01:23:11.533 +02:00 [INF] HTTP PATCH /api/courses/15/publish responded 204 in 10.0417 ms
+2026-11-08 01:23:11.617 +02:00 [INF] HTTP POST /api/students responded 201 in 83.2450 ms
+2026-11-08 01:23:11.710 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 92.8159 ms
+2026-11-08 01:23:11.860 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 149.3374 ms
+2026-11-08 01:23:11.937 +02:00 [INF] HTTP POST /api/students responded 201 in 76.6041 ms
+2026-11-08 01:23:12.022 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 84.1719 ms
+2026-11-08 01:23:12.203 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 179.9640 ms
+2026-11-08 01:23:12.223 +02:00 [INF] HTTP POST /api/student/notes responded 403 in 18.5005 ms
+2026-11-08 01:23:12.249 +02:00 [INF] HTTP POST /api/student/courses/15/enroll responded 200 in 25.7493 ms
+2026-11-08 01:23:12.253 +02:00 [WRN] Email 6 marked as failed: SMTP is not configured
+2026-11-08 01:23:12.300 +02:00 [WRN] Email 7 marked as failed: SMTP is not configured
+2026-11-08 01:23:12.306 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 56.4911 ms
+2026-11-08 01:23:12.322 +02:00 [INF] HTTP POST /api/student/notes responded 409 in 15.1112 ms
+2026-11-08 01:23:12.363 +02:00 [INF] HTTP GET /api/teacher/notes responded 200 in 39.9847 ms
+2026-11-08 01:23:12.396 +02:00 [INF] HTTP POST /api/teacher/notes/1/deliver responded 415 in 29.6989 ms
+2026-11-08 01:23:12.460 +02:00 [WRN] Email 8 marked as failed: SMTP is not configured
+2026-11-08 01:23:12.480 +02:00 [INF] HTTP POST /api/teacher/notes/1/deliver responded 200 in 82.7617 ms
+2026-11-08 01:23:12.489 +02:00 [INF] HTTP POST /api/teacher/notes/1/deliver responded 409 in 8.9664 ms
+2026-11-08 01:23:12.514 +02:00 [INF] HTTP GET /api/student/notes responded 200 in 24.1027 ms
+2026-11-08 01:23:12.533 +02:00 [INF] HTTP GET /api/student/notes/files/1 responded 200 in 18.4373 ms
+2026-11-08 01:23:12.540 +02:00 [INF] HTTP GET /api/student/notes/files/1 responded 403 in 1.7764 ms
+2026-11-08 01:23:12.551 +02:00 [INF] HTTP GET /api/levels responded 200 in 9.0069 ms
+2026-11-08 01:23:12.583 +02:00 [INF] HTTP POST /api/courses responded 201 in 31.1749 ms
+2026-11-08 01:23:12.586 +02:00 [INF] HTTP GET /api/courses/16 responded 200 in 2.4661 ms
+2026-11-08 01:23:12.592 +02:00 [INF] HTTP POST /api/courses/16/sections responded 201 in 6.0519 ms
+2026-11-08 01:23:12.601 +02:00 [INF] HTTP POST /api/sections/17/lessons responded 201 in 8.6196 ms
+2026-11-08 01:23:12.608 +02:00 [INF] HTTP PATCH /api/courses/16/publish responded 204 in 6.9010 ms
+2026-11-08 01:23:12.700 +02:00 [INF] HTTP POST /api/students responded 201 in 91.4648 ms
+2026-11-08 01:23:12.785 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 84.2778 ms
+2026-11-08 01:23:12.945 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 159.9313 ms
+2026-11-08 01:23:12.981 +02:00 [INF] HTTP POST /api/student/courses/16/enroll responded 200 in 34.5551 ms
+2026-11-08 01:23:12.987 +02:00 [WRN] Email 9 marked as failed: SMTP is not configured
+2026-11-08 01:23:13.026 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 44.6029 ms
+2026-11-08 01:23:13.030 +02:00 [WRN] Email 10 marked as failed: SMTP is not configured
+2026-11-08 01:23:13.033 +02:00 [INF] HTTP POST /api/teacher/notes/2/deliver responded 400 in 6.6895 ms
+2026-11-08 01:23:13.070 +02:00 [WRN] Email 11 marked as failed: SMTP is not configured
+2026-11-08 01:23:13.076 +02:00 [INF] HTTP PATCH /api/teacher/notes/2/reject responded 200 in 42.2452 ms
+2026-11-08 01:23:13.080 +02:00 [INF] HTTP PATCH /api/teacher/notes/2/reject responded 409 in 2.6136 ms
+2026-11-08 01:23:13.097 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 17.0171 ms
+2026-11-08 01:23:13.098 +02:00 [WRN] Email 12 marked as failed: SMTP is not configured
+2026-11-08 01:23:13.109 +02:00 [INF] HTTP GET /api/levels responded 200 in 9.9693 ms
+2026-11-08 01:23:13.153 +02:00 [INF] HTTP POST /api/courses responded 201 in 43.8441 ms
+2026-11-08 01:23:13.159 +02:00 [INF] HTTP GET /api/courses/17 responded 200 in 4.9500 ms
+2026-11-08 01:23:13.168 +02:00 [INF] HTTP POST /api/courses/17/sections responded 201 in 8.7334 ms
+2026-11-08 01:23:13.179 +02:00 [INF] HTTP POST /api/sections/18/lessons responded 201 in 10.5525 ms
+2026-11-08 01:23:13.189 +02:00 [INF] HTTP PATCH /api/courses/17/publish responded 204 in 9.1816 ms
+2026-11-08 01:23:13.278 +02:00 [INF] HTTP POST /api/students responded 201 in 89.3332 ms
+2026-11-08 01:23:13.349 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 70.6398 ms
+2026-11-08 01:23:13.506 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 155.6601 ms
+2026-11-08 01:23:13.533 +02:00 [INF] HTTP POST /api/student/courses/17/enroll responded 200 in 26.2289 ms
+2026-11-08 01:23:13.539 +02:00 [WRN] Email 13 marked as failed: SMTP is not configured
+2026-11-08 01:23:13.608 +02:00 [INF] HTTP POST /api/student/lessons/22/complete responded 200 in 75.0840 ms
+2026-11-08 01:23:13.609 +02:00 [WRN] Email 14 marked as failed: SMTP is not configured
+2026-11-08 01:23:13.706 +02:00 [INF] HTTP POST /api/student/courses/17/review responded 201 in 94.6483 ms
+2026-11-08 01:23:13.709 +02:00 [WRN] Email 15 marked as failed: SMTP is not configured
+2026-11-08 01:23:13.765 +02:00 [INF] HTTP GET /api/teacher/reviews responded 200 in 58.9779 ms
+2026-11-08 01:23:13.780 +02:00 [INF] HTTP GET /api/levels responded 200 in 13.6427 ms
+2026-11-08 01:23:13.820 +02:00 [INF] HTTP POST /api/courses responded 201 in 38.8425 ms
+2026-11-08 01:23:13.832 +02:00 [INF] HTTP PATCH /api/courses/18/settings responded 204 in 10.1202 ms
+2026-11-08 01:23:13.836 +02:00 [INF] HTTP GET /api/courses/18 responded 200 in 3.5648 ms
+2026-11-08 01:23:13.842 +02:00 [INF] HTTP POST /api/courses/18/sections responded 201 in 5.7092 ms
+2026-11-08 01:23:13.851 +02:00 [INF] HTTP POST /api/sections/19/lessons responded 201 in 8.7416 ms
+2026-11-08 01:23:13.857 +02:00 [INF] HTTP PATCH /api/courses/18/publish responded 204 in 6.2859 ms
+2026-11-08 01:23:13.935 +02:00 [INF] HTTP POST /api/students responded 201 in 77.2779 ms
+2026-11-08 01:23:14.015 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 79.1034 ms
+2026-11-08 01:23:14.170 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 155.1359 ms
+2026-11-08 01:23:14.198 +02:00 [INF] HTTP POST /api/student/courses/18/enroll responded 200 in 27.6850 ms
+2026-11-08 01:23:14.202 +02:00 [WRN] Email 16 marked as failed: SMTP is not configured
+2026-11-08 01:23:14.206 +02:00 [INF] HTTP POST /api/student/courses/18/review responded 409 in 7.4822 ms
+2026-11-08 01:23:14.222 +02:00 [INF] HTTP GET /api/levels responded 200 in 11.9671 ms
+2026-11-08 01:23:14.266 +02:00 [INF] HTTP POST /api/courses responded 201 in 42.9684 ms
+2026-11-08 01:23:14.272 +02:00 [INF] HTTP PATCH /api/courses/19/settings responded 204 in 6.1875 ms
+2026-11-08 01:23:14.277 +02:00 [INF] HTTP GET /api/courses/19 responded 200 in 4.5193 ms
+2026-11-08 01:23:14.294 +02:00 [INF] HTTP POST /api/courses/19/sections responded 201 in 16.6472 ms
+2026-11-08 01:23:14.306 +02:00 [INF] HTTP POST /api/sections/20/lessons responded 201 in 10.8647 ms
+2026-11-08 01:23:14.317 +02:00 [INF] HTTP PATCH /api/courses/19/publish responded 204 in 10.4656 ms
+2026-11-08 01:23:14.403 +02:00 [INF] HTTP POST /api/students responded 201 in 85.6674 ms
+2026-11-08 01:23:14.486 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 83.0675 ms
+2026-11-08 01:23:14.642 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 155.2434 ms
+2026-11-08 01:23:14.663 +02:00 [INF] HTTP POST /api/student/courses/19/enroll responded 200 in 20.8219 ms
+2026-11-08 01:23:14.667 +02:00 [WRN] Email 17 marked as failed: SMTP is not configured
+2026-11-08 01:23:14.730 +02:00 [INF] HTTP POST /api/student/lessons/24/complete responded 200 in 66.4009 ms
+2026-11-08 01:23:14.731 +02:00 [WRN] Email 18 marked as failed: SMTP is not configured
+2026-11-08 01:23:14.739 +02:00 [INF] HTTP GET /api/student/certificates responded 200 in 7.6568 ms
+2026-11-08 01:23:14.750 +02:00 [INF] HTTP POST /api/student/certificates/3/claim responded 409 in 9.5181 ms
+2026-11-08 01:23:14.782 +02:00 [INF] HTTP POST /api/student/courses/19/review responded 201 in 29.5369 ms
+2026-11-08 01:23:14.785 +02:00 [WRN] Email 19 marked as failed: SMTP is not configured
+2026-11-08 01:23:14.790 +02:00 [INF] HTTP POST /api/student/courses/19/review responded 409 in 7.5437 ms
+2026-11-08 01:23:14.818 +02:00 [WRN] Email 20 marked as failed: SMTP is not configured
+2026-11-08 01:23:14.820 +02:00 [INF] HTTP POST /api/student/certificates/3/claim responded 200 in 29.9636 ms
+2026-11-08 01:23:14.831 +02:00 [INF] HTTP GET /api/teacher/reviews responded 200 in 10.3951 ms
+2026-11-08 01:23:14.945 +02:00 [INF] HTTP GET /api/teacher/reviews/summary responded 200 in 111.3118 ms
+2026-11-08 22:48:35.433 +02:00 [INF] Default levels seeded
+2026-11-08 22:48:35.998 +02:00 [INF] Teacher account seeded: teacher
+2026-11-08 22:48:37.437 +02:00 [WRN] Failed to determine the https port for redirect.
+2026-11-08 22:48:37.901 +02:00 [INF] HTTP POST /api/auth/login responded 401 in 523.8250 ms
+2026-11-08 22:48:38.081 +02:00 [INF] HTTP POST /api/auth/login responded 401 in 156.1830 ms
+2026-11-08 22:48:38.109 +02:00 [INF] HTTP GET /api/chat/unread-count responded 401 in 24.1525 ms
+2026-11-08 22:48:38.115 +02:00 [INF] HTTP GET /api/notifications responded 401 in 2.8274 ms
+2026-11-08 22:48:38.120 +02:00 [INF] HTTP GET /api/courses responded 401 in 3.3967 ms
+2026-11-08 22:48:38.123 +02:00 [INF] HTTP GET /api/student/explore responded 401 in 0.6798 ms
+2026-11-08 22:48:38.126 +02:00 [INF] HTTP GET /api/students responded 401 in 0.6957 ms
+2026-11-08 22:48:38.128 +02:00 [INF] HTTP GET /api/levels responded 401 in 0.3375 ms
+2026-11-08 22:48:38.130 +02:00 [INF] HTTP GET /api/teacher/dashboard responded 401 in 0.3133 ms
+2026-11-08 22:48:38.131 +02:00 [INF] HTTP GET /api/profile responded 401 in 0.2554 ms
+2026-11-08 22:48:38.137 +02:00 [INF] HTTP GET /api/student/home responded 401 in 0.9533 ms
+2026-11-08 22:48:38.491 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 349.7050 ms
+2026-11-08 22:48:38.546 +02:00 [INF] HTTP GET /api/student/explore responded 403 in 53.4172 ms
+2026-11-08 22:48:38.548 +02:00 [INF] HTTP GET /api/student/home responded 403 in 1.3219 ms
+2026-11-08 22:48:38.550 +02:00 [INF] HTTP GET /api/student/my-courses responded 403 in 0.6773 ms
+2026-11-08 22:48:38.551 +02:00 [INF] HTTP GET /api/student/certificates responded 403 in 0.7200 ms
+2026-11-08 22:48:38.553 +02:00 [INF] HTTP GET /api/student/notes responded 403 in 0.5453 ms
+2026-11-08 22:48:38.556 +02:00 [INF] HTTP GET /api/chat/conversation responded 403 in 0.9472 ms
+2026-11-08 22:48:38.567 +02:00 [INF] HTTP POST /hubs/app/negotiate responded 401 in 7.5355 ms
+2026-11-08 22:48:38.744 +02:00 [INF] HTTP GET /api/levels responded 200 in 173.3348 ms
+2026-11-08 22:48:39.127 +02:00 [INF] HTTP POST /api/students responded 201 in 359.8197 ms
+2026-11-08 22:48:39.409 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 280.4234 ms
+2026-11-08 22:48:39.810 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 395.3450 ms
+2026-11-08 22:48:39.811 +02:00 [INF] HTTP GET /api/students responded 403 in 0.5098 ms
+2026-11-08 22:48:39.813 +02:00 [INF] HTTP GET /api/courses responded 403 in 0.5138 ms
+2026-11-08 22:48:39.815 +02:00 [INF] HTTP GET /api/teacher/dashboard responded 403 in 0.4621 ms
+2026-11-08 22:48:39.816 +02:00 [INF] HTTP GET /api/teacher/reviews responded 403 in 0.3985 ms
+2026-11-08 22:48:39.817 +02:00 [INF] HTTP GET /api/teacher/notes responded 403 in 0.5241 ms
+2026-11-08 22:48:39.819 +02:00 [INF] HTTP GET /api/teacher/certificates responded 403 in 0.5745 ms
+2026-11-08 22:48:39.820 +02:00 [INF] HTTP GET /api/chat/conversations responded 403 in 0.7232 ms
+2026-11-08 22:48:39.824 +02:00 [INF] HTTP POST /api/levels responded 403 in 0.6712 ms
+2026-11-08 22:48:39.850 +02:00 [INF] HTTP GET /api/levels responded 200 in 23.6320 ms
+2026-11-08 22:48:40.007 +02:00 [INF] HTTP POST /api/students responded 201 in 155.3535 ms
+2026-11-08 22:48:40.162 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 154.5817 ms
+2026-11-08 22:48:40.446 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 282.3553 ms
+2026-11-08 22:48:40.603 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 156.0156 ms
+2026-11-08 22:48:40.789 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 185.2413 ms
+2026-11-08 22:48:40.846 +02:00 [INF] HTTP GET /api/certificates/verify/LMS-2026-ABCDEF responded 404 in 38.0278 ms
+2026-11-08 22:48:40.870 +02:00 [INF] HTTP GET /api/levels responded 200 in 20.0051 ms
+2026-11-08 22:48:41.012 +02:00 [INF] HTTP POST /api/students responded 201 in 140.0812 ms
+2026-11-08 22:48:41.159 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 146.6601 ms
+2026-11-08 22:48:41.161 +02:00 [INF] HTTP GET /api/student/explore responded 403 in 1.0575 ms
+2026-11-08 22:48:41.162 +02:00 [INF] HTTP POST /hubs/app/negotiate responded 403 in 0.5494 ms
+2026-11-08 22:48:41.192 +02:00 [INF] HTTP GET /api/auth/me responded 200 in 29.3731 ms
+2026-11-08 22:48:41.547 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 353.8137 ms
+2026-11-08 22:48:41.680 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 131.4346 ms
+2026-11-08 22:48:41.687 +02:00 [INF] HTTP POST /hubs/app/negotiate responded 200 in 6.0974 ms
+2026-11-08 22:48:41.709 +02:00 [INF] HTTP GET /api/levels responded 200 in 19.3019 ms
+2026-11-08 22:48:42.040 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-08 22:48:42.182 +02:00 [INF] HTTP POST /api/courses responded 201 in 468.0068 ms
+2026-11-08 22:48:42.205 +02:00 [INF] HTTP GET /api/courses/1 responded 200 in 21.0117 ms
+2026-11-08 22:48:42.283 +02:00 [INF] HTTP POST /api/courses/1/sections responded 201 in 75.0652 ms
+2026-11-08 22:48:43.592 +02:00 [INF] HTTP POST /api/sections/1/lessons responded 201 in 1306.1341 ms
+2026-11-08 22:48:43.650 +02:00 [INF] HTTP PATCH /api/courses/1/publish responded 204 in 54.6875 ms
+2026-11-08 22:48:43.722 +02:00 [INF] HTTP POST /api/courses responded 201 in 70.7207 ms
+2026-11-08 22:48:43.732 +02:00 [INF] HTTP GET /api/courses/2 responded 200 in 9.5888 ms
+2026-11-08 22:48:43.753 +02:00 [INF] HTTP POST /api/courses/2/sections responded 201 in 19.8922 ms
+2026-11-08 22:48:43.783 +02:00 [INF] HTTP POST /api/sections/2/lessons responded 201 in 27.5898 ms
+2026-11-08 22:48:43.809 +02:00 [INF] HTTP PATCH /api/courses/2/publish responded 204 in 25.3790 ms
+2026-11-08 22:48:43.960 +02:00 [INF] HTTP POST /api/students responded 201 in 149.0115 ms
+2026-11-08 22:48:44.112 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 151.0081 ms
+2026-11-08 22:48:44.423 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 309.5484 ms
+2026-11-08 22:48:44.766 +02:00 [INF] HTTP POST /api/student/courses/1/enroll responded 200 in 340.1353 ms
+2026-11-08 22:48:44.815 +02:00 [WRN] Email 1 marked as failed: SMTP is not configured
+2026-11-08 22:48:44.837 +02:00 [INF] HTTP PATCH /api/students/5/level responded 204 in 66.8251 ms
+2026-11-08 22:48:44.895 +02:00 [INF] HTTP GET /api/student/my-courses responded 200 in 58.1036 ms
+2026-11-08 22:48:44.939 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-08 22:48:45.001 +02:00 [INF] HTTP GET /api/student/courses/1 responded 200 in 104.6745 ms
+2026-11-08 22:48:45.127 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 121.9221 ms
+2026-11-08 22:48:45.151 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 18.8226 ms
+2026-11-08 22:48:45.171 +02:00 [INF] HTTP GET /api/levels responded 200 in 16.7010 ms
+2026-11-08 22:48:45.240 +02:00 [INF] HTTP POST /api/courses responded 201 in 67.3850 ms
+2026-11-08 22:48:45.251 +02:00 [INF] HTTP GET /api/courses/3 responded 200 in 10.3433 ms
+2026-11-08 22:48:45.267 +02:00 [INF] HTTP POST /api/courses/3/sections responded 201 in 15.4475 ms
+2026-11-08 22:48:45.293 +02:00 [INF] HTTP POST /api/sections/3/lessons responded 201 in 24.6907 ms
+2026-11-08 22:48:45.313 +02:00 [INF] HTTP PATCH /api/courses/3/publish responded 204 in 19.3496 ms
+2026-11-08 22:48:45.469 +02:00 [INF] HTTP POST /api/students responded 201 in 155.5428 ms
+2026-11-08 22:48:45.695 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 223.8264 ms
+2026-11-08 22:48:46.165 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 469.5553 ms
+2026-11-08 22:48:46.195 +02:00 [INF] HTTP POST /api/sections/3/lessons responded 201 in 28.2592 ms
+2026-11-08 22:48:46.259 +02:00 [INF] HTTP POST /api/student/courses/3/enroll responded 200 in 59.6205 ms
+2026-11-08 22:48:46.267 +02:00 [WRN] Email 2 marked as failed: SMTP is not configured
+2026-11-08 22:48:46.519 +02:00 [INF] HTTP POST /api/student/lessons/3/complete responded 200 in 258.3949 ms
+2026-11-08 22:48:46.707 +02:00 [INF] HTTP DELETE /api/lessons/4 responded 204 in 171.1147 ms
+2026-11-08 22:48:46.759 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-11-08 22:48:47.063 +02:00 [INF] HTTP GET /api/student/courses/3/learn responded 200 in 354.4307 ms
+2026-11-08 22:48:47.106 +02:00 [INF] HTTP GET /api/levels responded 200 in 34.6442 ms
+2026-11-08 22:48:47.196 +02:00 [INF] HTTP POST /api/courses responded 201 in 88.4047 ms
+2026-11-08 22:48:47.202 +02:00 [INF] HTTP GET /api/courses/4 responded 200 in 5.8261 ms
+2026-11-08 22:48:47.221 +02:00 [INF] HTTP POST /api/courses/4/sections responded 201 in 17.1578 ms
+2026-11-08 22:48:47.247 +02:00 [INF] HTTP POST /api/sections/4/lessons responded 201 in 25.0985 ms
+2026-11-08 22:48:47.267 +02:00 [INF] HTTP PATCH /api/courses/4/publish responded 204 in 18.6005 ms
+2026-11-08 22:48:47.351 +02:00 [INF] HTTP POST /api/courses responded 201 in 83.6357 ms
+2026-11-08 22:48:47.364 +02:00 [INF] HTTP GET /api/courses/5 responded 200 in 11.1169 ms
+2026-11-08 22:48:47.380 +02:00 [INF] HTTP POST /api/courses/5/sections responded 201 in 15.5435 ms
+2026-11-08 22:48:47.403 +02:00 [INF] HTTP POST /api/sections/5/lessons responded 201 in 21.2154 ms
+2026-11-08 22:48:47.422 +02:00 [INF] HTTP PATCH /api/courses/5/publish responded 204 in 18.2155 ms
+2026-11-08 22:48:47.435 +02:00 [INF] HTTP PATCH /api/courses/5/unpublish responded 204 in 12.4344 ms
+2026-11-08 22:48:47.572 +02:00 [INF] HTTP POST /api/students responded 201 in 136.1425 ms
+2026-11-08 22:48:47.678 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 105.1132 ms
+2026-11-08 22:48:47.896 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 216.2382 ms
+2026-11-08 22:48:47.949 +02:00 [INF] HTTP POST /api/student/courses/join responded 200 in 52.6243 ms
+2026-11-08 22:48:47.953 +02:00 [WRN] Email 3 marked as failed: SMTP is not configured
+2026-11-08 22:48:47.954 +02:00 [WRN] Failed course join attempt. StudentId: 7, CourseId: null, AttemptsLeft: 4
+2026-11-08 22:48:47.958 +02:00 [INF] HTTP POST /api/student/courses/join responded 400 in 8.3961 ms
+2026-11-08 22:48:47.975 +02:00 [INF] HTTP GET /api/levels responded 200 in 14.5187 ms
+2026-11-08 22:48:48.035 +02:00 [INF] HTTP POST /api/courses responded 201 in 58.5786 ms
+2026-11-08 22:48:48.043 +02:00 [INF] HTTP GET /api/courses/6 responded 200 in 7.8092 ms
+2026-11-08 22:48:48.058 +02:00 [INF] HTTP POST /api/courses/6/sections responded 201 in 14.1780 ms
+2026-11-08 22:48:48.076 +02:00 [INF] HTTP POST /api/sections/6/lessons responded 201 in 17.1328 ms
+2026-11-08 22:48:48.094 +02:00 [INF] HTTP PATCH /api/courses/6/publish responded 204 in 16.7919 ms
+2026-11-08 22:48:48.200 +02:00 [INF] HTTP POST /api/students responded 201 in 105.0510 ms
+2026-11-08 22:48:48.301 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 100.3055 ms
+2026-11-08 22:48:48.504 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 201.8160 ms
+2026-11-08 22:48:48.517 +02:00 [WRN] Failed course join attempt. StudentId: 8, CourseId: 6, AttemptsLeft: 4
+2026-11-08 22:48:48.518 +02:00 [INF] HTTP POST /api/student/courses/6/enroll responded 400 in 13.4896 ms
+2026-11-08 22:48:48.555 +02:00 [INF] HTTP POST /api/student/courses/6/enroll responded 200 in 36.3487 ms
+2026-11-08 22:48:48.560 +02:00 [WRN] Email 4 marked as failed: SMTP is not configured
+2026-11-08 22:48:48.566 +02:00 [INF] HTTP POST /api/student/courses/6/enroll responded 200 in 10.4781 ms
+2026-11-08 22:48:48.579 +02:00 [INF] HTTP GET /api/student/my-courses responded 200 in 12.1870 ms
+2026-11-08 22:48:48.598 +02:00 [INF] HTTP GET /api/levels responded 200 in 16.1756 ms
+2026-11-08 22:48:48.653 +02:00 [INF] HTTP POST /api/courses responded 201 in 53.7810 ms
+2026-11-08 22:48:48.659 +02:00 [INF] HTTP GET /api/courses/7 responded 200 in 6.1252 ms
+2026-11-08 22:48:48.669 +02:00 [INF] HTTP POST /api/courses/7/sections responded 201 in 9.2496 ms
+2026-11-08 22:48:48.682 +02:00 [INF] HTTP POST /api/sections/7/lessons responded 201 in 11.5237 ms
+2026-11-08 22:48:48.692 +02:00 [INF] HTTP PATCH /api/courses/7/publish responded 204 in 9.4581 ms
+2026-11-08 22:48:48.805 +02:00 [INF] HTTP POST /api/students responded 201 in 112.4380 ms
+2026-11-08 22:48:48.915 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 109.3761 ms
+2026-11-08 22:48:49.112 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 195.9185 ms
+2026-11-08 22:48:49.122 +02:00 [WRN] Failed course join attempt. StudentId: 9, CourseId: 7, AttemptsLeft: 4
+2026-11-08 22:48:49.123 +02:00 [INF] HTTP POST /api/student/courses/7/enroll responded 400 in 10.3092 ms
+2026-11-08 22:48:49.132 +02:00 [WRN] Failed course join attempt. StudentId: 9, CourseId: 7, AttemptsLeft: 3
+2026-11-08 22:48:49.132 +02:00 [INF] HTTP POST /api/student/courses/7/enroll responded 400 in 8.5405 ms
+2026-11-08 22:48:49.141 +02:00 [WRN] Failed course join attempt. StudentId: 9, CourseId: 7, AttemptsLeft: 2
+2026-11-08 22:48:49.141 +02:00 [INF] HTTP POST /api/student/courses/7/enroll responded 400 in 8.3991 ms
+2026-11-08 22:48:49.145 +02:00 [WRN] Failed course join attempt. StudentId: 9, CourseId: 7, AttemptsLeft: 1
+2026-11-08 22:48:49.145 +02:00 [INF] HTTP POST /api/student/courses/7/enroll responded 400 in 3.2586 ms
+2026-11-08 22:48:49.148 +02:00 [WRN] Failed course join attempt. StudentId: 9, CourseId: 7, AttemptsLeft: 0
+2026-11-08 22:48:49.149 +02:00 [INF] HTTP POST /api/student/courses/7/enroll responded 400 in 3.0058 ms
+2026-11-08 22:48:49.150 +02:00 [INF] HTTP POST /api/student/courses/7/enroll responded 429 in 0.9546 ms
+2026-11-08 22:48:49.152 +02:00 [INF] HTTP POST /api/student/courses/7/enroll responded 429 in 1.3144 ms
+2026-11-08 22:48:49.166 +02:00 [INF] HTTP GET /api/levels responded 200 in 11.0300 ms
+2026-11-08 22:48:49.207 +02:00 [INF] HTTP POST /api/courses responded 201 in 40.2369 ms
+2026-11-08 22:48:49.212 +02:00 [INF] HTTP GET /api/courses/8 responded 200 in 3.5937 ms
+2026-11-08 22:48:49.222 +02:00 [INF] HTTP POST /api/courses/8/sections responded 201 in 9.7482 ms
+2026-11-08 22:48:49.234 +02:00 [INF] HTTP POST /api/sections/8/lessons responded 201 in 11.4713 ms
+2026-11-08 22:48:49.246 +02:00 [INF] HTTP PATCH /api/courses/8/publish responded 204 in 11.4352 ms
+2026-11-08 22:48:49.341 +02:00 [INF] HTTP POST /api/students responded 201 in 93.8396 ms
+2026-11-08 22:48:49.443 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 100.9013 ms
+2026-11-08 22:48:49.644 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 199.9822 ms
+2026-11-08 22:48:49.674 +02:00 [INF] HTTP POST /api/student/courses/8/enroll responded 200 in 29.5773 ms
+2026-11-08 22:48:49.680 +02:00 [WRN] Email 5 marked as failed: SMTP is not configured
+2026-11-08 22:48:49.812 +02:00 [WRN] Email 6 marked as failed: SMTP is not configured
+2026-11-08 22:48:49.815 +02:00 [INF] HTTP POST /api/student/lessons/9/complete responded 200 in 138.8375 ms
+2026-11-08 22:48:49.859 +02:00 [INF] HTTP POST /api/student/lessons/9/complete responded 200 in 44.2865 ms
+2026-11-08 22:48:49.901 +02:00 [INF] HTTP GET /api/student/certificates responded 200 in 41.1283 ms
+2026-11-08 22:48:49.916 +02:00 [INF] HTTP GET /api/certificates/verify/LMS-2026-F3ZXFY responded 404 in 13.4487 ms
+2026-11-08 22:48:49.966 +02:00 [WRN] Email 7 marked as failed: SMTP is not configured
+2026-11-08 22:48:49.974 +02:00 [INF] HTTP POST /api/student/certificates/1/claim responded 200 in 57.4256 ms
+2026-11-08 22:48:49.979 +02:00 [INF] HTTP GET /api/certificates/verify/LMS-2026-F3ZXFY responded 200 in 4.0596 ms
+2026-11-08 22:48:50.008 +02:00 [INF] HTTP GET /api/courses/8/students responded 200 in 28.6382 ms
+2026-11-08 22:48:50.025 +02:00 [INF] HTTP GET /api/levels responded 200 in 15.6562 ms
+2026-11-08 22:48:50.080 +02:00 [INF] HTTP POST /api/courses responded 201 in 53.2896 ms
+2026-11-08 22:48:50.088 +02:00 [INF] HTTP GET /api/courses/9 responded 200 in 7.5545 ms
+2026-11-08 22:48:50.101 +02:00 [INF] HTTP POST /api/courses/9/sections responded 201 in 12.7038 ms
+2026-11-08 22:48:50.119 +02:00 [INF] HTTP POST /api/sections/9/lessons responded 201 in 16.6065 ms
+2026-11-08 22:48:50.132 +02:00 [INF] HTTP PATCH /api/courses/9/publish responded 204 in 12.2626 ms
+2026-11-08 22:48:50.228 +02:00 [INF] HTTP POST /api/students responded 201 in 95.2573 ms
+2026-11-08 22:48:50.334 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 104.6877 ms
+2026-11-08 22:48:50.525 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 190.4624 ms
+2026-11-08 22:48:50.536 +02:00 [INF] HTTP POST /api/student/lessons/10/complete responded 403 in 10.8830 ms
+2026-11-08 22:48:50.563 +02:00 [INF] HTTP GET /api/levels responded 200 in 19.4555 ms
+2026-11-08 22:48:50.613 +02:00 [INF] HTTP POST /api/courses responded 201 in 49.1095 ms
+2026-11-08 22:48:50.621 +02:00 [INF] HTTP GET /api/courses/10 responded 200 in 7.1825 ms
+2026-11-08 22:48:50.634 +02:00 [INF] HTTP POST /api/courses/10/sections responded 201 in 11.8501 ms
+2026-11-08 22:48:50.648 +02:00 [INF] HTTP POST /api/sections/10/lessons responded 201 in 13.0275 ms
+2026-11-08 22:48:50.662 +02:00 [INF] HTTP PATCH /api/courses/10/publish responded 204 in 13.7345 ms
+2026-11-08 22:48:50.674 +02:00 [INF] HTTP POST /api/courses/10/sections responded 201 in 11.0328 ms
+2026-11-08 22:48:50.690 +02:00 [INF] HTTP POST /api/sections/11/lessons responded 201 in 13.3410 ms
+2026-11-08 22:48:50.696 +02:00 [INF] HTTP POST /api/sections/11/lessons responded 201 in 4.6207 ms
+2026-11-08 22:48:50.704 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 22:48:50.709 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 22:48:50.799 +02:00 [INF] HTTP POST /api/lessons/12/file responded 204 in 94.7267 ms
+2026-11-08 22:48:50.801 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 22:48:50.802 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 22:48:50.834 +02:00 [INF] HTTP POST /api/lessons/13/file responded 204 in 33.0581 ms
+2026-11-08 22:48:50.935 +02:00 [INF] HTTP DELETE /api/sections/11 responded 204 in 99.0360 ms
+2026-11-08 22:48:50.951 +02:00 [INF] HTTP GET /api/levels responded 200 in 14.1176 ms
+2026-11-08 22:48:51.000 +02:00 [INF] HTTP POST /api/courses responded 201 in 48.0876 ms
+2026-11-08 22:48:51.005 +02:00 [INF] HTTP GET /api/courses/11 responded 200 in 4.4231 ms
+2026-11-08 22:48:51.015 +02:00 [INF] HTTP POST /api/courses/11/sections responded 201 in 10.1593 ms
+2026-11-08 22:48:51.035 +02:00 [INF] HTTP POST /api/sections/12/lessons responded 201 in 18.9107 ms
+2026-11-08 22:48:51.055 +02:00 [INF] HTTP PATCH /api/courses/11/publish responded 204 in 19.1500 ms
+2026-11-08 22:48:51.075 +02:00 [INF] HTTP POST /api/sections/12/lessons responded 201 in 19.2349 ms
+2026-11-08 22:48:51.077 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 22:48:51.077 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 22:48:51.104 +02:00 [INF] HTTP POST /api/lessons/15/file responded 204 in 27.3209 ms
+2026-11-08 22:48:51.145 +02:00 [INF] HTTP DELETE /api/lessons/15 responded 204 in 39.5645 ms
+2026-11-08 22:48:51.162 +02:00 [INF] HTTP GET /api/levels responded 200 in 14.8624 ms
+2026-11-08 22:48:51.207 +02:00 [INF] HTTP POST /api/courses responded 201 in 44.9886 ms
+2026-11-08 22:48:51.213 +02:00 [INF] HTTP GET /api/courses/12 responded 200 in 5.2449 ms
+2026-11-08 22:48:51.221 +02:00 [INF] HTTP POST /api/courses/12/sections responded 201 in 7.6133 ms
+2026-11-08 22:48:51.233 +02:00 [INF] HTTP POST /api/sections/13/lessons responded 201 in 11.3188 ms
+2026-11-08 22:48:51.249 +02:00 [INF] HTTP PATCH /api/courses/12/publish responded 204 in 15.1447 ms
+2026-11-08 22:48:51.253 +02:00 [INF] HTTP POST /api/sections/13/lessons responded 201 in 3.8405 ms
+2026-11-08 22:48:51.254 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 22:48:51.255 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 22:48:51.268 +02:00 [INF] HTTP POST /api/lessons/17/file responded 204 in 13.2759 ms
+2026-11-08 22:48:51.302 +02:00 [INF] HTTP PUT /api/lessons/17 responded 200 in 32.9885 ms
+2026-11-08 22:48:51.318 +02:00 [INF] HTTP GET /api/levels responded 200 in 14.3761 ms
+2026-11-08 22:48:51.370 +02:00 [INF] HTTP POST /api/courses responded 201 in 51.4378 ms
+2026-11-08 22:48:51.377 +02:00 [INF] HTTP GET /api/courses/13 responded 200 in 6.8167 ms
+2026-11-08 22:48:51.390 +02:00 [INF] HTTP POST /api/courses/13/sections responded 201 in 11.3636 ms
+2026-11-08 22:48:51.406 +02:00 [INF] HTTP POST /api/sections/14/lessons responded 201 in 16.0298 ms
+2026-11-08 22:48:51.423 +02:00 [INF] HTTP PATCH /api/courses/13/publish responded 204 in 16.3652 ms
+2026-11-08 22:48:51.440 +02:00 [INF] HTTP POST /api/sections/14/lessons responded 201 in 15.6268 ms
+2026-11-08 22:48:51.441 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 22:48:51.441 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 22:48:51.455 +02:00 [INF] HTTP POST /api/lessons/19/file responded 204 in 13.7531 ms
+2026-11-08 22:48:51.455 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.
+2026-11-08 22:48:51.456 +02:00 [WRN] A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.
+2026-11-08 22:48:51.635 +02:00 [INF] HTTP POST /api/lessons/19/file responded 204 in 179.0820 ms
+2026-11-08 22:48:51.672 +02:00 [INF] HTTP GET /api/levels responded 200 in 31.1697 ms
+2026-11-08 22:48:51.724 +02:00 [INF] HTTP POST /api/courses responded 201 in 50.8493 ms
+2026-11-08 22:48:51.728 +02:00 [INF] HTTP GET /api/courses/14 responded 200 in 3.6012 ms
+2026-11-08 22:48:51.742 +02:00 [INF] HTTP POST /api/courses/14/sections responded 201 in 13.3539 ms
+2026-11-08 22:48:51.754 +02:00 [INF] HTTP POST /api/sections/15/lessons responded 201 in 11.3118 ms
+2026-11-08 22:48:51.765 +02:00 [INF] HTTP PATCH /api/courses/14/publish responded 204 in 10.7507 ms
+2026-11-08 22:48:51.866 +02:00 [INF] HTTP POST /api/students responded 201 in 99.8327 ms
+2026-11-08 22:48:51.982 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 115.7069 ms
+2026-11-08 22:48:52.212 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 228.0241 ms
+2026-11-08 22:48:52.250 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 36.3337 ms
+2026-11-08 22:48:52.262 +02:00 [INF] HTTP PATCH /api/courses/14/unpublish responded 204 in 10.4849 ms
+2026-11-08 22:48:52.267 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 4.7746 ms
+2026-11-08 22:48:52.293 +02:00 [INF] HTTP GET /api/student/courses/14 responded 404 in 25.5136 ms
+2026-11-08 22:48:52.316 +02:00 [INF] HTTP GET /api/levels responded 200 in 19.1457 ms
+2026-11-08 22:48:52.378 +02:00 [INF] HTTP POST /api/courses responded 201 in 62.0414 ms
+2026-11-08 22:48:52.388 +02:00 [INF] HTTP GET /api/courses/15 responded 200 in 9.2201 ms
+2026-11-08 22:48:52.400 +02:00 [INF] HTTP POST /api/courses/15/sections responded 201 in 10.9336 ms
+2026-11-08 22:48:52.416 +02:00 [INF] HTTP POST /api/sections/16/lessons responded 201 in 15.7849 ms
+2026-11-08 22:48:52.431 +02:00 [INF] HTTP PATCH /api/courses/15/publish responded 204 in 14.6483 ms
+2026-11-08 22:48:52.529 +02:00 [INF] HTTP POST /api/students responded 201 in 97.1340 ms
+2026-11-08 22:48:52.660 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 129.7640 ms
+2026-11-08 22:48:52.835 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 175.2016 ms
+2026-11-08 22:48:52.866 +02:00 [INF] HTTP GET /api/student/courses/15 responded 200 in 29.4191 ms
+2026-11-08 22:48:52.903 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 36.4112 ms
+2026-11-08 22:48:52.923 +02:00 [INF] HTTP GET /api/levels responded 200 in 17.5151 ms
+2026-11-08 22:48:52.972 +02:00 [INF] HTTP POST /api/courses responded 201 in 47.9129 ms
+2026-11-08 22:48:52.977 +02:00 [INF] HTTP GET /api/courses/16 responded 200 in 4.6560 ms
+2026-11-08 22:48:52.986 +02:00 [INF] HTTP POST /api/courses/16/sections responded 201 in 8.1865 ms
+2026-11-08 22:48:53.002 +02:00 [INF] HTTP POST /api/sections/17/lessons responded 201 in 15.7818 ms
+2026-11-08 22:48:53.012 +02:00 [INF] HTTP PATCH /api/courses/16/publish responded 204 in 9.0391 ms
+2026-11-08 22:48:53.114 +02:00 [INF] HTTP POST /api/students responded 201 in 101.0539 ms
+2026-11-08 22:48:53.218 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 103.6936 ms
+2026-11-08 22:48:53.419 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 200.1581 ms
+2026-11-08 22:48:53.449 +02:00 [INF] HTTP GET /api/student/courses/16 responded 403 in 29.6328 ms
+2026-11-08 22:48:53.462 +02:00 [INF] HTTP POST /api/student/courses/16/enroll responded 403 in 12.2059 ms
+2026-11-08 22:48:53.472 +02:00 [INF] HTTP POST /api/student/courses/join responded 403 in 9.4530 ms
+2026-11-08 22:48:53.486 +02:00 [INF] HTTP GET /api/levels responded 200 in 11.7892 ms
+2026-11-08 22:48:53.525 +02:00 [INF] HTTP POST /api/courses responded 201 in 38.2594 ms
+2026-11-08 22:48:53.529 +02:00 [INF] HTTP GET /api/courses/17 responded 200 in 3.1363 ms
+2026-11-08 22:48:53.537 +02:00 [INF] HTTP POST /api/courses/17/sections responded 201 in 7.6096 ms
+2026-11-08 22:48:53.548 +02:00 [INF] HTTP POST /api/sections/18/lessons responded 201 in 10.6974 ms
+2026-11-08 22:48:53.558 +02:00 [INF] HTTP PATCH /api/courses/17/publish responded 204 in 9.4483 ms
+2026-11-08 22:48:53.662 +02:00 [INF] HTTP POST /api/students responded 201 in 103.7713 ms
+2026-11-08 22:48:53.784 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 121.1579 ms
+2026-11-08 22:48:53.981 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 196.1023 ms
+2026-11-08 22:48:54.061 +02:00 [INF] HTTP POST /api/students responded 201 in 79.2834 ms
+2026-11-08 22:48:54.164 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 103.0789 ms
+2026-11-08 22:48:54.364 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 198.6986 ms
+2026-11-08 22:48:54.403 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 38.7427 ms
+2026-11-08 22:48:54.417 +02:00 [INF] HTTP GET /api/student/explore responded 200 in 13.2751 ms
+2026-11-08 22:48:54.439 +02:00 [INF] HTTP GET /api/levels responded 200 in 16.2372 ms
+2026-11-08 22:48:54.494 +02:00 [INF] HTTP POST /api/courses responded 201 in 54.2176 ms
+2026-11-08 22:48:54.500 +02:00 [INF] HTTP GET /api/courses/18 responded 200 in 4.9904 ms
+2026-11-08 22:48:54.508 +02:00 [INF] HTTP POST /api/courses/18/sections responded 201 in 7.7787 ms
+2026-11-08 22:48:54.520 +02:00 [INF] HTTP POST /api/sections/19/lessons responded 201 in 11.2353 ms
+2026-11-08 22:48:54.530 +02:00 [INF] HTTP PATCH /api/courses/18/publish responded 204 in 9.7472 ms
+2026-11-08 22:48:54.649 +02:00 [INF] HTTP POST /api/students responded 201 in 118.4333 ms
+2026-11-08 22:48:54.767 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 117.5825 ms
+2026-11-08 22:48:54.952 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 184.7237 ms
+2026-11-08 22:48:55.039 +02:00 [INF] HTTP POST /api/students responded 201 in 86.1501 ms
+2026-11-08 22:48:55.131 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 90.9803 ms
+2026-11-08 22:48:55.320 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 188.6948 ms
+2026-11-08 22:48:55.343 +02:00 [INF] HTTP POST /api/student/notes responded 403 in 21.4864 ms
+2026-11-08 22:48:55.368 +02:00 [INF] HTTP POST /api/student/courses/18/enroll responded 200 in 24.4783 ms
+2026-11-08 22:48:55.373 +02:00 [WRN] Email 8 marked as failed: SMTP is not configured
+2026-11-08 22:48:55.449 +02:00 [WRN] Email 9 marked as failed: SMTP is not configured
+2026-11-08 22:48:55.456 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 87.6926 ms
+2026-11-08 22:48:55.487 +02:00 [INF] HTTP POST /api/student/notes responded 409 in 28.8427 ms
+2026-11-08 22:48:55.547 +02:00 [INF] HTTP GET /api/teacher/notes responded 200 in 59.2577 ms
+2026-11-08 22:48:55.595 +02:00 [INF] HTTP POST /api/teacher/notes/1/deliver responded 415 in 43.7510 ms
+2026-11-08 22:48:55.693 +02:00 [WRN] Email 10 marked as failed: SMTP is not configured
+2026-11-08 22:48:55.718 +02:00 [INF] HTTP POST /api/teacher/notes/1/deliver responded 200 in 121.1130 ms
+2026-11-08 22:48:55.733 +02:00 [INF] HTTP POST /api/teacher/notes/1/deliver responded 409 in 13.7954 ms
+2026-11-08 22:48:55.796 +02:00 [INF] HTTP GET /api/student/notes responded 200 in 62.6983 ms
+2026-11-08 22:48:55.821 +02:00 [INF] HTTP GET /api/student/notes/files/1 responded 200 in 23.3856 ms
+2026-11-08 22:48:55.832 +02:00 [INF] HTTP GET /api/student/notes/files/1 responded 403 in 2.5512 ms
+2026-11-08 22:48:55.851 +02:00 [INF] HTTP GET /api/levels responded 200 in 14.4227 ms
+2026-11-08 22:48:55.919 +02:00 [INF] HTTP POST /api/courses responded 201 in 66.6577 ms
+2026-11-08 22:48:55.926 +02:00 [INF] HTTP GET /api/courses/19 responded 200 in 6.5362 ms
+2026-11-08 22:48:55.940 +02:00 [INF] HTTP POST /api/courses/19/sections responded 201 in 13.7739 ms
+2026-11-08 22:48:55.961 +02:00 [INF] HTTP POST /api/sections/20/lessons responded 201 in 19.9661 ms
+2026-11-08 22:48:55.983 +02:00 [INF] HTTP PATCH /api/courses/19/publish responded 204 in 22.0205 ms
+2026-11-08 22:48:56.106 +02:00 [INF] HTTP POST /api/students responded 201 in 121.6367 ms
+2026-11-08 22:48:56.248 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 142.0741 ms
+2026-11-08 22:48:56.491 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 241.6158 ms
+2026-11-08 22:48:56.530 +02:00 [INF] HTTP POST /api/student/courses/19/enroll responded 200 in 39.1482 ms
+2026-11-08 22:48:56.536 +02:00 [WRN] Email 11 marked as failed: SMTP is not configured
+2026-11-08 22:48:56.565 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 34.4462 ms
+2026-11-08 22:48:56.567 +02:00 [WRN] Email 12 marked as failed: SMTP is not configured
+2026-11-08 22:48:56.573 +02:00 [INF] HTTP POST /api/teacher/notes/2/deliver responded 400 in 7.0194 ms
+2026-11-08 22:48:56.598 +02:00 [WRN] Email 13 marked as failed: SMTP is not configured
+2026-11-08 22:48:56.606 +02:00 [INF] HTTP PATCH /api/teacher/notes/2/reject responded 200 in 31.7712 ms
+2026-11-08 22:48:56.609 +02:00 [INF] HTTP PATCH /api/teacher/notes/2/reject responded 409 in 2.8361 ms
+2026-11-08 22:48:56.621 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 11.0632 ms
+2026-11-08 22:48:56.623 +02:00 [WRN] Email 14 marked as failed: SMTP is not configured
+2026-11-08 22:48:56.638 +02:00 [INF] HTTP GET /api/levels responded 200 in 15.1913 ms
+2026-11-08 22:48:56.700 +02:00 [INF] HTTP POST /api/courses responded 201 in 61.3171 ms
+2026-11-08 22:48:56.708 +02:00 [INF] HTTP GET /api/courses/20 responded 200 in 7.0294 ms
+2026-11-08 22:48:56.720 +02:00 [INF] HTTP POST /api/courses/20/sections responded 201 in 11.3382 ms
+2026-11-08 22:48:56.736 +02:00 [INF] HTTP POST /api/sections/21/lessons responded 201 in 15.4798 ms
+2026-11-08 22:48:56.750 +02:00 [INF] HTTP PATCH /api/courses/20/publish responded 204 in 13.6338 ms
+2026-11-08 22:48:56.861 +02:00 [INF] HTTP POST /api/students responded 201 in 110.2289 ms
+2026-11-08 22:48:57.007 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 144.9950 ms
+2026-11-08 22:48:57.211 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 203.5111 ms
+2026-11-08 22:48:57.248 +02:00 [INF] HTTP POST /api/student/courses/20/enroll responded 200 in 36.2637 ms
+2026-11-08 22:48:57.254 +02:00 [WRN] Email 15 marked as failed: SMTP is not configured
+2026-11-08 22:48:57.257 +02:00 [INF] HTTP POST /api/student/courses/20/enroll responded 200 in 9.0123 ms
+2026-11-08 22:48:57.287 +02:00 [INF] HTTP GET /api/notifications responded 200 in 28.2285 ms
+2026-11-08 22:48:57.306 +02:00 [INF] HTTP GET /api/levels responded 200 in 13.2051 ms
+2026-11-08 22:48:57.345 +02:00 [INF] HTTP POST /api/courses responded 201 in 38.4270 ms
+2026-11-08 22:48:57.347 +02:00 [INF] HTTP GET /api/courses/21 responded 200 in 2.2147 ms
+2026-11-08 22:48:57.355 +02:00 [INF] HTTP POST /api/courses/21/sections responded 201 in 7.1331 ms
+2026-11-08 22:48:57.365 +02:00 [INF] HTTP POST /api/sections/22/lessons responded 201 in 9.4004 ms
+2026-11-08 22:48:57.373 +02:00 [INF] HTTP PATCH /api/courses/21/publish responded 204 in 8.5722 ms
+2026-11-08 22:48:57.490 +02:00 [INF] HTTP POST /api/students responded 201 in 116.2507 ms
+2026-11-08 22:48:57.593 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 102.2998 ms
+2026-11-08 22:48:57.813 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 219.6701 ms
+2026-11-08 22:48:57.852 +02:00 [INF] HTTP POST /api/student/courses/21/enroll responded 200 in 37.5117 ms
+2026-11-08 22:48:57.858 +02:00 [WRN] Email 16 marked as failed: SMTP is not configured
+2026-11-08 22:48:57.909 +02:00 [WRN] Email 17 marked as failed: SMTP is not configured
+2026-11-08 22:48:57.911 +02:00 [INF] HTTP POST /api/student/lessons/27/complete responded 200 in 58.5568 ms
+2026-11-08 22:48:58.040 +02:00 [INF] HTTP POST /api/student/courses/21/review responded 201 in 125.6920 ms
+2026-11-08 22:48:58.042 +02:00 [WRN] Email 18 marked as failed: SMTP is not configured
+2026-11-08 22:48:58.050 +02:00 [INF] HTTP GET /api/notifications responded 200 in 9.5984 ms
+2026-11-08 22:48:58.070 +02:00 [INF] HTTP GET /api/levels responded 200 in 17.8275 ms
+2026-11-08 22:48:58.113 +02:00 [INF] HTTP POST /api/courses responded 201 in 42.8073 ms
+2026-11-08 22:48:58.117 +02:00 [INF] HTTP GET /api/courses/22 responded 200 in 2.5236 ms
+2026-11-08 22:48:58.124 +02:00 [INF] HTTP POST /api/courses/22/sections responded 201 in 6.8975 ms
+2026-11-08 22:48:58.134 +02:00 [INF] HTTP POST /api/sections/23/lessons responded 201 in 9.2261 ms
+2026-11-08 22:48:58.143 +02:00 [INF] HTTP PATCH /api/courses/22/publish responded 204 in 8.7842 ms
+2026-11-08 22:48:58.295 +02:00 [INF] HTTP POST /api/students responded 201 in 151.4599 ms
+2026-11-08 22:48:58.387 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 91.3605 ms
+2026-11-08 22:48:58.579 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 191.5341 ms
+2026-11-08 22:48:58.611 +02:00 [INF] HTTP POST /api/student/courses/22/enroll responded 200 in 31.6495 ms
+2026-11-08 22:48:58.616 +02:00 [WRN] Email 19 marked as failed: SMTP is not configured
+2026-11-08 22:48:58.677 +02:00 [WRN] Email 20 marked as failed: SMTP is not configured
+2026-11-08 22:48:58.679 +02:00 [INF] HTTP POST /api/student/lessons/28/complete responded 200 in 67.6834 ms
+2026-11-08 22:48:58.727 +02:00 [INF] HTTP POST /api/student/courses/22/review responded 201 in 47.2531 ms
+2026-11-08 22:48:58.734 +02:00 [INF] HTTP GET /api/notifications responded 200 in 7.0601 ms
+2026-11-08 22:48:58.736 +02:00 [WRN] Email 21 marked as failed: SMTP is not configured
+2026-11-08 22:48:58.753 +02:00 [INF] HTTP GET /api/levels responded 200 in 15.2565 ms
+2026-11-08 22:48:58.859 +02:00 [INF] HTTP POST /api/students responded 201 in 104.7844 ms
+2026-11-08 22:48:58.945 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 85.9242 ms
+2026-11-08 22:48:59.154 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 208.9059 ms
+2026-11-08 22:48:59.219 +02:00 [INF] HTTP GET /api/chat/conversation responded 200 in 64.1702 ms
+2026-11-08 22:48:59.302 +02:00 [INF] HTTP POST /api/chat/conversations/1/messages responded 200 in 80.9608 ms
+2026-11-08 22:48:59.303 +02:00 [WRN] Email 22 marked as failed: SMTP is not configured
+2026-11-08 22:48:59.309 +02:00 [INF] HTTP GET /api/notifications responded 200 in 6.5139 ms
+2026-11-08 22:48:59.340 +02:00 [INF] HTTP POST /api/chat/conversations/1/messages responded 200 in 28.8780 ms
+2026-11-08 22:48:59.344 +02:00 [WRN] Email 23 marked as failed: SMTP is not configured
+2026-11-08 22:48:59.347 +02:00 [INF] HTTP GET /api/notifications responded 200 in 6.0229 ms
+2026-11-08 22:48:59.357 +02:00 [INF] HTTP GET /api/chat/unread-count responded 200 in 9.8563 ms
+2026-11-08 22:48:59.375 +02:00 [INF] HTTP GET /api/levels responded 200 in 15.8501 ms
+2026-11-08 22:48:59.413 +02:00 [INF] HTTP POST /api/courses responded 201 in 37.1602 ms
+2026-11-08 22:48:59.415 +02:00 [INF] HTTP GET /api/courses/23 responded 200 in 2.0441 ms
+2026-11-08 22:48:59.422 +02:00 [INF] HTTP POST /api/courses/23/sections responded 201 in 6.6043 ms
+2026-11-08 22:48:59.433 +02:00 [INF] HTTP POST /api/sections/24/lessons responded 201 in 9.8577 ms
+2026-11-08 22:48:59.442 +02:00 [INF] HTTP PATCH /api/courses/23/publish responded 204 in 9.0716 ms
+2026-11-08 22:48:59.549 +02:00 [INF] HTTP POST /api/students responded 201 in 106.1078 ms
+2026-11-08 22:48:59.653 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 104.0488 ms
+2026-11-08 22:48:59.846 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 192.3333 ms
+2026-11-08 22:48:59.873 +02:00 [INF] HTTP POST /api/student/courses/23/enroll responded 200 in 26.4738 ms
+2026-11-08 22:48:59.878 +02:00 [WRN] Email 24 marked as failed: SMTP is not configured
+2026-11-08 22:48:59.974 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 100.5612 ms
+2026-11-08 22:48:59.979 +02:00 [WRN] Email 25 marked as failed: SMTP is not configured
+2026-11-08 22:48:59.981 +02:00 [INF] HTTP GET /api/notifications responded 200 in 6.2095 ms
+2026-11-08 22:49:00.028 +02:00 [WRN] Email 26 marked as failed: SMTP is not configured
+2026-11-08 22:49:00.037 +02:00 [INF] HTTP PATCH /api/teacher/notes/4/reject responded 200 in 55.8694 ms
+2026-11-08 22:49:00.045 +02:00 [INF] HTTP GET /api/notifications responded 200 in 7.5272 ms
+2026-11-08 22:49:00.099 +02:00 [INF] HTTP POST /api/student/notes responded 201 in 52.0250 ms
+2026-11-08 22:49:00.105 +02:00 [WRN] Email 27 marked as failed: SMTP is not configured
+2026-11-08 22:49:00.146 +02:00 [WRN] Email 28 marked as failed: SMTP is not configured
+2026-11-08 22:49:00.148 +02:00 [INF] HTTP POST /api/teacher/notes/5/deliver responded 200 in 47.9677 ms
+2026-11-08 22:49:00.153 +02:00 [INF] HTTP GET /api/notifications responded 200 in 4.8019 ms
+2026-11-08 22:49:00.166 +02:00 [INF] HTTP GET /api/levels responded 200 in 10.8715 ms
+2026-11-08 22:49:00.206 +02:00 [INF] HTTP POST /api/courses responded 201 in 39.6706 ms
+2026-11-08 22:49:00.210 +02:00 [INF] HTTP GET /api/courses/24 responded 200 in 3.1998 ms
+2026-11-08 22:49:00.220 +02:00 [INF] HTTP POST /api/courses/24/sections responded 201 in 9.2076 ms
+2026-11-08 22:49:00.237 +02:00 [INF] HTTP POST /api/sections/25/lessons responded 201 in 16.5255 ms
+2026-11-08 22:49:00.249 +02:00 [INF] HTTP PATCH /api/courses/24/publish responded 204 in 11.8216 ms
+2026-11-08 22:49:00.364 +02:00 [INF] HTTP POST /api/students responded 201 in 114.4275 ms
+2026-11-08 22:49:00.474 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 109.2175 ms
+2026-11-08 22:49:00.704 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 230.1797 ms
+2026-11-08 22:49:00.730 +02:00 [INF] HTTP POST /api/student/courses/24/enroll responded 200 in 24.6856 ms
+2026-11-08 22:49:00.736 +02:00 [WRN] Email 29 marked as failed: SMTP is not configured
+2026-11-08 22:49:00.835 +02:00 [INF] HTTP POST /api/student/lessons/30/complete responded 200 in 105.4369 ms
+2026-11-08 22:49:00.836 +02:00 [WRN] Email 30 marked as failed: SMTP is not configured
+2026-11-08 22:49:00.851 +02:00 [INF] HTTP GET /api/student/certificates responded 200 in 14.6575 ms
+2026-11-08 22:49:00.892 +02:00 [WRN] Email 31 marked as failed: SMTP is not configured
+2026-11-08 22:49:00.897 +02:00 [INF] HTTP POST /api/student/certificates/4/claim responded 200 in 44.8861 ms
+2026-11-08 22:49:00.904 +02:00 [INF] HTTP POST /api/student/certificates/4/claim responded 200 in 6.2515 ms
+2026-11-08 22:49:00.909 +02:00 [INF] HTTP GET /api/notifications responded 200 in 5.3155 ms
+2026-11-08 22:49:00.924 +02:00 [INF] HTTP GET /api/levels responded 200 in 12.7269 ms
+2026-11-08 22:49:00.968 +02:00 [INF] HTTP POST /api/courses responded 201 in 43.6940 ms
+2026-11-08 22:49:00.971 +02:00 [INF] HTTP GET /api/courses/25 responded 200 in 2.3670 ms
+2026-11-08 22:49:00.979 +02:00 [INF] HTTP POST /api/courses/25/sections responded 201 in 8.0484 ms
+2026-11-08 22:49:01.001 +02:00 [INF] HTTP POST /api/sections/26/lessons responded 201 in 21.1104 ms
+2026-11-08 22:49:01.013 +02:00 [INF] HTTP PATCH /api/courses/25/publish responded 204 in 12.1899 ms
+2026-11-08 22:49:01.118 +02:00 [INF] HTTP POST /api/students responded 201 in 104.4788 ms
+2026-11-08 22:49:01.213 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 94.2092 ms
+2026-11-08 22:49:01.406 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 192.5533 ms
+2026-11-08 22:49:01.432 +02:00 [INF] HTTP POST /api/student/courses/25/enroll responded 200 in 25.2362 ms
+2026-11-08 22:49:01.436 +02:00 [WRN] Email 32 marked as failed: SMTP is not configured
+2026-11-08 22:49:01.492 +02:00 [WRN] Email 33 marked as failed: SMTP is not configured
+2026-11-08 22:49:01.495 +02:00 [INF] HTTP POST /api/student/lessons/31/complete responded 200 in 62.7035 ms
+2026-11-08 22:49:01.527 +02:00 [INF] HTTP POST /api/student/lessons/31/complete responded 200 in 31.9720 ms
+2026-11-08 22:49:01.532 +02:00 [INF] HTTP GET /api/notifications responded 200 in 4.5128 ms
+2026-11-08 22:49:01.554 +02:00 [INF] HTTP GET /api/levels responded 200 in 19.4988 ms
+2026-11-08 22:49:01.603 +02:00 [INF] HTTP POST /api/courses responded 201 in 48.3015 ms
+2026-11-08 22:49:01.609 +02:00 [INF] HTTP GET /api/courses/26 responded 200 in 5.2854 ms
+2026-11-08 22:49:01.619 +02:00 [INF] HTTP POST /api/courses/26/sections responded 201 in 10.2781 ms
+2026-11-08 22:49:01.634 +02:00 [INF] HTTP POST /api/sections/27/lessons responded 201 in 14.6184 ms
+2026-11-08 22:49:01.646 +02:00 [INF] HTTP PATCH /api/courses/26/publish responded 204 in 11.0496 ms
+2026-11-08 22:49:01.734 +02:00 [INF] HTTP POST /api/students responded 201 in 87.8172 ms
+2026-11-08 22:49:01.844 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 109.4175 ms
+2026-11-08 22:49:02.053 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 208.4245 ms
+2026-11-08 22:49:02.083 +02:00 [INF] HTTP POST /api/student/courses/26/enroll responded 200 in 29.9914 ms
+2026-11-08 22:49:02.088 +02:00 [WRN] Email 34 marked as failed: SMTP is not configured
+2026-11-08 22:49:02.088 +02:00 [INF] HTTP GET /api/notifications responded 200 in 4.9107 ms
+2026-11-08 22:49:02.103 +02:00 [INF] HTTP PATCH /api/notifications/39/read responded 404 in 13.6510 ms
+2026-11-08 22:49:02.113 +02:00 [INF] HTTP DELETE /api/notifications/39 responded 404 in 9.3865 ms
+2026-11-08 22:49:02.129 +02:00 [INF] HTTP PATCH /api/notifications/39/read responded 204 in 15.3294 ms
+2026-11-08 22:49:02.136 +02:00 [INF] HTTP GET /api/notifications responded 200 in 6.3957 ms
+2026-11-08 22:49:02.159 +02:00 [INF] HTTP GET /api/levels responded 200 in 19.6651 ms
+2026-11-08 22:49:02.200 +02:00 [INF] HTTP POST /api/courses responded 201 in 40.8524 ms
+2026-11-08 22:49:02.208 +02:00 [INF] HTTP GET /api/courses/27 responded 200 in 7.7546 ms
+2026-11-08 22:49:02.216 +02:00 [INF] HTTP POST /api/courses/27/sections responded 201 in 6.9344 ms
+2026-11-08 22:49:02.226 +02:00 [INF] HTTP POST /api/sections/28/lessons responded 201 in 10.5641 ms
+2026-11-08 22:49:02.236 +02:00 [INF] HTTP PATCH /api/courses/27/publish responded 204 in 9.3457 ms
+2026-11-08 22:49:02.382 +02:00 [INF] HTTP POST /api/students responded 201 in 145.4135 ms
+2026-11-08 22:49:02.477 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 94.2813 ms
+2026-11-08 22:49:02.691 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 213.3685 ms
+2026-11-08 22:49:02.718 +02:00 [INF] HTTP POST /api/student/courses/27/enroll responded 200 in 26.2758 ms
+2026-11-08 22:49:02.723 +02:00 [WRN] Email 35 marked as failed: SMTP is not configured
+2026-11-08 22:49:02.767 +02:00 [WRN] Email 36 marked as failed: SMTP is not configured
+2026-11-08 22:49:02.768 +02:00 [INF] HTTP POST /api/student/lessons/33/complete responded 200 in 49.9268 ms
+2026-11-08 22:49:02.789 +02:00 [INF] HTTP POST /api/student/courses/27/review responded 201 in 18.0349 ms
+2026-11-08 22:49:02.790 +02:00 [WRN] Email 37 marked as failed: SMTP is not configured
+2026-11-08 22:49:02.833 +02:00 [INF] HTTP GET /api/teacher/reviews responded 200 in 44.1857 ms
+2026-11-08 22:49:02.847 +02:00 [INF] HTTP GET /api/levels responded 200 in 12.0542 ms
+2026-11-08 22:49:02.891 +02:00 [INF] HTTP POST /api/courses responded 201 in 43.1496 ms
+2026-11-08 22:49:02.910 +02:00 [INF] HTTP PATCH /api/courses/28/settings responded 204 in 15.9591 ms
+2026-11-08 22:49:02.942 +02:00 [INF] HTTP GET /api/courses/28 responded 200 in 32.2483 ms
+2026-11-08 22:49:02.950 +02:00 [INF] HTTP POST /api/courses/28/sections responded 201 in 7.1445 ms
+2026-11-08 22:49:02.961 +02:00 [INF] HTTP POST /api/sections/29/lessons responded 201 in 11.1404 ms
+2026-11-08 22:49:02.972 +02:00 [INF] HTTP PATCH /api/courses/28/publish responded 204 in 7.7645 ms
+2026-11-08 22:49:03.063 +02:00 [INF] HTTP POST /api/students responded 201 in 90.5585 ms
+2026-11-08 22:49:03.185 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 121.4611 ms
+2026-11-08 22:49:03.358 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 172.7234 ms
+2026-11-08 22:49:03.388 +02:00 [INF] HTTP POST /api/student/courses/28/enroll responded 200 in 29.9535 ms
+2026-11-08 22:49:03.395 +02:00 [WRN] Email 38 marked as failed: SMTP is not configured
+2026-11-08 22:49:03.396 +02:00 [INF] HTTP POST /api/student/courses/28/review responded 409 in 6.8431 ms
+2026-11-08 22:49:03.418 +02:00 [INF] HTTP GET /api/levels responded 200 in 17.5813 ms
+2026-11-08 22:49:03.473 +02:00 [INF] HTTP POST /api/courses responded 201 in 54.4434 ms
+2026-11-08 22:49:03.479 +02:00 [INF] HTTP PATCH /api/courses/29/settings responded 204 in 5.7307 ms
+2026-11-08 22:49:03.483 +02:00 [INF] HTTP GET /api/courses/29 responded 200 in 3.1718 ms
+2026-11-08 22:49:03.490 +02:00 [INF] HTTP POST /api/courses/29/sections responded 201 in 7.1811 ms
+2026-11-08 22:49:03.499 +02:00 [INF] HTTP POST /api/sections/30/lessons responded 201 in 8.6675 ms
+2026-11-08 22:49:03.507 +02:00 [INF] HTTP PATCH /api/courses/29/publish responded 204 in 7.1923 ms
+2026-11-08 22:49:03.601 +02:00 [INF] HTTP POST /api/students responded 201 in 93.1501 ms
+2026-11-08 22:49:03.694 +02:00 [INF] HTTP POST /api/auth/login responded 200 in 92.7330 ms
+2026-11-08 22:49:03.867 +02:00 [INF] HTTP POST /api/auth/change-password responded 200 in 172.4367 ms
+2026-11-08 22:49:03.894 +02:00 [INF] HTTP POST /api/student/courses/29/enroll responded 200 in 26.3354 ms
+2026-11-08 22:49:03.900 +02:00 [WRN] Email 39 marked as failed: SMTP is not configured
+2026-11-08 22:49:03.986 +02:00 [WRN] Email 40 marked as failed: SMTP is not configured
+2026-11-08 22:49:03.987 +02:00 [INF] HTTP POST /api/student/lessons/35/complete responded 200 in 92.6157 ms
+2026-11-08 22:49:03.995 +02:00 [INF] HTTP GET /api/student/certificates responded 200 in 7.7109 ms
+2026-11-08 22:49:04.004 +02:00 [INF] HTTP POST /api/student/certificates/7/claim responded 409 in 7.8446 ms
+2026-11-08 22:49:04.029 +02:00 [INF] HTTP POST /api/student/courses/29/review responded 201 in 22.8867 ms
+2026-11-08 22:49:04.030 +02:00 [WRN] Email 41 marked as failed: SMTP is not configured
+2026-11-08 22:49:04.032 +02:00 [INF] HTTP POST /api/student/courses/29/review responded 409 in 2.1309 ms
+2026-11-08 22:49:04.044 +02:00 [WRN] Email 42 marked as failed: SMTP is not configured
+2026-11-08 22:49:04.050 +02:00 [INF] HTTP POST /api/student/certificates/7/claim responded 200 in 18.0129 ms
+2026-11-08 22:49:04.063 +02:00 [INF] HTTP GET /api/teacher/reviews responded 200 in 12.8654 ms
+2026-11-08 22:49:04.204 +02:00 [INF] HTTP GET /api/teacher/reviews/summary responded 200 in 137.6348 ms
