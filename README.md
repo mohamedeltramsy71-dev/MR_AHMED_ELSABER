@@ -1,16 +1,30 @@
-# LmsPlatform: منصة كورسات المدرّس (الباك إند)
+# LmsPlatform: منصة كورسات المدرّس
 
 ASP.NET Core 8 Web API بمعمارية Clean Architecture (Domain / Application / Infrastructure / API)، مع EF Core وSQL Server وSignalR وJWT.
 الـ Angular يُقدَّم من نفس الموقع (`wwwroot`)، فلا حاجة لـ CORS.
 
-المرجع التفصيلي: `backend-reference.md` (المتطلبات والـ Endpoints والجداول) و`PROGRESS.md` (حالة التنفيذ).
+## هيكل المشروع
+```
+LmsPlatform/
+  Backend/    الـ API والاختبارات والسكريبتات و backend-reference.md
+  Frontend/   تطبيق Angular
+  docs/       عقد الـ API (swagger.json و routes.md)
+  FRONTEND_GUIDE.md   دليل الفرونت
+  proxy.conf.json     بروكسي التطوير لـ Angular
+```
+
+المرجع التفصيلي: `Backend/backend-reference.md` (المتطلبات والـ Endpoints والجداول) و`PROGRESS.md` (حالة التنفيذ).
 
 ## المتطلبات
-- .NET SDK 8 (الإصدار مثبّت في `global.json`)
+- .NET SDK 8 (الإصدار مثبّت في `Backend/global.json`)
 - SQL Server Express أو LocalDB
 
-## التشغيل محليًا
-1. أنشئ `src/LmsPlatform.API/appsettings.Development.json` من `appsettings.Development.example.json` (الاتصال بالداتابيز، JWT، `Seed`...). الملف خارج Git.
+## تشغيل الباك محليًا
+كل الأوامر من فولدر `Backend`:
+```powershell
+cd Backend
+```
+1. أنشئ `src/LmsPlatform.API/appsettings.Development.json` بنسخ `appsettings.Development.example.json` (الاتصال بالداتابيز، JWT، `Seed`...). الملف خارج Git.
 2. أسرار الإيميل خارج الملفات:
    ```powershell
    dotnet user-secrets init --project src/LmsPlatform.API
@@ -24,6 +38,7 @@ ASP.NET Core 8 Web API بمعمارية Clean Architecture (Domain / Application
    `dotnet ef migrations add <Name> -p src/LmsPlatform.Infrastructure -s src/LmsPlatform.API`
 
 ## الاختبارات
+من فولدر `Backend`:
 ```powershell
 dotnet test tests/LmsPlatform.Tests.Unit
 dotnet test tests/LmsPlatform.Tests.Integration
@@ -35,17 +50,18 @@ dotnet test tests/LmsPlatform.Tests.Integration
 اسم الداتابيز لازم يحتوي `Test` (حماية من المسح الخاطئ). SMTP معطّل أثناء الاختبارات.
 
 ## عقد الـ API للفرونت
-شغّل التطبيق ثم:
+شغّل الـ API أولًا (`dotnet run` كما فوق)، ثم من فولدر `Backend`:
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/export-api-contract.ps1
 ```
-يُنتج `docs/swagger.json` و`docs/routes.md`. في تطوير Angular استخدم `proxy.conf.json` (`/api` و`/uploads` و`/hubs` مع `ws: true` إلى `http://localhost:5206`).
+يُنتج `docs/swagger.json` و`docs/routes.md` في الفولدر `docs` بجانب `Backend`.
+في تطوير Angular استخدم `proxy.conf.json` (`/api` و`/uploads` و`/hubs` مع `ws: true` إلى `http://localhost:5206`)، وانسخه داخل `Frontend`.
 
 ## الإعدادات (أهم المفاتيح)
 `ConnectionStrings:Default` ، `Jwt:*` ، `Email:*` (Gmail 587 + App Password) ، `App:PublicBaseUrl` و`App:PlatformName` و`App:DefaultLanguage` ، `Storage:PublicRoot` و`Storage:PrivateRoot` ، `Seed:*` ، `RateLimiting:*` ، `CourseCode:*` ، `Video:AllowedHosts`.
 
 ## الإنتاج
-- انسخ `appsettings.Production.example.json` إلى `appsettings.Production.json` على السيرفر فقط بقيم حقيقية (الملف خارج Git).
+- `appsettings.Production.json` داخل الريبو يحتوي قيمًا افتراضية فقط (placeholders). القيم الحقيقية (`Jwt:Key`، الاتصال بالداتابيز، `App:PublicBaseUrl`، كلمة مرور المدرس...) تُضبط على السيرفر عبر Environment Variables بصيغة `Jwt__Key` أو بملف إعدادات على السيرفر فقط، ولا تُكتب في الريبو.
 - التطبيق **لا يقلع** في غير Development لو المفاتيح غير صالحة (مفتاح JWT قصير أو افتراضي، `PublicBaseUrl` ليس https، كلمة مرور المدرس الافتراضية...)، وتظهر الأخطاء بدون قيم الأسرار.
 - `web.config` مضبوط لـ IIS (WebSocket، وحد الرفع 30 MB).
 - عند النشر لا تفعّل "Remove additional files at destination" ولا تمسح `App_Data` أو `wwwroot/uploads` (ملفات الطلاب).
