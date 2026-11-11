@@ -29,3 +29,8 @@ dist/
 Thumbs.db
 .idea/
 .vscode/
+
+# runtime data (any depth)
+**/appsettings.Development.json
+**/App_Data/
+**/wwwroot/uploads/
