@@ -5148,6 +5148,18 @@
           "lastPositionSeconds": {
             "type": "integer",
             "format": "int32"
+          },
+          "videoProvider": {
+            "type": "string",
+            "nullable": true
+          },
+          "videoId": {
+            "type": "string",
+            "nullable": true
+          },
+          "embedUrl": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -5252,6 +5264,18 @@
           "sortOrder": {
             "type": "integer",
             "format": "int32"
+          },
+          "videoProvider": {
+            "type": "string",
+            "nullable": true
+          },
+          "videoId": {
+            "type": "string",
+            "nullable": true
+          },
+          "embedUrl": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
