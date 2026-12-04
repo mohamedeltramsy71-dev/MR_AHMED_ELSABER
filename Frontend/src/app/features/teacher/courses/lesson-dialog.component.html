@@ -67,19 +67,19 @@
             dir="ltr"
             autocomplete="off"
             inputmode="url"
-            placeholder="https://iframe.mediadelivery.net/embed/..."
+            placeholder="https://www.youtube.com/watch?v=..."
           />
           @if (urlError(); as msg) {
             <span class="form-error" role="alert">{{ msg }}</span>
           } @else {
             <span class="form-hint"
-              >الصق رابط التضمين (Embed) من Bunny، لازم يبدأ بـ https://.</span
+              >الصق رابط فيديو من يوتيوب أو Vimeo أو Google Drive، لازم يبدأ بـ https://.</span
             >
           }
         </div>
 
         <div class="form-field">
-          <label for="ls-min">مدة الفيديو <small>(اختياري)</small></label>
+          <label for="ls-min">مدة الفيديو <small>(اختياري، تُكتب يدويًا)</small></label>
           <div class="dur">
             <input
               id="ls-min"

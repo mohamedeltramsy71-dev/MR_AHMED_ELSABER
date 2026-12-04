@@ -5,10 +5,13 @@ import { LessonType } from '../models/lesson-type';
 export interface LearnLessonDto {
   contentUrl?: string | null;
   durationSeconds?: number | null;
+  embedUrl?: string | null;
   id?: number;
   isCompleted?: boolean;
   lastPositionSeconds?: number;
   lessonType?: LessonType;
   textContent?: string | null;
   title?: string | null;
+  videoId?: string | null;
+  videoProvider?: string | null;
 }

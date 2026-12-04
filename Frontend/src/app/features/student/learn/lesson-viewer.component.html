@@ -3,32 +3,19 @@
     @if (videoSrc(); as src) {
       <div class="video">
         <iframe
-          #frame
           [src]="src"
           title="فيديو الدرس"
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
-          allow="
-            accelerometer;
-            gyroscope;
-            autoplay;
-            encrypted-media;
-            picture-in-picture;
-            fullscreen;
-          "
+          allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
           allowfullscreen
         ></iframe>
       </div>
-      @if (resumedAt() > 0) {
-        <p class="note">
-          <i class="pi pi-history"></i> كملنا من حيث توقفت ({{ duration(resumedAt()) }}).
-        </p>
-      }
     } @else {
       <div class="missing">
         <i class="pi pi-video"></i>
-        <strong>الفيديو غير متاح حاليًا</strong>
-        <span>رابط الفيديو غير صالح، بلّغ المدرس.</span>
+        <strong>الفيديو غير متاح</strong>
+        <span>رابط الفيديو غير متاح حاليًا، بلّغ المدرس.</span>
       </div>
     }
   }

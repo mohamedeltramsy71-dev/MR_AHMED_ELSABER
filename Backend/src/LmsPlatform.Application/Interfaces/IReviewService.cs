@@ -14,4 +14,8 @@ public interface IReviewService
     Task<ReviewSummaryDto> GetSummaryAsync(int? courseId, DateTime? from, DateTime? to, CancellationToken ct = default);
     Task MarkSeenAsync(int id, CancellationToken ct = default);
     Task<int> MarkAllSeenAsync(int? courseId, CancellationToken ct = default);
+
+    // عام: بدون تسجيل دخول
+    Task<PagedResult<PublicReviewDto>> SearchPublicAsync(PublicReviewFilter filter, CancellationToken ct = default);
+    Task<PublicReviewSummaryDto> GetPublicSummaryAsync(int? courseId, CancellationToken ct = default);
 }

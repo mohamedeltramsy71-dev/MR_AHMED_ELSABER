@@ -60,6 +60,8 @@
 | GET | /api/profile |  | ProfileDto |
 | PUT | /api/profile | UpdateProfileRequest | ProfileDto |
 | POST | /api/profile/avatar | object |  |
+| GET | /api/public/reviews |  | PublicReviewDtoPagedResult |
+| GET | /api/public/reviews/summary |  | PublicReviewSummaryDto |
 | PUT | /api/questions/{id} | UpsertQuestionRequest | QuestionDto |
 | DELETE | /api/questions/{id} |  |  |
 | POST | /api/courses/{courseId}/quizzes | UpsertQuizRequest | QuizDto |

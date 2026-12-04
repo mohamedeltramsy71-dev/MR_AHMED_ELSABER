@@ -2,7 +2,7 @@
 
 > **ASP.NET Core 8 Web API + EF Core + SQL Server + SignalR + JWT** — Clean Architecture
 > هذا الملف مرجع التنفيذ للباك إند، وهو مطابق لوثيقة `teacher-platform-spec.pdf` (الإصدار 1.2).
-> **آخر تحديث: 2026-12-04** — الباك إند (الكود) **مكتمل**: المراحل 1 إلى 8 تمّت (289 اختبار وحدة و151 اختبار تكامل ناجحة، و102 مسار REST). الفيديو: روابط YouTube / Vimeo / Google Drive. المتبقي: قرار QuestPDF، الفرونت، والنشر (المرحلة 9).
+> **آخر تحديث: 2026-12-04** — الباك إند (الكود) **مكتمل**: المراحل 1 إلى 8 تمّت (289 اختبار وحدة و154 اختبار تكامل ناجحة، و104 مسارات REST). الفيديو: روابط YouTube / Vimeo / Google Drive. المتبقي: قرار QuestPDF، الفرونت، والنشر (المرحلة 9).
 
 ## طريقة الاستخدام
 
@@ -16,7 +16,7 @@
 ## ملخص الحالة والمتبقي
 
 ### الباك إند (الكود)
-**مكتمل.** لا توجد ميزة ناقصة في الباك مقابل المواصفات. فُحصت المسارات: الـ 101 موثَّقة كلها موجودة، ومعها مسار إضافي هو `PATCH /api/quizzes/{id}/unpublish`.
+**مكتمل.** لا توجد ميزة ناقصة في الباك مقابل المواصفات. فُحصت المسارات: الـ 101 موثَّقة كلها موجودة، ومعها مسار إضافي هو `PATCH /api/quizzes/{id}/unpublish`، ومساران عامان للتقييمات: `GET /api/public/reviews` و`GET /api/public/reviews/summary`.
 
 ### متبقٍّ على الباك (ليس كودًا جديدًا في الغالب)
 - 🟩 **الفيديو**: روابط YouTube / Vimeo / Google Drive بدل Bunny. التحقق والتطبيع في `VideoUrl`، والـ API يرجّع `videoProvider` و`videoId` و`embedUrl` بجانب `contentUrl`. ⬜ لا حماية حقيقية للرابط (أي طالب مسجّل يقدر يشاركه)؛ لو احتاج المدرس حماية لاحقًا يُستبدل بمزوّد يدعم الروابط الموقّعة.
@@ -48,7 +48,7 @@ LmsPlatform/
 ├── 🟩 FRONTEND_GUIDE.md   # دليل ربط الفرونت
 ├── docs/
 │   ├── 🟩 swagger.json   # عقد الـ API (يُولَّد بالسكريبت)
-│   └── 🟩 routes.md   # فهرس المسارات (102)
+│   └── 🟩 routes.md   # فهرس المسارات (104)
 ├── scripts/
 │   └── 🟩 export-api-contract.ps1
 ├── src/
@@ -321,6 +321,7 @@ LmsPlatform/
 │       │   ├── 🟩 CertificatesController.cs   # /api/student|teacher/certificates + verify
 │       │   ├── 🟩 NotesController.cs   # /api/student|teacher/notes
 │       │   ├── 🟩 ReviewsController.cs   # /api/student|teacher/reviews
+│       │   ├── 🟩 PublicReviewsController.cs   # /api/public/reviews (بدون تسجيل دخول)
 │       │   ├── 🟩 ChatController.cs   # /api/chat
 │       │   ├── 🟩 NotificationsController.cs   # /api/notifications
 │       │   ├── 🟩 DashboardController.cs   # /api/teacher/dashboard
@@ -355,13 +356,13 @@ LmsPlatform/
 │       ├── 🟩 web.config   # IIS: WebSocket + حد الرفع 30 MB
 │       └── 🟩 Program.cs
 └── tests/
-    ├── 🟩 LmsPlatform.Tests.Unit/   # 263 اختبار
+    ├── 🟩 LmsPlatform.Tests.Unit/   # 289 اختبار
     │   ├── 🟩 ProgressCalculationTests.cs
     │   ├── 🟩 QuizGradingTests.cs
     │   ├── 🟩 CourseCodeTests.cs
     │   ├── 🟩 CertificateEligibilityTests.cs
     │   └── 🟩 EmailThrottleTests.cs
-    └── 🟩 LmsPlatform.Tests.Integration/   # 140 اختبار
+    └── 🟩 LmsPlatform.Tests.Integration/   # 154 اختبار
         ├── Support/
         │   ├── 🟩 ApiFixture.cs
         │   └── 🟩 TestApi.cs
@@ -1103,7 +1104,7 @@ app.MapFallback(SpaFallback.HandleAsync);   // index.html لمسارات Angular
 ## 9) الـ Endpoints (REST)
 
 > كل المسارات تحت `/api` (ما عدا `/health` و`/hubs/app`). كل ما عدا الدخول والتحقق من الشهادة يحتاج `Authorization: Bearer <token>`. كل مسار فيه `{id}` يتحقق من **ملكية المورد** وليس الدور فقط.
-> المصدر الملزِم لأشكال الطلبات والردود: `docs/swagger.json`. إجمالي المسارات: **102** (الـ 101 الموثّقة + `PATCH /api/quizzes/{id}/unpublish`).
+> المصدر الملزِم لأشكال الطلبات والردود: `docs/swagger.json`. إجمالي المسارات: **104** (الـ 101 الموثّقة + `PATCH /api/quizzes/{id}/unpublish` + مساري `/api/public/reviews` و`/api/public/reviews/summary`).
 
 ### 9.1 المصادقة Auth
 
@@ -1278,6 +1279,8 @@ app.MapFallback(SpaFallback.HandleAsync);   // index.html لمسارات Angular
 | 🟩  | `GET`   | `/api/teacher/reviews/summary`     | المدرس   | query: `courseId?, from?, to?` ← `count, averageRating, distribution{1..5}, avgContent, avgExplanation, recommendPercent, monthlyTrend[], perCourse[]`                                                                         |
 | 🟩  | `PATCH` | `/api/teacher/reviews/{id}/seen`   | المدرس   | تعليم تقييم كمقروء                                                                                                                                                                                                             |
 | 🟩  | `POST`  | `/api/teacher/reviews/seen-all`    | المدرس   | `courseId?` (query) تعليم الكل كمقروء ← `{marked}`                                                                                                                                                                             |
+| 🟩  | `GET`   | `/api/public/reviews`              | الزائر   | بدون تسجيل دخول. query: `courseId?, rating?, page, pageSize` ← `{items,total,page,pageSize}`؛ التقييمات **التي فيها تعليق** فقط (حتى السلبية)، `reviewerName` الاسم الكامل أو "طالب" للمجهول، بدون أي معرّف. الكورسات المنشورة فقط |
+| 🟩  | `GET`   | `/api/public/reviews/summary`      | الزائر   | `courseId?` ← `count` (كل التقييمات) و`commentsCount` و`averageRating` و`avgContent` و`avgExplanation` و`recommendPercent` و`distribution{1..5}` |
 
 ## 10) الوقت الفعلي (SignalR) — `/hubs/app`
 
@@ -1631,8 +1634,8 @@ ng serve --proxy-config proxy.conf.json
 
 ### الاختبارات الآلية
 
-- 🟩 **Unit Tests** (xUnit): **263 اختبار** — حساب التقدّم، شروط الإنهاء، تصحيح الكويز بأنواع الأسئلة، قواعد الـ Throttling، كود الكورس، قواعد الشات، وغيرها.
-- 🟩 **Integration Tests** (`WebApplicationFactory` + SQL Server محلي، داتابيز `LmsPlatformTestDb` منفصلة): **140 اختبار** — الصلاحيات ومطابقة المستوى والملكية، الانضمام والإنهاء والشهادة، التقييم المجهول، المذكرات، تنظيف الملفات، الإشعارات، تغيير المستوى، حذف الدرس، تقديم الـ Angular (SPA Fallback) والكاش، وأشكال الردود. _(غير مغطّى آليًا: الكويزات، الشات/Hub، إرسال الإيميل الفعلي، تحميل PDF الشهادة؛ كلها اتجرّبت يدويًا)_
+- 🟩 **Unit Tests** (xUnit): **289 اختبار** — حساب التقدّم، شروط الإنهاء، تصحيح الكويز بأنواع الأسئلة، قواعد الـ Throttling، كود الكورس، قواعد الشات، وغيرها.
+- 🟩 **Integration Tests** (`WebApplicationFactory` + SQL Server محلي، داتابيز `LmsPlatformTestDb` منفصلة): **154 اختبار** — الصلاحيات ومطابقة المستوى والملكية، الانضمام والإنهاء والشهادة، التقييم المجهول، المذكرات، تنظيف الملفات، الإشعارات، تغيير المستوى، حذف الدرس، تقديم الـ Angular (SPA Fallback) والكاش، وأشكال الردود. _(غير مغطّى آليًا: الكويزات، الشات/Hub، إرسال الإيميل الفعلي، تحميل PDF الشهادة؛ كلها اتجرّبت يدويًا)_
 - ⬜ **Angular**: اختبارات للـ Guards والـ Interceptors والـ Stores الأساسية (مع الفرونت).
 
 ## 17) النشر والاستضافة (MonsterASP.NET — Premium Single)

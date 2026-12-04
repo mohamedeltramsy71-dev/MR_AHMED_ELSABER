@@ -282,7 +282,102 @@ public class ReviewService : IReviewService
         await _db.SaveChangesAsync(ct);
         return unseen.Count;
     }
+    // ---------- عام (بدون تسجيل دخول) ----------
 
+    // تقييمات الكورسات المنشورة وغير المحذوفة فقط (الكورس المخفي لا تظهر تقييماته للزوار)
+    private IQueryable<CourseReview> PublicReviews()
+        => _db.CourseReviews.IgnoreQueryFilters().AsNoTracking()
+            .Where(r => r.Course.IsPublished && !r.Course.IsDeleted);
+
+    public async Task<PagedResult<PublicReviewDto>> SearchPublicAsync(PublicReviewFilter f,
+        CancellationToken ct = default)
+    {
+        var page = Math.Max(1, f.Page);
+        var pageSize = Math.Clamp(f.PageSize, 1, 50);
+
+        // القائمة: التقييمات التي فيها تعليق فقط (حتى السلبية)
+        var q = PublicReviews().Where(r => (r.LikedText != null && r.LikedText != "")
+                                           || (r.ImproveText != null && r.ImproveText != ""));
+
+        if (f.CourseId.HasValue) q = q.Where(r => r.CourseId == f.CourseId);
+        if (f.Rating.HasValue) q = q.Where(r => r.Rating == f.Rating);
+
+        var total = await q.CountAsync(ct);
+
+        var rows = await q
+            .OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(r => new
+            {
+                r.Id,
+                r.CourseId,
+                CourseTitle = r.Course.Title,
+                r.Rating,
+                r.ContentRating,
+                r.ExplanationRating,
+                r.LikedText,
+                r.ImproveText,
+                r.WouldRecommend,
+                r.CreatedAt,
+                r.IsAnonymous,
+                StudentName = r.Student.FullName,
+                StudentDeleted = r.Student.IsDeleted
+            })
+            .ToListAsync(ct);
+
+        // المجهول (أو حساب محذوف): "طالب" بدون أي معرّف
+        var items = rows.Select(r => new PublicReviewDto
+        {
+            Id = r.Id,
+            CourseId = r.CourseId,
+            CourseTitle = r.CourseTitle,
+            Rating = r.Rating,
+            ContentRating = r.ContentRating,
+            ExplanationRating = r.ExplanationRating,
+            LikedText = r.LikedText,
+            ImproveText = r.ImproveText,
+            WouldRecommend = r.WouldRecommend,
+            CreatedAt = r.CreatedAt,
+            ReviewerName = r.IsAnonymous || r.StudentDeleted ? "طالب" : r.StudentName
+        }).ToList();
+
+        return new PagedResult<PublicReviewDto> { Items = items, Total = total, Page = page, PageSize = pageSize };
+    }
+
+    public async Task<PublicReviewSummaryDto> GetPublicSummaryAsync(int? courseId, CancellationToken ct = default)
+    {
+        var q = PublicReviews();
+        if (courseId.HasValue) q = q.Where(r => r.CourseId == courseId);
+
+        var summary = new PublicReviewSummaryDto
+        {
+            Count = await q.CountAsync(ct),
+            Distribution = Enumerable.Range(1, 5).ToDictionary(i => i, _ => 0)
+        };
+
+        if (summary.Count == 0) return summary;
+
+        // المتوسط على كل التقييمات (بتعليق وبدونه)
+        summary.CommentsCount = await q.CountAsync(r => (r.LikedText != null && r.LikedText != "")
+                                                        || (r.ImproveText != null && r.ImproveText != ""), ct);
+        summary.AverageRating = Round1(await q.AverageAsync(r => (double?)r.Rating, ct));
+        summary.AvgContent = Round1(await q.AverageAsync(r => (double?)r.ContentRating, ct));
+        summary.AvgExplanation = Round1(await q.AverageAsync(r => (double?)r.ExplanationRating, ct));
+
+        var answered = await q.CountAsync(r => r.WouldRecommend != null, ct);
+        if (answered > 0)
+        {
+            var yes = await q.CountAsync(r => r.WouldRecommend == true, ct);
+            summary.RecommendPercent = Math.Round(yes * 100m / answered, 1);
+        }
+
+        var dist = await q.GroupBy(r => (int)r.Rating)
+            .Select(g => new { Rating = g.Key, Count = g.Count() })
+            .ToListAsync(ct);
+        foreach (var d in dist) summary.Distribution[d.Rating] = d.Count;
+
+        return summary;
+    }
     // ---------- Helpers ----------
 
     // إشعار المدرس (موقع + إيميل). التقييم المجهول: لا اسم في النص إطلاقًا

@@ -5,9 +5,12 @@ import { LessonType } from '../models/lesson-type';
 export interface LessonDto {
   contentUrl?: string | null;
   durationSeconds?: number | null;
+  embedUrl?: string | null;
   id?: number;
   lessonType?: LessonType;
   sortOrder?: number;
   textContent?: string | null;
   title?: string | null;
+  videoId?: string | null;
+  videoProvider?: string | null;
 }
