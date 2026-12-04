@@ -57,4 +57,46 @@ public class SecurityHeadersMiddlewareTests
 
         Assert.True(called);
     }
+
+    // ---------- CSP ----------
+
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/courses/5/learn")]
+    [InlineData("/uploads/courses/a.jpg")]
+    public async Task PagesAndStaticFiles_GetTheCsp(string path)
+    {
+        var h = (await RunAsync(path)).Response.Headers;
+
+        Assert.Equal(SecurityHeadersMiddleware.ContentSecurityPolicy, h[SecurityHeadersMiddleware.CspHeaderName]);
+    }
+
+    [Fact]
+    public async Task ApiResponses_DoNotGetTheCsp()
+        => Assert.False((await RunAsync("/api/courses")).Response.Headers.ContainsKey(SecurityHeadersMiddleware.CspHeaderName));
+
+    [Fact]
+    public void Csp_AllowsOnlyTheSupportedVideoProviders()
+    {
+        var csp = SecurityHeadersMiddleware.ContentSecurityPolicy;
+        var frameSrc = csp.Split("; ").Single(d => d.StartsWith("frame-src "));
+
+        Assert.Equal(
+            "frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://drive.google.com",
+            frameSrc);
+        Assert.Contains("img-src 'self' data: blob: https://i.ytimg.com", csp);
+    }
+
+    [Fact]
+    public void Csp_IsStrictWhereItMatters()
+    {
+        var csp = SecurityHeadersMiddleware.ContentSecurityPolicy;
+
+        Assert.Contains("default-src 'self'", csp);
+        Assert.Contains("script-src 'self'", csp);
+        Assert.DoesNotContain("unsafe-eval", csp);
+        Assert.DoesNotContain("script-src 'self' 'unsafe-inline'", csp);
+        Assert.Contains("object-src 'none'", csp);
+        Assert.Contains("frame-ancestors 'none'", csp);
+    }
 }
