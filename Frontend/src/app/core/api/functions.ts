@@ -187,6 +187,14 @@ export type { ApiProfilePut$Json$Params as ApiProfilePut$Json$Params } from './f
 export { apiProfilePut$Json as apiProfilePut$Json } from './fn/profile/api-profile-put-json';
 export type { ApiProfileAvatarPost$Params as ApiProfileAvatarPost$Params } from './fn/profile/api-profile-avatar-post';
 export { apiProfileAvatarPost as apiProfileAvatarPost } from './fn/profile/api-profile-avatar-post';
+export type { ApiPublicReviewsGet$Plain$Params as ApiPublicReviewsGet$Plain$Params } from './fn/public-reviews/api-public-reviews-get-plain';
+export { apiPublicReviewsGet$Plain as apiPublicReviewsGet$Plain } from './fn/public-reviews/api-public-reviews-get-plain';
+export type { ApiPublicReviewsGet$Json$Params as ApiPublicReviewsGet$Json$Params } from './fn/public-reviews/api-public-reviews-get-json';
+export { apiPublicReviewsGet$Json as apiPublicReviewsGet$Json } from './fn/public-reviews/api-public-reviews-get-json';
+export type { ApiPublicReviewsSummaryGet$Plain$Params as ApiPublicReviewsSummaryGet$Plain$Params } from './fn/public-reviews/api-public-reviews-summary-get-plain';
+export { apiPublicReviewsSummaryGet$Plain as apiPublicReviewsSummaryGet$Plain } from './fn/public-reviews/api-public-reviews-summary-get-plain';
+export type { ApiPublicReviewsSummaryGet$Json$Params as ApiPublicReviewsSummaryGet$Json$Params } from './fn/public-reviews/api-public-reviews-summary-get-json';
+export { apiPublicReviewsSummaryGet$Json as apiPublicReviewsSummaryGet$Json } from './fn/public-reviews/api-public-reviews-summary-get-json';
 export type { ApiQuestionsIdPut$Plain$Params as ApiQuestionsIdPut$Plain$Params } from './fn/questions/api-questions-id-put-plain';
 export { apiQuestionsIdPut$Plain as apiQuestionsIdPut$Plain } from './fn/questions/api-questions-id-put-plain';
 export type { ApiQuestionsIdPut$Json$Params as ApiQuestionsIdPut$Json$Params } from './fn/questions/api-questions-id-put-json';
