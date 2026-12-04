@@ -58,7 +58,7 @@ powershell -ExecutionPolicy Bypass -File scripts/export-api-contract.ps1
 في تطوير Angular استخدم `proxy.conf.json` (`/api` و`/uploads` و`/hubs` مع `ws: true` إلى `http://localhost:5206`)، وانسخه داخل `Frontend`.
 
 ## الإعدادات (أهم المفاتيح)
-`ConnectionStrings:Default` ، `Jwt:*` ، `Email:*` (Gmail 587 + App Password) ، `App:PublicBaseUrl` و`App:PlatformName` و`App:DefaultLanguage` ، `Storage:PublicRoot` و`Storage:PrivateRoot` ، `Seed:*` ، `RateLimiting:*` ، `CourseCode:*` ، `Video:AllowedHosts`.
+`ConnectionStrings:Default` ، `Jwt:*` ، `Email:*` (Gmail 587 + App Password) ، `App:PublicBaseUrl` و`App:PlatformName` و`App:DefaultLanguage` ، `Storage:PublicRoot` و`Storage:PrivateRoot` ، `Seed:*` ، `RateLimiting:*` ، `CourseCode:*` ، `Video:AllowedProviders`.
 
 ## الإنتاج
 - `appsettings.Production.json` داخل الريبو يحتوي قيمًا افتراضية فقط (placeholders). القيم الحقيقية (`Jwt:Key`، الاتصال بالداتابيز، `App:PublicBaseUrl`، كلمة مرور المدرس...) تُضبط على السيرفر عبر Environment Variables بصيغة `Jwt__Key` أو بملف إعدادات على السيرفر فقط، ولا تُكتب في الريبو.
