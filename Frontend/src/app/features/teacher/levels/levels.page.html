@@ -1,0 +1,295 @@
+<section class="page">
+  <header class="head">
+    <div>
+      <h1>المستويات</h1>
+      <p>المراحل الدراسية التي تقسّم الطلاب والكورسات</p>
+    </div>
+    <div class="head__actions">
+      <label class="show-off">
+        <input
+          type="checkbox"
+          class="switch"
+          role="switch"
+          [checked]="showInactive()"
+          (change)="showInactive.set($any($event.target).checked)"
+        />
+        <span>
+          إظهار المستويات المعطّلة
+          @if (inactiveCount() > 0) {
+            ({{ inactiveCount() }})
+          }
+        </span>
+      </label>
+      <button
+        type="button"
+        class="btn btn--primary"
+        (click)="openCreate()"
+        [disabled]="failed() || loading()"
+      >
+        <i class="pi pi-plus-circle"></i><span>إضافة مستوى</span>
+      </button>
+    </div>
+  </header>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل المستويات</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (loading()) {
+    <div class="grid">
+      @for (s of skeletons; track s) {
+        <div class="card skeleton-card"><span class="skeleton"></span></div>
+      }
+    </div>
+  } @else if (sorted().length === 0) {
+    <div class="card state">
+      <i class="pi pi-sitemap state__icon state__icon--muted"></i>
+      <h2>لا توجد مستويات بعد</h2>
+      <p>ابدأ بإضافة المستوى الأول، وبعدها تقدر تسجّل الطلاب وتنشئ الكورسات.</p>
+      <button type="button" class="btn btn--primary" (click)="openCreate()">
+        <i class="pi pi-plus"></i><span>إضافة أول مستوى</span>
+      </button>
+    </div>
+  } @else {
+    <!-- ملخص -->
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__icon"><i class="pi pi-users"></i></span>
+        <div>
+          <strong>{{ totalStudents() | number }}</strong><span>إجمالي الطلاب في المستويات</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--navy"><i class="pi pi-book"></i></span>
+        <div>
+          <strong>{{ totalCourses() | number }}</strong><span>إجمالي الكورسات الموزّعة</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--success"><i class="pi pi-check-circle"></i></span>
+        <div>
+          <strong>{{ activeCount() }} من {{ sorted().length }}</strong
+          ><span>المستويات النشطة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- توزيع الطلاب -->
+    @if (distribution().length) {
+      <article class="card">
+        <h2 class="card__title"><i class="pi pi-chart-pie"></i> توزيع الطلاب حسب المستوى</h2>
+        <div class="dist__bar" role="img" aria-label="توزيع الطلاب حسب المستوى">
+          @for (d of distribution(); track d.name) {
+            <span class="dist__seg" [style.width.%]="d.width" [style.background]="d.color"></span>
+          }
+        </div>
+        <ul class="dist__legend">
+          @for (d of distribution(); track d.name) {
+            <li>
+              <span class="dot" [style.background]="d.color"></span>{{ d.name }}
+              <strong>({{ d.percent }}%)</strong>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+
+    <!-- المستويات -->
+    @if (visible().length) {
+      <div class="grid">
+        @for (l of visible(); track l.id) {
+          <article class="level" [class.level--off]="!l.isActive">
+            <header class="level__head">
+              <span class="chip">الترتيب #{{ l.sortOrder }}</span>
+              <span class="status" [class.status--on]="l.isActive">{{
+                l.isActive ? 'نشط' : 'معطّل'
+              }}</span>
+            </header>
+
+            <h3 class="level__name">{{ l.name }}</h3>
+
+            <ul class="level__meta">
+              <li><i class="pi pi-users"></i>{{ l.studentsCount ?? 0 | number }} طالب</li>
+              <li><i class="pi pi-book"></i>{{ l.coursesCount ?? 0 | number }} كورس</li>
+            </ul>
+
+            @if (inUse(l)) {
+              <p class="level__note">لا يمكن حذفه لأنه مرتبط بطلاب أو كورسات، عطّله بدلًا من ذلك.</p>
+            }
+
+            <footer class="level__foot">
+              <label class="toggle">
+                <input
+                  type="checkbox"
+                  class="switch"
+                  role="switch"
+                  [checked]="l.isActive"
+                  [disabled]="busyId() === l.id"
+                  (change)="toggle(l, $event)"
+                  [attr.aria-label]="'تفعيل المستوى ' + l.name"
+                />
+                <span>{{ l.isActive ? 'مفعّل' : 'معطّل' }}</span>
+              </label>
+
+              <div class="level__actions">
+                <button type="button" class="btn btn--secondary btn--sm" (click)="openEdit(l)">
+                  <i class="pi pi-pencil"></i><span>تعديل</span>
+                </button>
+                <span [attr.title]="inUse(l) ? 'لا يمكن حذف مستوى مرتبط بطلاب أو كورسات' : null">
+                  <button
+                    type="button"
+                    class="btn btn--sm btn--delete"
+                    [disabled]="inUse(l)"
+                    (click)="askDelete(l)"
+                    [attr.aria-label]="'حذف المستوى ' + l.name"
+                  >
+                    <i class="pi" [class.pi-trash]="!inUse(l)" [class.pi-lock]="inUse(l)"></i>
+                  </button>
+                </span>
+              </div>
+            </footer>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="card state">
+        <i class="pi pi-eye-slash state__icon state__icon--muted"></i>
+        <h2>لا توجد مستويات نشطة</h2>
+        <p>فعّل خيار "إظهار المستويات المعطّلة" لعرضها.</p>
+      </div>
+    }
+  }
+</section>
+
+<!-- إضافة / تعديل -->
+<p-dialog
+  [header]="editing() ? 'تعديل المستوى' : 'إضافة مستوى'"
+  [visible]="formOpen()"
+  (visibleChange)="formOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!saving()"
+  [closeOnEscape]="!saving()"
+  [dismissableMask]="!saving()"
+  [style]="{ width: '480px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <form [formGroup]="form" (ngSubmit)="save()" id="level-form" novalidate>
+    @if (formError()) {
+      <div class="alert" role="alert">
+        <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+      </div>
+    }
+
+    <div class="form-field">
+      <label for="lvl-name">اسم المستوى</label>
+      <input
+        id="lvl-name"
+        class="form-input"
+        [class.is-invalid]="nameErrorText()"
+        formControlName="name"
+        maxlength="100"
+        placeholder="مثال: المستوى الأول"
+        autocomplete="off"
+        (input)="serverNameError.set(null)"
+      />
+      <div class="form-meta">
+        <span class="form-error" role="alert">{{ nameErrorText() }}</span>
+        <small class="form-hint">{{ nameLength() }} / 100</small>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="lvl-order">الترتيب</label>
+      <input
+        id="lvl-order"
+        class="form-input"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        formControlName="sortOrder"
+        dir="ltr"
+      />
+      <span class="form-hint">الرقم الأصغر يظهر أولًا في القوائم.</span>
+      @if (form.controls.sortOrder.touched && form.controls.sortOrder.invalid) {
+        <span class="form-error" role="alert">أدخل رقمًا بين 0 و 9999</span>
+      }
+    </div>
+
+    <label class="switch-row">
+      <input type="checkbox" class="switch" role="switch" formControlName="isActive" />
+      <span>
+        <strong>مستوى نشط</strong>
+        <small>المستوى النشط يظهر عند إنشاء الكورسات وتسجيل الطلاب.</small>
+      </span>
+    </label>
+  </form>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="formOpen.set(false)"
+      [disabled]="saving()"
+    >
+      إلغاء
+    </button>
+    <button type="submit" form="level-form" class="btn btn--primary" [disabled]="saving()">
+      @if (saving()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>حفظ</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد الحذف -->
+<p-dialog
+  header="حذف المستوى"
+  [visible]="!!deleting()"
+  (visibleChange)="$event || deleting.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!deleteBusy()"
+  [closeOnEscape]="!deleteBusy()"
+  [dismissableMask]="!deleteBusy()"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-exclamation-triangle"></i></span>
+    <h3>هل تريد حذف «{{ deleting()?.name }}»؟</h3>
+    <p>سيُحذف المستوى نهائيًا ولا يمكن التراجع عن ذلك.</p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="deleting.set(null)"
+      [disabled]="deleteBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDelete()"
+      [disabled]="deleteBusy()"
+    >
+      @if (deleteBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

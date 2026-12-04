@@ -1,0 +1,118 @@
+<div class="chat" [class.chat--teacher]="isTeacher()" [class.has-selection]="!!selected()">
+  @if (isTeacher()) {
+    <aside class="list">
+      <header class="list__head">
+        <h2>المحادثات</h2>
+        <label class="search">
+          <i class="pi pi-search"></i>
+          <input
+            type="search"
+            placeholder="ابحث باسم الطالب..."
+            [value]="search()"
+            (input)="search.set($any($event.target).value)"
+          />
+        </label>
+        <div class="tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            [class.is-on]="filter() === 'all'"
+            (click)="filter.set('all')"
+          >
+            الكل ({{ list().length }})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [class.is-on]="filter() === 'unread'"
+            (click)="filter.set('unread')"
+          >
+            غير المقروءة ({{ unreadTotal() }})
+          </button>
+        </div>
+      </header>
+
+      <div class="list__body">
+        @if (loading()) {
+          @for (i of [1, 2, 3, 4, 5]; track i) {
+            <div class="sk"><span class="sk__av"></span><span class="sk__l"></span></div>
+          }
+        } @else if (error(); as msg) {
+          <div class="state">
+            <i class="pi pi-exclamation-triangle"></i>
+            <strong>{{ msg }}</strong>
+            <button type="button" class="btn btn--outline btn--sm" (click)="fetchList(true)">
+              <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+            </button>
+          </div>
+        } @else if (filtered().length === 0) {
+          <div class="state">
+            <i class="pi pi-comments"></i>
+            <strong>{{ list().length === 0 ? 'لسه مفيش محادثات' : 'مفيش نتائج' }}</strong>
+            @if (list().length === 0) {
+              <small>المحادثة بتبدأ لما الطالب يبعتلك أو تفتحها من صفحة الطالب.</small>
+            }
+          </div>
+        } @else {
+          @for (c of filtered(); track c.id) {
+            <button
+              type="button"
+              class="item"
+              [class.is-active]="selected()?.id === c.id"
+              (click)="open(c)"
+            >
+              <span class="av">
+                {{ (c.studentName ?? '؟').charAt(0) }}
+                <span class="dot" [class.is-on]="isOnline(c)"></span>
+              </span>
+              <span class="item__t">
+                <span class="item__row">
+                  <strong>{{ c.studentName }}</strong>
+                  <small>{{ when(c) }}</small>
+                </span>
+                <span class="item__row">
+                  <span class="item__p" dir="auto">{{
+                    c.lastMessagePreview || 'ابدأ المحادثة'
+                  }}</span>
+                  @if ((c.unreadCount ?? 0) > 0) {
+                    <span class="badge">{{ c.unreadCount }}</span>
+                  }
+                </span>
+              </span>
+            </button>
+          }
+        }
+      </div>
+    </aside>
+  }
+
+  <section class="pane">
+    @if (!isTeacher() && loading()) {
+      <div class="state"><i class="pi pi-spinner pi-spin"></i><strong>جاري التحميل...</strong></div>
+    } @else if (!isTeacher() && error(); as msg) {
+      <div class="state">
+        <i class="pi pi-exclamation-triangle"></i>
+        <strong>{{ msg }}</strong>
+        <button type="button" class="btn btn--outline btn--sm" (click)="loadMine()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      </div>
+    } @else {
+      @for (c of threadOf(); track c.id) {
+        <app-chat-thread
+          [conversation]="c"
+          [showBack]="isTeacher() && mobile()"
+          (back)="backToList()"
+          (read)="onRead($event)"
+          (activity)="onActivity($event)"
+        />
+      } @empty {
+        <div class="state state--big">
+          <span class="state__b"><i class="pi pi-comments"></i></span>
+          <strong>اختار محادثة</strong>
+          <small>اختار طالب من القايمة عشان تبدأ تتكلم معاه.</small>
+        </div>
+      }
+    }
+  </section>
+</div>

@@ -1,0 +1,47 @@
+<form (submit)="$event.preventDefault(); submit()" novalidate>
+  <div class="form-field">
+    <label for="join-code">كود الدخول</label>
+    <input
+      id="join-code"
+      class="form-input code"
+      [class.is-invalid]="fieldError()"
+      dir="ltr"
+      maxlength="9"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      inputmode="text"
+      placeholder="XXXX-XXXX"
+      [value]="code()"
+      [disabled]="busy() || locked()"
+      (input)="onInput($event)"
+    />
+    @if (fieldError(); as msg) {
+      <span class="form-error" role="alert">{{ msg }}</span>
+    }
+  </div>
+
+  @if (locked()) {
+    <div class="lock" role="status">
+      <i class="pi pi-lock"></i>
+      <div>
+        <strong>حاول مرة تانية بعد</strong
+        ><span class="lock__time" dir="ltr">{{ countdown() }}</span>
+      </div>
+    </div>
+  }
+
+  <button type="submit" class="btn btn--primary btn--block" [disabled]="busy() || locked()">
+    @if (busy()) {
+      <i class="pi pi-spinner pi-spin"></i>
+    } @else {
+      <i class="pi pi-sign-in"></i>
+    }
+    <span>انضمام</span>
+  </button>
+
+  <p class="hint">
+    <i class="pi pi-info-circle"></i> بتكتب الكود مرة واحدة بس، وبعدها الكورس بيفتح لك دايمًا من غير
+    كود.
+  </p>
+</form>

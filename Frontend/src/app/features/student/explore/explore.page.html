@@ -1,0 +1,131 @@
+<section class="page">
+  <header class="head">
+    <div>
+      <h1>استكشاف الكورسات</h1>
+      <p>كورسات مستواك الدراسي، اختار منها وانضم بكود المدرس.</p>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="joinOpen.set(true)">
+      <i class="pi pi-key"></i><span>انضم بكود الكورس</span>
+    </button>
+  </header>
+
+  <div class="card search">
+    <i class="pi pi-search" aria-hidden="true"></i>
+    <input
+      type="search"
+      class="form-input"
+      aria-label="بحث"
+      placeholder="ابحث باسم الكورس"
+      [value]="searchText()"
+      (input)="onSearch($any($event.target).value)"
+    />
+  </div>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل الكورسات</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="reload()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    <div class="grid">
+      @for (s of skeletons; track s) {
+        <div class="ccard ccard--skeleton"><span class="skeleton"></span></div>
+      }
+    </div>
+  } @else if (items().length === 0) {
+    @if (searchText().trim()) {
+      <div class="card state">
+        <i class="pi pi-search state__icon state__icon--muted"></i>
+        <h2>لا توجد نتائج مطابقة</h2>
+        <p>جرّب كلمات بحث تانية.</p>
+        <button type="button" class="btn btn--outline" (click)="clearSearch()">
+          <i class="pi pi-refresh"></i><span>مسح البحث</span>
+        </button>
+      </div>
+    } @else {
+      <div class="card state">
+        <i class="pi pi-book state__icon state__icon--muted"></i>
+        <h2>لا توجد كورسات منشورة لمستواك حاليًا</h2>
+        <p>لو المدرس بعتلك كود كورس، انضم بيه من الزر اللي فوق.</p>
+        <button type="button" class="btn btn--primary" (click)="joinOpen.set(true)">
+          <i class="pi pi-key"></i><span>انضم بكود الكورس</span>
+        </button>
+      </div>
+    }
+  } @else {
+    <div class="results" [class.is-loading]="loading()" [attr.aria-busy]="loading()">
+      <div class="grid">
+        @for (c of items(); track c.id) {
+          <article class="ccard">
+            <div class="cover">
+              @if (c.thumbnailUrl && !broken().has(c.id!)) {
+                <img [src]="c.thumbnailUrl" alt="" loading="lazy" (error)="markBroken(c.id!)" />
+              } @else {
+                <div class="cover__ph"><i class="pi pi-book"></i></div>
+              }
+              <span class="pill" [class.pill--on]="c.isEnrolled">
+                @if (c.isEnrolled) {
+                  <i class="pi pi-check-circle"></i> مسجّل
+                } @else {
+                  <i class="pi pi-lock-open"></i> متاح للانضمام
+                }
+              </span>
+            </div>
+
+            <div class="ccard__body">
+              <span class="chip">{{ c.levelName ?? '—' }}</span>
+              <h3>{{ c.title }}</h3>
+              @if (c.shortDescription) {
+                <p class="desc">{{ c.shortDescription }}</p>
+              }
+
+              @if (c.isEnrolled) {
+                <div class="prog">
+                  <div class="prog__top">
+                    <span>التقدّم</span><strong>{{ (c.progressPercent ?? 0).toFixed(0) }}%</strong>
+                  </div>
+                  <div class="bar"><span [style.width.%]="c.progressPercent ?? 0"></span></div>
+                </div>
+              }
+
+              <ul class="counts">
+                <li><i class="pi pi-play-circle"></i> {{ c.lessonsCount ?? 0 }} درس</li>
+                <li><i class="pi pi-file-edit"></i> {{ c.quizzesCount ?? 0 }} اختبار</li>
+              </ul>
+            </div>
+
+            <footer class="ccard__foot">
+              @if (c.isEnrolled) {
+                <a class="btn btn--primary" [routerLink]="['/student/learn', c.id]"
+                  ><i class="pi pi-arrow-left"></i><span>متابعة الكورس</span></a
+                >
+              } @else {
+                <a class="btn btn--secondary" [routerLink]="['/student/courses', c.id]"
+                  ><i class="pi pi-eye"></i><span>تفاصيل الكورس</span></a
+                >
+              }
+            </footer>
+          </article>
+        }
+      </div>
+
+      <app-pager
+        [page]="page()"
+        [pageSize]="effectiveSize()"
+        [total]="total()"
+        [sizes]="sizes"
+        noun="كورس"
+        (pageChange)="goTo($event)"
+        (sizeChange)="onSize($event)"
+      />
+    </div>
+  }
+</section>
+
+@if (joinOpen()) {
+  <app-join-code-dialog (closed)="joinOpen.set(false)" (joined)="onJoined($event)" />
+}

@@ -1,0 +1,153 @@
+<div class="layout">
+  <!-- الغلاف والإحصائيات -->
+  <aside class="side">
+    <article class="card">
+      <h2 class="card__title"><i class="pi pi-image"></i> غلاف الكورس</h2>
+
+      <div class="cover">
+        @if (coverSrc() && !coverBroken()) {
+          <img [src]="coverSrc()" alt="" (error)="coverBroken.set(true)" />
+        } @else {
+          <div class="cover__ph"><i class="pi pi-book"></i><span>لا توجد صورة غلاف</span></div>
+        }
+        @if (uploading()) {
+          <div class="cover__busy">
+            <i class="pi pi-spinner pi-spin"></i><span>جاري الرفع...</span>
+          </div>
+        }
+      </div>
+
+      <label class="btn btn--secondary btn--block" [class.is-disabled]="uploading()">
+        <i class="pi pi-camera"></i
+        ><span>{{ course().thumbnailUrl ? 'تغيير الصورة' : 'رفع صورة الغلاف' }}</span>
+        <input
+          type="file"
+          class="sr-only"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+          (change)="onCoverPicked($event)"
+          [disabled]="uploading()"
+        />
+      </label>
+
+      <p class="hint">
+        jpg أو png أو webp بحد أقصى 2 ميجا. الأفضل صورة عريضة بنسبة 16:9 (مثلًا 1280×720)، وأي صورة
+        تانية بتتقصّ من النص.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2 class="card__title"><i class="pi pi-chart-bar"></i> إحصائيات الكورس</h2>
+      <ul class="stats">
+        <li>
+          <strong>{{ sections() }}</strong
+          ><span>قسم</span>
+        </li>
+        <li>
+          <strong>{{ lessons() }}</strong
+          ><span>درس</span>
+        </li>
+        <li>
+          <strong>{{ quizzes() }}</strong
+          ><span>اختبار</span>
+        </li>
+        <li>
+          <strong>{{ studentsCount() ?? '—' }}</strong
+          ><span>طالب</span>
+        </li>
+      </ul>
+    </article>
+  </aside>
+
+  <!-- النموذج -->
+  <form class="card form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <h2 class="card__title"><i class="pi pi-sliders-h"></i> المعلومات الأساسية</h2>
+
+    @if (formError()) {
+      <div class="alert" role="alert">
+        <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+      </div>
+    }
+
+    <div class="form-field">
+      <label for="ci-title">عنوان الكورس <b class="req">*</b></label>
+      <input
+        id="ci-title"
+        class="form-input"
+        [class.is-invalid]="errorOf('title')"
+        formControlName="title"
+        maxlength="200"
+        autocomplete="off"
+      />
+      @if (errorOf('title'); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="ci-level">المستوى الدراسي <b class="req">*</b></label>
+      <select
+        id="ci-level"
+        class="form-input"
+        [class.is-invalid]="errorOf('levelId')"
+        formControlName="levelId"
+      >
+        <option [ngValue]="null" disabled>اختر المستوى</option>
+        @for (l of levelOptions(); track l.id) {
+          <option [ngValue]="l.id">{{ l.name }}</option>
+        }
+      </select>
+      @if (errorOf('levelId'); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      } @else {
+        <span class="form-hint">الطالب يرى الكورسات اللي مستواها يطابق مستواه فقط.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="ci-short">وصف مختصر</label>
+      <textarea
+        id="ci-short"
+        class="form-input form-input--area"
+        rows="3"
+        maxlength="500"
+        [class.is-invalid]="errorOf('shortDescription')"
+        formControlName="shortDescription"
+        placeholder="نبذة موجزة تظهر على بطاقة الكورس في صفحة الاستكشاف"
+      ></textarea>
+      <div class="form-meta">
+        <span class="form-error" role="alert">{{ errorOf('shortDescription') }}</span>
+        <small class="form-hint">{{ shortLength() }} / 500</small>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="ci-desc">الوصف الكامل</label>
+      <textarea
+        id="ci-desc"
+        class="form-input form-input--area"
+        rows="7"
+        formControlName="description"
+        placeholder="تفاصيل المنهج والمتطلبات وأهداف الكورس"
+      ></textarea>
+    </div>
+
+    <footer class="actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving() || !form.dirty">
+        @if (saving()) {
+          <i class="pi pi-spinner pi-spin"></i>
+        } @else {
+          <i class="pi pi-check"></i>
+        }
+        <span>حفظ التعديلات</span>
+      </button>
+      <button
+        type="button"
+        class="btn btn--secondary"
+        (click)="discard()"
+        [disabled]="saving() || !form.dirty"
+      >
+        تجاهل التغييرات
+      </button>
+    </footer>
+  </form>
+</div>

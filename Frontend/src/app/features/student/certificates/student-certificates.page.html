@@ -1,0 +1,150 @@
+<section class="page">
+  <header class="head">
+    <h1>شهاداتي</h1>
+    <p>شهادات إتمام الكورسات اللي أنهيتها.</p>
+  </header>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل الشهادات</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    <div class="grid">
+      <div class="card skeleton-card"><span class="skeleton"></span></div>
+      <div class="card skeleton-card"><span class="skeleton"></span></div>
+    </div>
+  } @else if (all().length === 0) {
+    <div class="card state">
+      <span class="state__badge"><i class="pi pi-verified"></i></span>
+      <h2>لا توجد شهادات بعد</h2>
+      <p>الشهادة بتظهر بعد ما تنهي كورس بيمنح شهادة (كل الدروس والاختبارات المطلوبة).</p>
+      <a class="btn btn--primary" routerLink="/student/my-courses"
+        ><i class="pi pi-book"></i><span>كورساتي</span></a
+      >
+    </div>
+  } @else {
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__icon"><i class="pi pi-verified"></i></span>
+        <div>
+          <strong>{{ all().length }}</strong
+          ><span>إجمالي الشهادات</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--warning"><i class="pi pi-clock"></i></span>
+        <div>
+          <strong>{{ available().length }}</strong
+          ><span>جاهزة للاستلام</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--success"><i class="pi pi-check-circle"></i></span>
+        <div>
+          <strong>{{ claimed().length }}</strong
+          ><span>مستلمة</span>
+        </div>
+      </div>
+    </div>
+
+    @if (available().length) {
+      <section aria-labelledby="av-title">
+        <h2 id="av-title" class="sec"><i class="pi pi-clock"></i> شهادات متاحة للاستلام</h2>
+        <div class="grid">
+          @for (c of available(); track c.id) {
+            <article class="card cert cert--av">
+              <span class="cert__icon"><i class="pi pi-verified"></i></span>
+              <h3>{{ c.courseTitle }}</h3>
+              <p class="muted"><i class="pi pi-calendar"></i> أُتيحت في {{ date(c.issuedAt) }}</p>
+
+              @if (c.canClaim) {
+                <button
+                  type="button"
+                  class="btn btn--primary btn--block"
+                  (click)="claim(c)"
+                  [disabled]="claimingId() !== null"
+                >
+                  @if (claimingId() === c.id) {
+                    <i class="pi pi-spinner pi-spin"></i>
+                  } @else {
+                    <i class="pi pi-check-circle"></i>
+                  }
+                  <span>استلام الشهادة</span>
+                </button>
+              } @else if (c.needsReview) {
+                <div class="need">
+                  <i class="pi pi-star"></i
+                  ><span>قدّم تقييمك للكورس أولًا عشان تقدر تستلم الشهادة.</span>
+                </div>
+                <a
+                  class="btn btn--outline btn--block"
+                  [routerLink]="['/student/courses', c.courseId, 'review']"
+                  ><i class="pi pi-arrow-left"></i><span>الانتقال لتقييم الكورس</span></a
+                >
+              } @else {
+                <button type="button" class="btn btn--secondary btn--block" disabled>
+                  <i class="pi pi-lock"></i><span>الاستلام غير متاح حاليًا</span>
+                </button>
+              }
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    @if (claimed().length) {
+      <section aria-labelledby="cl-title">
+        <h2 id="cl-title" class="sec"><i class="pi pi-check-circle"></i> شهادات تم استلامها</h2>
+        <div class="grid">
+          @for (c of claimed(); track c.id) {
+            <article class="card cert cert--ok">
+              <header class="cert__top">
+                <span class="chip chip--success"><i class="pi pi-verified"></i> مستلمة</span>
+                <span class="no" dir="ltr">{{ c.certificateNumber }}</span>
+              </header>
+              <h3>{{ c.courseTitle }}</h3>
+              <dl class="dates">
+                <div>
+                  <dt>تاريخ الإتاحة</dt>
+                  <dd>{{ date(c.issuedAt) }}</dd>
+                </div>
+                <div>
+                  <dt>تاريخ الاستلام</dt>
+                  <dd>{{ date(c.claimedAt) }}</dd>
+                </div>
+              </dl>
+              <div class="cert__a">
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  (click)="download(c)"
+                  [disabled]="downloadingId() !== null"
+                >
+                  @if (downloadingId() === c.id) {
+                    <i class="pi pi-spinner pi-spin"></i>
+                  } @else {
+                    <i class="pi pi-download"></i>
+                  }
+                  <span>تحميل PDF</span>
+                </button>
+                <button type="button" class="btn btn--secondary" (click)="copyLink(c)">
+                  <i
+                    class="pi"
+                    [class.pi-link]="copiedId() !== c.id"
+                    [class.pi-check]="copiedId() === c.id"
+                  ></i>
+                  <span>{{ copiedId() === c.id ? 'تم النسخ' : 'نسخ رابط التحقق' }}</span>
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+  }
+</section>

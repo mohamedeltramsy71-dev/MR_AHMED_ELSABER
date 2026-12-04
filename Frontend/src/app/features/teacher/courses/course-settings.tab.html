@@ -1,0 +1,291 @@
+<div class="wrap">
+  <!-- كود الدخول -->
+  <article class="card">
+    <header class="card__head">
+      <span class="ico"><i class="pi pi-key"></i></span>
+      <div>
+        <h2>كود الدخول للكورس</h2>
+        <p>الكود اللي تسلّمه للطلاب عشان ينضموا للكورس.</p>
+      </div>
+    </header>
+
+    <div class="code-box">
+      <span class="code-box__value" dir="ltr">{{ code() || '—' }}</span>
+      <div class="code-box__actions">
+        <button type="button" class="btn btn--primary" (click)="copy()" [disabled]="!code()">
+          <i class="pi" [class.pi-copy]="!copied()" [class.pi-check]="copied()"></i>
+          <span>{{ copied() ? 'تم النسخ' : 'نسخ الكود' }}</span>
+        </button>
+        <button type="button" class="btn btn--outline" (click)="regenOpen.set(true)">
+          <i class="pi pi-sync"></i><span>تجديد الكود</span>
+        </button>
+      </div>
+    </div>
+
+    <ul class="notes">
+      <li>
+        <i class="pi pi-check-circle"></i> الطالب بيكتب الكود مرة واحدة فقط عند الانضمام، وبعدها
+        الكورس بيفتح له دائمًا من غير كود.
+      </li>
+      <li>
+        <i class="pi pi-info-circle"></i> تجديد الكود بيوقف القديم للطلاب الجدد، والطلاب المسجّلون
+        بالفعل مش بيتأثروا.
+      </li>
+    </ul>
+
+    <footer class="meta">
+      @if (updated()) {
+        <span><i class="pi pi-clock"></i> آخر تحديث للكود: {{ updated() }}</span>
+      }
+      @if (studentsCount() !== null) {
+        <span><i class="pi pi-users"></i> المسجّلون في الكورس: {{ studentsCount() }} طالب</span>
+      }
+    </footer>
+  </article>
+
+  <!-- الشهادات -->
+  <article class="card">
+    <header class="card__head">
+      <span class="ico"><i class="pi pi-verified"></i></span>
+      <div>
+        <h2>الشهادات وشروط الإتمام</h2>
+        <p>التغييرات هنا بتتحفظ فورًا.</p>
+      </div>
+    </header>
+
+    <label class="switch-row">
+      <input
+        type="checkbox"
+        class="switch"
+        role="switch"
+        [checked]="!!course().certificateEnabled"
+        [disabled]="busyKey() !== null"
+        (change)="toggle('certificateEnabled', $event)"
+      />
+      <span>
+        <strong>الكورس يمنح شهادة إتمام</strong>
+        <small>تُتاح الشهادة للطالب بعد إتمام الكورس، وتظهر له في صفحة شهاداته.</small>
+      </span>
+    </label>
+
+    <label class="switch-row">
+      <input
+        type="checkbox"
+        class="switch"
+        role="switch"
+        [checked]="!!course().reviewRequiredForCertificate"
+        [disabled]="busyKey() !== null"
+        (change)="toggle('reviewRequiredForCertificate', $event)"
+      />
+      <span>
+        <strong>اشتراط تقييم الكورس قبل استلام الشهادة</strong>
+        <small>لا يستلم الطالب الشهادة قبل ما يقدّم تقييمه للكورس.</small>
+        @if (!course().certificateEnabled) {
+          <small class="warn">الكورس لا يمنح شهادة حاليًا، فلن يكون لهذا الخيار تأثير.</small>
+        }
+      </span>
+    </label>
+
+    <div class="info-box">
+      <i class="pi pi-info-circle"></i>
+      <span>
+        يُعتبر الكورس منتهيًا لما الطالب يكمّل كل الدروس وينجح في كل الاختبارات اللي عليها علامة «مطلوب
+        للشهادة». بعدها بتتاح له الشهادة، ولما يستلمها بيوصلك إشعار.
+      </span>
+    </div>
+  </article>
+
+  <!-- النشر -->
+  <article class="card">
+    <header class="card__head">
+      <span class="ico"><i class="pi pi-globe"></i></span>
+      <div>
+        <h2>حالة النشر</h2>
+        <p>التحكم في ظهور الكورس للطلاب.</p>
+      </div>
+    </header>
+
+    @if (course().isPublished) {
+      <div class="state state--on">
+        <i class="pi pi-check-circle"></i>
+        <div>
+          <strong>الكورس منشور</strong>
+          <span>بيظهر للطلاب من نفس المستوى، ويقدروا ينضموا له بالكود.</span>
+        </div>
+        <button
+          type="button"
+          class="btn btn--outline"
+          (click)="unpublishClick.emit()"
+          [disabled]="publishBusy()"
+        >
+          <i class="pi pi-eye-slash"></i><span>إلغاء النشر</span>
+        </button>
+      </div>
+      <p class="muted">
+        الكورس غير المنشور لا يظهر للطلاب ولا يمكن الانضمام إليه، وتقدر تنشره تاني في أي وقت.
+      </p>
+    } @else {
+      <div class="state">
+        <i class="pi pi-eye-slash"></i>
+        <div>
+          <strong>الكورس مسودة</strong>
+          <span>لا يظهر للطلاب لحد ما تنشره.</span>
+        </div>
+        <button
+          type="button"
+          class="btn btn--primary"
+          (click)="publishClick.emit()"
+          [disabled]="publishBusy() || lessons() === 0"
+        >
+          @if (publishBusy()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          } @else {
+            <i class="pi pi-send"></i>
+          }
+          <span>نشر الكورس</span>
+        </button>
+      </div>
+      @if (lessons() === 0) {
+        <p class="warn-box">
+          <i class="pi pi-exclamation-triangle"></i>
+          <span
+            >لازم الكورس يحتوي على درس واحد على الأقل قبل النشر.
+            <a [routerLink]="[]" [queryParams]="{ tab: 'curriculum' }" queryParamsHandling="merge"
+              >إضافة دروس</a
+            >
+          </span>
+        </p>
+      }
+    }
+  </article>
+
+  <!-- منطقة الخطر -->
+  <article class="card card--danger">
+    <header class="card__head">
+      <span class="ico ico--danger"><i class="pi pi-exclamation-triangle"></i></span>
+      <div>
+        <h2>منطقة الخطر</h2>
+        <p>إجراءات حساسة، راجعها كويس قبل ما تنفّذها.</p>
+      </div>
+    </header>
+
+    <div class="danger-row">
+      <div>
+        <strong>حذف الكورس</strong>
+        <span>الكورس مش هيظهر لك ولا للطلاب بعد الحذف، ومفيش طريقة لاسترجاعه من الواجهة.</span>
+      </div>
+      <button type="button" class="btn btn--danger" (click)="openDelete()">
+        <i class="pi pi-trash"></i><span>حذف الكورس</span>
+      </button>
+    </div>
+  </article>
+</div>
+
+<!-- تأكيد تجديد الكود -->
+<p-dialog
+  header="تجديد كود الدخول"
+  [visible]="regenOpen()"
+  (visibleChange)="regenOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!regenBusy()"
+  [closeOnEscape]="!regenBusy()"
+  [dismissableMask]="!regenBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-sync"></i></span>
+    <h3>هل تريد تجديد كود الدخول؟</h3>
+    <p>
+      الكود الحالي <strong dir="ltr">{{ code() }}</strong> هيتوقف للطلاب الجدد، وهتحتاج تسلّمهم الكود
+      الجديد. الطلاب المسجّلون بالفعل مش هيتأثروا.
+    </p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="regenOpen.set(false)"
+      [disabled]="regenBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--primary"
+      (click)="confirmRegenerate()"
+      [disabled]="regenBusy()"
+    >
+      @if (regenBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، جدّد الكود</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد الحذف -->
+<p-dialog
+  header="حذف الكورس"
+  [visible]="delOpen()"
+  (visibleChange)="delOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!delBusy()"
+  [closeOnEscape]="!delBusy()"
+  [dismissableMask]="!delBusy()"
+  [style]="{ width: '500px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف «{{ course().title }}»؟</h3>
+    <p>
+      هيختفي الكورس من لوحتك ومن الطلاب.
+      @if ((studentsCount() ?? 0) > 0) {
+        <br /><strong>مسجّل فيه {{ studentsCount() }} طالب.</strong>
+      }
+    </p>
+  </div>
+
+  <div class="form-field confirm__field">
+    <label for="del-confirm">للتأكيد اكتب اسم الكورس:</label>
+    <input
+      id="del-confirm"
+      class="form-input"
+      [value]="delText()"
+      (input)="delText.set($any($event.target).value)"
+      (keydown.enter)="confirmDelete()"
+      autocomplete="off"
+      [placeholder]="course().title ?? ''"
+    />
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="delOpen.set(false)"
+      [disabled]="delBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDelete()"
+      [disabled]="!delMatches() || delBusy()"
+    >
+      @if (delBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>تأكيد الحذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

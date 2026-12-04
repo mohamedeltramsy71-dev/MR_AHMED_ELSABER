@@ -1,0 +1,457 @@
+@use '../../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 1280px;
+  margin-inline: auto;
+
+  @include up($bp-lg) {
+    gap: var(--space-5);
+  }
+}
+
+// ===== الرأس =====
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  @include up($bp-md) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--primary-900);
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    @include up($bp-lg) {
+      font-size: var(--fs-3xl);
+    }
+  }
+  p {
+    margin: var(--space-1) 0 0;
+    color: var(--text-muted);
+  }
+}
+
+.head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.show-off {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  color: var(--gray-600);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+// ===== الكروت =====
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+
+  @include up($bp-md) {
+    padding: var(--space-5);
+  }
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--primary-900);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+
+  .pi {
+    color: var(--primary-600);
+    font-size: 1rem;
+  }
+}
+
+// ===== الملخص =====
+.stats {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+
+  strong {
+    display: block;
+    color: var(--text-main);
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  span:not(.stat__icon) {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+  }
+}
+
+.stat__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: 1.15rem;
+
+  &--navy {
+    color: var(--primary-900);
+  }
+  &--success {
+    background: var(--success-100);
+    color: var(--success-700);
+  }
+}
+
+// ===== توزيع الطلاب =====
+.dist__bar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--gray-100);
+}
+
+.dist__seg {
+  height: 100%;
+  min-width: 4px;
+}
+
+.dist__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  strong {
+    color: var(--primary-700);
+  }
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+// ===== شبكة المستويات =====
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include up($bp-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.level {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    border-color: var(--primary-200);
+    box-shadow: var(--shadow-md);
+  }
+  &--off {
+    background: var(--gray-50);
+    .level__name {
+      color: var(--gray-500);
+    }
+  }
+}
+
+.level__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.chip {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--gray-200);
+  color: var(--gray-600);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+  &--on {
+    background: var(--success-50);
+    color: var(--success-700);
+  }
+}
+
+.level__name {
+  margin: 0;
+  color: var(--primary-900);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+
+.level__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--gray-100);
+    color: var(--gray-600);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+}
+
+.level__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-color);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--gray-600);
+  cursor: pointer;
+}
+
+.level__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.btn--delete {
+  width: 40px;
+  padding: 0;
+  background: var(--error-50);
+  color: var(--error-700);
+
+  &:hover:not(:disabled) {
+    background: var(--error-100);
+  }
+  &:disabled {
+    background: var(--gray-100);
+    color: var(--gray-400);
+  }
+}
+
+.level__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+// ===== داخل النوافذ =====
+.alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--error-200);
+  border-radius: var(--radius-md);
+  background: var(--error-50);
+  color: var(--error-700);
+  font-size: var(--fs-sm);
+}
+
+.switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--gray-50);
+  cursor: pointer;
+
+  strong {
+    display: block;
+  }
+  small {
+    color: var(--text-muted);
+  }
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+
+  h3 {
+    margin: 0;
+    color: var(--text-main);
+  }
+  p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+}
+
+.confirm__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--error-50);
+  color: var(--error-600);
+  font-size: 1.5rem;
+}
+
+// ===== حالات فاضية / خطأ / تحميل =====
+.state {
+  align-items: center;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    color: var(--primary-900);
+  }
+  p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+}
+
+.state__icon {
+  font-size: 2.25rem;
+  color: var(--warning-500);
+  &--muted {
+    color: var(--primary-300);
+  }
+}
+
+.skeleton-card {
+  min-height: 180px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.skeleton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

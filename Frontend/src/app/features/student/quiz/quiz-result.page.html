@@ -1,0 +1,241 @@
+<section class="page">
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-clock]="err.kind === 'notSubmitted'"
+        [class.pi-file-edit]="err.kind === 'notfound'"
+        [class.pi-exclamation-triangle]="err.kind === 'other'"
+      ></i>
+      <h2>
+        @switch (err.kind) {
+          @case ('notSubmitted') {
+            المحاولة لسه ما اتسلّمتش
+          }
+          @case ('notfound') {
+            النتيجة غير موجودة
+          }
+          @default {
+            تعذّر تحميل النتيجة
+          }
+        }
+      </h2>
+      @if (err.kind === 'other') {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.kind === 'other') {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      } @else {
+        <a class="btn btn--primary" routerLink="/student/my-courses"><span>كورساتي</span></a>
+      }
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (result(); as r) {
+    @if (quiz(); as qz) {
+      <a class="back" [routerLink]="['/student/learn', qz.courseId]"
+        ><i class="pi pi-arrow-right"></i> الرجوع لمشغّل الكورس</a
+      >
+    }
+
+    <header class="card hero" [class.is-pass]="r.isPassed" [class.is-fail]="!r.isPassed">
+      <div class="ring" [style.--p]="pct()">
+        <div class="ring__in">
+          <strong>{{ r.percent ?? 0 | number: '1.0-1' }}%</strong><small>النتيجة</small>
+        </div>
+      </div>
+
+      <div class="hero__t">
+        <span class="badge" [class.badge--pass]="r.isPassed" [class.badge--fail]="!r.isPassed">
+          <i
+            class="pi"
+            [class.pi-check-circle]="r.isPassed"
+            [class.pi-times-circle]="!r.isPassed"
+          ></i>
+          {{ r.isPassed ? 'ناجح' : 'راسب' }}
+        </span>
+        <h1>{{ r.quizTitle }}</h1>
+        <p>
+          @if (r.isPassed) {
+            مبروك، تخطيت نسبة النجاح المطلوبة ({{ r.passingPercent }}%).
+          } @else {
+            لم تصل لنسبة النجاح المطلوبة ({{ r.passingPercent }}%).
+          }
+        </p>
+      </div>
+    </header>
+
+    <div class="facts">
+      <div class="fact">
+        <i class="pi pi-star"></i
+        ><strong
+          >{{ r.score ?? 0 | number: '1.0-2' }} / {{ r.totalPoints | number: '1.0-2' }}</strong
+        ><span>الدرجة</span>
+      </div>
+      <div class="fact">
+        <i class="pi pi-percentage"></i><strong>{{ r.passingPercent }}%</strong
+        ><span>نسبة النجاح</span>
+      </div>
+      <div class="fact">
+        <i class="pi pi-replay"></i><strong>{{ r.attemptNumber }}</strong
+        ><span>رقم المحاولة</span>
+      </div>
+      <div class="fact">
+        <i class="pi pi-calendar"></i><strong>{{ date(r.submittedAt) }}</strong
+        ><span>وقت التسليم</span>
+      </div>
+    </div>
+
+    @if (r.courseCompleted) {
+      <article class="card finish">
+        <span class="finish__icon"><i class="pi pi-verified"></i></span>
+        <div>
+          <h3>أنهيت الكورس 🎉</h3>
+          <p>
+            أتممت كل المطلوب.
+            @if (r.certificateAvailable) {
+              شهادتك جاهزة للاستلام.
+            }
+          </p>
+        </div>
+        <div class="finish__a">
+          <a class="btn btn--primary btn--sm" routerLink="/student/certificates"
+            ><i class="pi pi-verified"></i><span>الشهادات</span></a
+          >
+          @if (quiz(); as qz) {
+            <a
+              class="btn btn--outline btn--sm"
+              [routerLink]="['/student/courses', qz.courseId, 'review']"
+              ><i class="pi pi-star"></i><span>قيّم الكورس</span></a
+            >
+          }
+        </div>
+      </article>
+    }
+
+    <div class="actions">
+      @if (quiz(); as qz) {
+        @if (canRetry()) {
+          <a class="btn btn--primary" [routerLink]="['/student/quizzes', qz.id]"
+            ><i class="pi pi-replay"></i><span>إعادة المحاولة</span></a
+          >
+        }
+        <a class="btn btn--secondary" [routerLink]="['/student/learn', qz.courseId]"
+          ><i class="pi pi-arrow-right"></i><span>الرجوع للكورس</span></a
+        >
+        @if (qz.attemptsLeft != null) {
+          <span class="muted">المحاولات المتبقية: {{ qz.attemptsLeft }}</span>
+        }
+      }
+    </div>
+
+    <!-- المراجعة -->
+    <section aria-labelledby="rv-title">
+      <div class="rv__head">
+        <h2 id="rv-title"><i class="pi pi-list-check"></i> مراجعة الإجابات</h2>
+        @if (review()) {
+          <div class="tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              [class.is-active]="filter() === 'all'"
+              [attr.aria-selected]="filter() === 'all'"
+              (click)="filter.set('all')"
+            >
+              الكل ({{ review()!.length }})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              [class.is-active]="filter() === 'correct'"
+              [attr.aria-selected]="filter() === 'correct'"
+              (click)="filter.set('correct')"
+            >
+              الصحيحة ({{ correct() }})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              [class.is-active]="filter() === 'wrong'"
+              [attr.aria-selected]="filter() === 'wrong'"
+              (click)="filter.set('wrong')"
+            >
+              الخاطئة ({{ wrong() }})
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (!review()) {
+        <div class="card quiet">
+          <i class="pi pi-eye-slash"></i
+          ><span>المدرس مش مفعّل عرض الإجابات الصحيحة لهذا الاختبار.</span>
+        </div>
+      } @else if (shown().length === 0) {
+        <div class="card quiet">
+          <i class="pi pi-check-circle"></i><span>لا توجد أسئلة في هذا التصنيف.</span>
+        </div>
+      } @else {
+        <div class="rv">
+          @for (it of shown(); track it.q.questionId) {
+            <article
+              class="card rq"
+              [class.is-ok]="it.q.isCorrect"
+              [class.is-bad]="!it.q.isCorrect"
+            >
+              <header class="rq__head">
+                <span class="chip">سؤال {{ it.n }}</span>
+                <span class="chip chip--sky"
+                  >{{ it.q.earnedPoints ?? 0 | number: '1.0-2' }} /
+                  {{ it.q.points | number: '1.0-2' }} درجة</span
+                >
+                <span class="res" [class.res--ok]="it.q.isCorrect"
+                  ><i
+                    class="pi"
+                    [class.pi-check-circle]="it.q.isCorrect"
+                    [class.pi-times-circle]="!it.q.isCorrect"
+                  ></i>
+                  {{ it.q.isCorrect ? 'إجابة صحيحة' : 'إجابة خاطئة' }}</span
+                >
+              </header>
+
+              <p class="rq__text" dir="auto">{{ it.q.text }}</p>
+
+              <ul class="ropts">
+                @for (o of it.q.options ?? []; track o.id) {
+                  <li
+                    [class.is-correct]="o.isCorrect"
+                    [class.is-wrong]="o.wasSelected && !o.isCorrect"
+                  >
+                    <i
+                      class="pi"
+                      [class.pi-check-circle]="o.isCorrect"
+                      [class.pi-times-circle]="o.wasSelected && !o.isCorrect"
+                      [class.pi-circle]="!o.isCorrect && !o.wasSelected"
+                    ></i>
+                    <span dir="auto">{{ o.text }}</span>
+                    @if (o.wasSelected) {
+                      <small class="tag">إجابتك</small>
+                    }
+                    @if (o.isCorrect) {
+                      <small class="tag tag--ok">الإجابة الصحيحة</small>
+                    }
+                  </li>
+                }
+              </ul>
+
+              @if (it.q.explanation) {
+                <div class="expl">
+                  <i class="pi pi-lightbulb"></i
+                  ><span><strong>الشرح:</strong> {{ it.q.explanation }}</span>
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</section>

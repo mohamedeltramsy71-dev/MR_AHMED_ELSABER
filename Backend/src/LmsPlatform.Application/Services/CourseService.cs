@@ -174,11 +174,21 @@ public class CourseService : ICourseService
 
         dto.AccessCode = CourseCode.Format(dto.AccessCode);
 
-        // مسار ملف PDF الخاص لا يُكشف؛ نعرض رابط الـ Endpoint بدله
-        foreach (var lesson in dto.Sections.SelectMany(s => s.Lessons)
-                     .Where(l => l.LessonType == LessonType.Pdf && l.ContentUrl != null))
-            lesson.ContentUrl = $"/api/lessons/{lesson.Id}/file";
-
+        // مسار ملف PDF الخاص لا يُكشف؛ نعرض رابط الـ Endpoint بدله، وبيانات تضمين الفيديو تُحسب هنا
+        foreach (var lesson in dto.Sections.SelectMany(s => s.Lessons))
+        {
+            if (lesson.LessonType == LessonType.Pdf && lesson.ContentUrl != null)
+            {
+                lesson.ContentUrl = $"/api/lessons/{lesson.Id}/file";
+            }
+            else if (lesson.LessonType == LessonType.Video)
+            {
+                var video = VideoUrl.TryParse(lesson.ContentUrl);
+                lesson.VideoProvider = video?.ProviderName;
+                lesson.VideoId = video?.VideoId;
+                lesson.EmbedUrl = video?.EmbedUrl;
+            }
+        }
         return dto;
     }
 

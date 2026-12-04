@@ -1,0 +1,135 @@
+<section class="page">
+  <a class="back" routerLink="/teacher/courses"
+    ><i class="pi pi-arrow-right"></i> رجوع إلى الكورسات</a
+  >
+
+  <header class="head">
+    <h1>إضافة كورس جديد</h1>
+    <p>أنشئ الكورس وحدد مستواه، وبعدها أضف الأقسام والدروس وانشره للطلاب.</p>
+  </header>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل المستويات</h2>
+      <button type="button" class="btn btn--outline" (click)="loadLevels()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (levels().length === 0) {
+    <div class="card state">
+      <i class="pi pi-sitemap state__icon state__icon--muted"></i>
+      <h2>لا توجد مستويات نشطة</h2>
+      <p>الكورس لازم يتبع مستوى، فأضف مستوى واحدًا على الأقل أولًا.</p>
+      <a class="btn btn--primary" routerLink="/teacher/levels"
+        ><i class="pi pi-plus"></i><span>إدارة المستويات</span></a
+      >
+    </div>
+  } @else {
+    <form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      @if (formError()) {
+        <div class="alert" role="alert">
+          <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+        </div>
+      }
+
+      <div class="form-field">
+        <label for="title">عنوان الكورس <b class="req">*</b></label>
+        <input
+          id="title"
+          class="form-input"
+          [class.is-invalid]="errorOf('title')"
+          formControlName="title"
+          maxlength="200"
+          autocomplete="off"
+          placeholder="مثال: أساسيات بايثون وتحليل البيانات"
+        />
+        @if (errorOf('title'); as msg) {
+          <span class="form-error" role="alert">{{ msg }}</span>
+        } @else {
+          <span class="form-hint">اختر عنوانًا واضحًا يعبّر عن محتوى الكورس.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="levelId">المستوى الدراسي <b class="req">*</b></label>
+        <select
+          id="levelId"
+          class="form-input"
+          [class.is-invalid]="errorOf('levelId')"
+          formControlName="levelId"
+        >
+          <option [ngValue]="null" disabled>اختر المستوى المناسب للطلاب</option>
+          @for (l of levels(); track l.id) {
+            <option [ngValue]="l.id">{{ l.name }}</option>
+          }
+        </select>
+        @if (errorOf('levelId'); as msg) {
+          <span class="form-error" role="alert">{{ msg }}</span>
+        } @else {
+          <span class="form-hint">الطالب يرى الكورسات اللي مستواها يطابق مستواه فقط.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="shortDescription">وصف مختصر</label>
+        <textarea
+          id="shortDescription"
+          class="form-input form-input--area"
+          rows="3"
+          maxlength="500"
+          [class.is-invalid]="errorOf('shortDescription')"
+          formControlName="shortDescription"
+          placeholder="نبذة موجزة تظهر على بطاقة الكورس في صفحة الاستكشاف"
+        ></textarea>
+        <div class="form-meta">
+          <span class="form-error" role="alert">{{ errorOf('shortDescription') }}</span>
+          <small class="form-hint">{{ shortLength() }} / 500</small>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="description">الوصف الكامل</label>
+        <textarea
+          id="description"
+          class="form-input form-input--area"
+          rows="6"
+          formControlName="description"
+          placeholder="تفاصيل المنهج، المتطلبات، وأهداف الكورس. تظهر للطالب عند فتح صفحة الكورس"
+        ></textarea>
+      </div>
+
+      <label class="switch-row">
+        <input type="checkbox" class="switch" role="switch" formControlName="certificateEnabled" />
+        <span>
+          <strong>الكورس يمنح شهادة إتمام</strong>
+          <small>تُتاح الشهادة للطالب بعد إكمال كل الدروس والنجاح في الاختبارات المطلوبة.</small>
+        </span>
+      </label>
+
+      <div class="hint-box">
+        <i class="pi pi-lightbulb"></i>
+        <span
+          >بعد الإنشاء تضيف الأقسام والدروس وتنشر الكورس. الكورس بيفضل مسودة لحد ما تنشره، وبيتولّد
+          له كود دخول تلقائيًا.</span
+        >
+      </div>
+
+      <footer class="actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving()">
+          @if (saving()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          } @else {
+            <i class="pi pi-plus-circle"></i>
+          }
+          <span>إنشاء الكورس</span>
+        </button>
+        <a class="btn btn--secondary" routerLink="/teacher/courses" [class.is-disabled]="saving()"
+          >إلغاء</a
+        >
+      </footer>
+    </form>
+  }
+</section>

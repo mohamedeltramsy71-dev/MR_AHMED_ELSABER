@@ -1,0 +1,158 @@
+<section class="page">
+  <header class="head">
+    <div>
+      <h1>أهلاً بك{{ name() ? ' يا ' + name() : '' }} 👋</h1>
+      <p>كمّل رحلتك التعليمية من حيث توقفت.</p>
+    </div>
+    <div class="head__actions">
+      <button type="button" class="btn btn--outline" (click)="joinOpen.set(true)">
+        <i class="pi pi-key"></i><span>انضم بكود كورس</span>
+      </button>
+      <a class="btn btn--primary" routerLink="/student/explore"
+        ><i class="pi pi-compass"></i><span>استكشاف الكورسات</span></a
+      >
+    </div>
+  </header>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل الصفحة</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+    <div class="tasks">
+      <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+      <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+    </div>
+  } @else {
+    @if (last(); as c) {
+      <article class="card cont">
+        <div class="cont__body">
+          <span class="chip">{{ lastDone() ? 'كورس مكتمل' : 'تابع من حيث توقفت' }}</span>
+          <h2>{{ c.title }}</h2>
+
+          <div class="prog">
+            <div class="prog__top">
+              <span>التقدّم في الكورس</span
+              ><strong>{{ c.progressPercent ?? 0 | number: '1.0-0' }}%</strong>
+            </div>
+            <div
+              class="bar"
+              role="progressbar"
+              [attr.aria-valuenow]="c.progressPercent"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span [style.width.%]="c.progressPercent ?? 0" [class.is-done]="lastDone()"></span>
+            </div>
+          </div>
+
+          <div class="cont__actions">
+            <a class="btn btn--primary" [routerLink]="['/student/learn', c.courseId]">
+              <span>{{ lastDone() ? 'مراجعة الكورس' : 'استكمال التعلّم' }}</span><i
+                class="pi pi-arrow-left"
+              ></i>
+            </a>
+            <a class="btn btn--secondary" routerLink="/student/my-courses"
+              ><i class="pi pi-book"></i><span>كل كورساتي</span></a
+            >
+          </div>
+        </div>
+
+        <div class="cont__cover">
+          @if (c.thumbnailUrl && !coverBroken()) {
+            <img [src]="c.thumbnailUrl" alt="" (error)="coverBroken.set(true)" />
+          } @else {
+            <div class="cover__ph"><i class="pi pi-book"></i></div>
+          }
+        </div>
+      </article>
+    } @else {
+      <div class="card empty">
+        <span class="empty__icon"><i class="pi pi-compass"></i></span>
+        <h2>ابدأ رحلتك التعليمية</h2>
+        <p>لسه مسجّلتش في أي كورس. استكشف كورسات مستواك، أو انضم بكود لو المدرس بعتلك كود.</p>
+        <div class="empty__actions">
+          <a class="btn btn--primary" routerLink="/student/explore"
+            ><i class="pi pi-compass"></i><span>استكشاف الكورسات</span></a
+          >
+          <button type="button" class="btn btn--outline" (click)="joinOpen.set(true)">
+            <i class="pi pi-key"></i><span>انضم بكود الكورس</span>
+          </button>
+        </div>
+      </div>
+    }
+
+    <section aria-labelledby="tasks-title">
+      <h2 id="tasks-title" class="sec"><i class="pi pi-bell"></i> التنبيهات والإجراءات السريعة</h2>
+
+      @if (tasks().length) {
+        <div class="tasks">
+          @for (t of tasks(); track t.key) {
+            <article class="card task">
+              <span [class]="'task__icon tone-' + t.tone"
+                ><i class="pi" [class]="'pi-' + t.icon"></i
+              ></span>
+              <div class="task__body">
+                <h3>{{ t.title }}</h3>
+                <p>{{ t.text }}</p>
+              </div>
+              <a class="btn btn--secondary btn--sm" [routerLink]="t.link"
+                ><span>{{ t.cta }}</span></a
+              >
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="card quiet">
+          <i class="pi pi-check-circle"></i><span>مفيش تنبيهات جديدة دلوقتي، كل حاجة تمام.</span>
+        </div>
+      }
+    </section>
+
+    @if (suggested().length) {
+      <section aria-labelledby="sug-title">
+        <div class="sec-head">
+          <h2 id="sug-title" class="sec"><i class="pi pi-compass"></i> كورسات متاحة لك</h2>
+          <a class="more" routerLink="/student/explore"
+            >استعراض كل الكورسات <i class="pi pi-arrow-left"></i
+          ></a>
+        </div>
+
+        <div class="sgrid">
+          @for (c of suggested(); track c.id) {
+            <article class="card scard">
+              <div class="scard__cover">
+                @if (c.thumbnailUrl && !brokenIds().has(c.id!)) {
+                  <img [src]="c.thumbnailUrl" alt="" loading="lazy" (error)="markBroken(c.id!)" />
+                } @else {
+                  <div class="cover__ph"><i class="pi pi-book"></i></div>
+                }
+              </div>
+              <div class="scard__body">
+                <span class="chip">{{ c.levelName ?? '—' }}</span>
+                <h3>{{ c.title }}</h3>
+                <small class="muted"
+                  ><i class="pi pi-play-circle"></i> {{ c.lessonsCount ?? 0 }} درس ·
+                  {{ c.quizzesCount ?? 0 }} اختبار</small
+                >
+              </div>
+              <a class="btn btn--secondary btn--sm" [routerLink]="['/student/courses', c.id]"
+                ><span>تفاصيل الكورس</span></a
+              >
+            </article>
+          }
+        </div>
+      </section>
+    }
+  }
+</section>
+
+@if (joinOpen()) {
+  <app-join-code-dialog (closed)="joinOpen.set(false)" (joined)="onJoined($event)" />
+}

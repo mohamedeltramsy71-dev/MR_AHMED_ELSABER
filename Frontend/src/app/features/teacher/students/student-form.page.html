@@ -1,0 +1,303 @@
+<section class="page">
+  <a class="back" routerLink="/teacher/students"
+    ><i class="pi pi-arrow-right"></i> رجوع إلى الطلاب</a
+  >
+
+  <header class="head">
+    <h1>{{ isEdit ? 'تعديل بيانات الطالب' : 'إضافة طالب جديد' }}</h1>
+    <p>
+      {{ isEdit ? 'عدّل الاسم أو البريد أو الهاتف.' : 'أنشئ حسابًا لطالب جديد وسلّمه بيانات الدخول.' }}
+    </p>
+  </header>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>{{ failed() }}</h2>
+      <button type="button" class="btn btn--outline" (click)="retry()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (!isEdit && activeLevels().length === 0) {
+    <div class="card state">
+      <i class="pi pi-sitemap state__icon state__icon--muted"></i>
+      <h2>لا توجد مستويات نشطة</h2>
+      <p>لازم تضيف مستوى واحد على الأقل قبل ما تضيف طالب.</p>
+      <a class="btn btn--primary" routerLink="/teacher/levels"
+        ><i class="pi pi-plus"></i><span>إدارة المستويات</span></a
+      >
+    </div>
+  } @else {
+    <form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      @if (formError()) {
+        <div class="alert" role="alert">
+          <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+        </div>
+      }
+
+      <div class="grid">
+        <!-- الاسم -->
+        <div class="form-field">
+          <label for="fullName">الاسم الكامل <b class="req">*</b></label>
+          <input
+            id="fullName"
+            class="form-input"
+            [class.is-invalid]="errorOf('fullName')"
+            formControlName="fullName"
+            maxlength="150"
+            autocomplete="off"
+            placeholder="مثال: أحمد علي"
+          />
+          @if (errorOf('fullName'); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          }
+        </div>
+
+        <!-- اسم المستخدم -->
+        <div class="form-field">
+          <label for="userName">اسم المستخدم <b class="req">*</b></label>
+          <input
+            id="userName"
+            class="form-input"
+            [class.is-invalid]="errorOf('userName')"
+            formControlName="userName"
+            maxlength="50"
+            dir="ltr"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="ahmed.ali"
+          />
+          @if (errorOf('userName'); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          } @else if (!isEdit) {
+            <span class="form-hint"
+              >حروف إنجليزية وأرقام و ( . _ - ) فقط، ويُحفظ بحروف صغيرة، ولا يمكن تغييره لاحقًا.</span
+            >
+          } @else {
+            <span class="form-hint">اسم المستخدم لا يمكن تغييره.</span>
+          }
+        </div>
+
+        <!-- البريد -->
+        <div class="form-field form-field--wide">
+          <label for="email">البريد الإلكتروني <b class="req">*</b></label>
+          <input
+            id="email"
+            class="form-input"
+            type="email"
+            [class.is-invalid]="errorOf('email')"
+            formControlName="email"
+            maxlength="256"
+            dir="ltr"
+            autocomplete="off"
+            inputmode="email"
+            placeholder="name@example.com"
+          />
+          @if (errorOf('email'); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          }
+          @if (emailSuggestion(); as fixed) {
+            <div class="suggest">
+              <span
+                >هل تقصد <strong dir="ltr">{{ fixed }}</strong>؟</span
+              >
+              <button type="button" class="btn btn--outline btn--sm" (click)="fixEmail()">
+                <i class="pi pi-check"></i><span>تصحيح</span>
+              </button>
+            </div>
+          } @else if (!errorOf('email')) {
+            <span class="form-hint"
+              >تصل عليه إشعارات الطالب، وممكن يشترك طلاب في نفس البريد (ولي الأمر).</span
+            >
+          }
+        </div>
+
+        <!-- الهاتف -->
+        <div class="form-field">
+          <label for="phone">رقم الهاتف <small>(اختياري)</small></label>
+          <input
+            id="phone"
+            class="form-input"
+            type="tel"
+            [class.is-invalid]="errorOf('phone')"
+            formControlName="phone"
+            maxlength="20"
+            dir="ltr"
+            autocomplete="off"
+            inputmode="tel"
+            placeholder="01012345678"
+          />
+          @if (errorOf('phone'); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          }
+        </div>
+
+        <!-- المستوى -->
+        <div class="form-field">
+          <label for="levelId">المستوى الدراسي <b class="req">*</b></label>
+          @if (isEdit) {
+            <div class="readonly">
+              <span class="chip">{{ levelName() }}</span>
+            </div>
+            <span class="form-hint">لتغيير المستوى استخدم "تغيير المستوى" من قائمة الطلاب.</span>
+          } @else {
+            <select
+              id="levelId"
+              class="form-input"
+              [class.is-invalid]="errorOf('levelId')"
+              formControlName="levelId"
+            >
+              <option [ngValue]="null" disabled>اختر المستوى</option>
+              @for (l of activeLevels(); track l.id) {
+                <option [ngValue]="l.id">{{ l.name }}</option>
+              }
+            </select>
+            @if (errorOf('levelId'); as msg) {
+              <span class="form-error" role="alert">{{ msg }}</span>
+            }
+          }
+        </div>
+      </div>
+
+      @if (!isEdit) {
+        <!-- كلمة المرور -->
+        <div class="pwd-box">
+          <div class="pwd-box__head">
+            <label for="password">كلمة المرور المؤقتة <b class="req">*</b></label>
+            <button type="button" class="btn btn--outline btn--sm" (click)="generate()">
+              <i class="pi pi-bolt"></i><span>توليد كلمة مرور</span>
+            </button>
+          </div>
+          <p class="form-hint">سيُطلب من الطالب تغييرها إجباريًا عند أول دخول.</p>
+
+          <div class="pwd">
+            <input
+              id="password"
+              class="form-input"
+              [class.is-invalid]="errorOf('password')"
+              [type]="pwdVisible() ? 'text' : 'password'"
+              formControlName="password"
+              dir="ltr"
+              autocomplete="new-password"
+              maxlength="64"
+            />
+            <button
+              type="button"
+              class="pwd__btn"
+              (click)="pwdVisible.update((v) => !v)"
+              [attr.aria-label]="pwdVisible() ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"
+            >
+              <i class="pi" [class.pi-eye]="!pwdVisible()" [class.pi-eye-slash]="pwdVisible()"></i>
+            </button>
+            <button
+              type="button"
+              class="pwd__btn"
+              (click)="copyPassword()"
+              aria-label="نسخ كلمة المرور"
+              [disabled]="!form.controls.password.value"
+            >
+              <i class="pi pi-copy"></i>
+            </button>
+          </div>
+          @if (errorOf('password'); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          }
+
+          <ul class="rules">
+            @for (r of pwdRules(); track r.label) {
+              <li [class.is-ok]="r.state === 'ok'" [class.is-bad]="r.state === 'bad'">
+                <i
+                  class="pi"
+                  [class.pi-check-circle]="r.state === 'ok'"
+                  [class.pi-times-circle]="r.state === 'bad'"
+                  [class.pi-circle]="r.state === 'idle'"
+                ></i>
+                <span>{{ r.label }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <label class="switch-row">
+          <input type="checkbox" class="switch" role="switch" formControlName="sendWelcomeEmail" />
+          <span>
+            <strong>إرسال رسالة ترحيب بالبريد الإلكتروني</strong>
+            <small>الرسالة لا تحتوي على كلمة المرور، سلّمها للطالب بنفسك.</small>
+          </span>
+        </label>
+      }
+
+      <footer class="actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving()">
+          @if (saving()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          } @else {
+            <i class="pi" [class.pi-check]="isEdit" [class.pi-user-plus]="!isEdit"></i>
+          }
+          <span>{{ isEdit ? 'حفظ التعديلات' : 'حفظ وإنشاء الحساب' }}</span>
+        </button>
+        <a class="btn btn--secondary" routerLink="/teacher/students" [class.is-disabled]="saving()"
+          >إلغاء</a
+        >
+      </footer>
+    </form>
+  }
+</section>
+
+<!-- تم إنشاء الحساب -->
+<p-dialog
+  header="تم إنشاء الحساب"
+  [visible]="!!created()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="false"
+  [closeOnEscape]="false"
+  [dismissableMask]="false"
+  [style]="{ width: '480px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  @if (created(); as c) {
+    <div class="done">
+      <span class="done__icon"><i class="pi pi-check"></i></span>
+      <h3>{{ c.fullName }}</h3>
+      <span class="chip">{{ c.levelName }}</span>
+
+      <dl class="creds">
+        <div>
+          <dt>اسم المستخدم</dt>
+          <dd dir="ltr">{{ c.userName }}</dd>
+        </div>
+        <div>
+          <dt>كلمة المرور المؤقتة</dt>
+          <dd dir="ltr">{{ c.password }}</dd>
+        </div>
+      </dl>
+
+      <button type="button" class="btn btn--outline" (click)="copyCredentials()">
+        <i class="pi pi-copy"></i><span>نسخ بيانات الدخول</span>
+      </button>
+
+      <p class="done__note">
+        <i class="pi pi-info-circle"></i>
+        كلمة المرور بتظهر هنا مرة واحدة فقط، انسخها وسلّمها للطالب قبل ما تقفل.
+      </p>
+      @if (c.welcomeQueued) {
+        <p class="done__note done__note--ok">
+          <i class="pi pi-envelope"></i> تم تجهيز رسالة الترحيب للإرسال إلى بريد الطالب.
+        </p>
+      }
+    </div>
+  }
+
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="addAnother()">إضافة طالب آخر</button>
+    <button type="button" class="btn btn--primary" (click)="toList()">
+      <span>قائمة الطلاب</span><i class="pi pi-arrow-left"></i>
+    </button>
+  </ng-template>
+</p-dialog>

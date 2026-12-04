@@ -1,0 +1,131 @@
+// ===== Breakpoints (Mobile-first) =====
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+:root {
+  // ===== Primary (Ocean Blue) =====
+  --primary-0: #ffffff;
+  --primary-50: #f2fbfe;
+  --primary-100: #caf0f8;
+  --primary-200: #ade8f4;
+  --primary-300: #90e0ef;
+  --primary-400: #48cae4;
+  --primary-500: #00b4d8;
+  --primary-600: #0096c7;
+  --primary-700: #0077b6; // الأساسي
+  --primary-800: #023e8a;
+  --primary-900: #03045e;
+  --primary-950: #020345;
+
+  // ===== Error =====
+  --error-50: #fff3f1;
+  --error-100: #ffe5e3;
+  --error-200: #ffd6d0;
+  --error-300: #ffb8b0;
+  --error-400: #ff9188;
+  --error-500: #f95f58;
+  --error-600: #e8272d;
+  --error-700: #bc1b1e;
+  --error-800: #9a1315;
+  --error-900: #860f10;
+
+  // ===== Warning =====
+  --warning-50: #fff4e5;
+  --warning-100: #ffe8cf;
+  --warning-200: #ffd6a5;
+  --warning-300: #ffba66;
+  --warning-400: #f59e0b;
+  --warning-500: #e38f0a;
+  --warning-600: #c47508;
+  --warning-700: #9a5708;
+  --warning-800: #7c4308;
+  --warning-900: #693a07;
+
+  // ===== Success =====
+  --success-50: #ecfdf5;
+  --success-100: #d1fae5;
+  --success-200: #a7f3d0;
+  --success-300: #6ee7b7;
+  --success-400: #34d399;
+  --success-500: #10b981;
+  --success-600: #059669;
+  --success-700: #047857;
+  --success-800: #065f46;
+  --success-900: #064e3b;
+
+  // ===== Gray =====
+  --gray-0: #ffffff;
+  --gray-50: #f9f9f9;
+  --gray-100: #f3f3f3;
+  --gray-200: #e5e5e5;
+  --gray-300: #cfcfd1;
+  --gray-400: #94959b;
+  --gray-500: #77777f;
+  --gray-600: #5a5a63;
+  --gray-700: #424249;
+  --gray-800: #2b2b31;
+  --gray-900: #1d1d21;
+  --gray-950: #0b0b0d;
+
+  // ===== Semantic (استخدمها في الصفحات بدل الدرجات مباشرة) =====
+  --bg-page: var(--gray-50);
+  --bg-surface: var(--primary-0);
+  --bg-soft: var(--primary-50);
+  --text-main: var(--gray-900);
+  --text-muted: var(--gray-500);
+  --border-color: var(--gray-200);
+  --brand: var(--primary-700);
+  --brand-hover: var(--primary-800);
+  --brand-active: var(--primary-900);
+  --focus-ring: var(--primary-400);
+
+  // ===== Typography =====
+  --font-family: 'Cairo Variable', 'Cairo', system-ui, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 1.875rem;
+  --lh-base: 1.7; // الخط العربي يحتاج ارتفاع سطر أكبر
+
+  // ===== Spacing / Radius / Shadow =====
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(3 4 94 / 6%);
+  --shadow-md: 0 4px 14px rgb(3 4 94 / 8%);
+  --shadow-lg: 0 12px 32px rgb(3 4 94 / 12%);
+
+  // ===== Layout =====
+  --gutter: 1rem; // الهامش الجانبي على الموبايل
+  --sidebar-width: 260px;
+  --topbar-height: 60px;
+  --touch-min: 44px; // أقل حجم للمس على الموبايل
+
+  @include up($bp-md) {
+    --gutter: 1.5rem;
+  }
+  @include up($bp-lg) {
+    --gutter: 2rem;
+  }
+}

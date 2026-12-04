@@ -1,0 +1,551 @@
+<section class="page">
+  <header class="head">
+    <div>
+      <h1>الطلاب</h1>
+      <p>إدارة حسابات الطلاب ومتابعة تقدّمهم</p>
+    </div>
+    <a class="btn btn--primary" routerLink="/teacher/students/new">
+      <i class="pi pi-user-plus"></i><span>إضافة طالب</span>
+    </a>
+  </header>
+
+  <!-- البحث والتصفية -->
+  <section class="card filters" aria-label="البحث والتصفية">
+    <div class="filters__row">
+      <div class="search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input
+          type="search"
+          class="form-input"
+          aria-label="بحث"
+          placeholder="ابحث بالاسم أو اسم المستخدم أو البريد"
+          [value]="searchText()"
+          (input)="onSearch($any($event.target).value)"
+        />
+      </div>
+
+      <button
+        type="button"
+        class="btn btn--secondary filters__toggle"
+        (click)="filtersOpen.update((v) => !v)"
+        [attr.aria-expanded]="filtersOpen()"
+      >
+        <i class="pi pi-sliders-h"></i><span>تصفية</span>
+        @if (activeFilters() > 0) {
+          <span class="count">{{ activeFilters() }}</span>
+        }
+      </button>
+
+      <div class="filters__extra" [class.is-open]="filtersOpen()">
+        <select
+          class="form-input"
+          aria-label="المستوى"
+          [value]="levelId() ?? ''"
+          (change)="onLevel($any($event.target).value)"
+        >
+          <option value="">كل المستويات</option>
+          @for (l of levels(); track l.id) {
+            <option [value]="l.id">{{ l.name }}{{ l.isActive ? '' : ' (معطّل)' }}</option>
+          }
+        </select>
+
+        <select
+          class="form-input"
+          aria-label="الحالة"
+          [value]="status()"
+          (change)="onStatus($any($event.target).value)"
+        >
+          <option value="all">الحالة: الكل</option>
+          <option value="active">نشط</option>
+          <option value="inactive">معطّل</option>
+        </select>
+
+        @if (hasFilters()) {
+          <button type="button" class="reset" (click)="resetFilters()">
+            <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (data()) {
+      <div class="filters__count">
+        <i class="pi pi-users"></i>
+        {{ hasFilters() ? 'عدد النتائج' : 'إجمالي الطلاب' }}:
+        <strong>{{ total() | number }}</strong>
+      </div>
+    }
+  </section>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل الطلاب</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="reload()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    <div class="card skeleton-list">
+      @for (s of skeletons; track s) {
+        <span class="skeleton"></span>
+      }
+    </div>
+  } @else if (items().length === 0) {
+    @if (hasFilters()) {
+      <div class="card state">
+        <i class="pi pi-search state__icon state__icon--muted"></i>
+        <h2>لا توجد نتائج مطابقة</h2>
+        <p>جرّب تغيير كلمات البحث أو الفلاتر.</p>
+        <button type="button" class="btn btn--outline" (click)="resetFilters()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      </div>
+    } @else {
+      <div class="card state">
+        <i class="pi pi-users state__icon state__icon--muted"></i>
+        <h2>لا يوجد طلاب بعد</h2>
+        <p>ابدأ بإضافة أول طالب وسلّمه بيانات الدخول.</p>
+        <a class="btn btn--primary" routerLink="/teacher/students/new">
+          <i class="pi pi-user-plus"></i><span>إضافة أول طالب</span>
+        </a>
+      </div>
+    }
+  } @else {
+    <div class="results" [class.is-loading]="loading()" [attr.aria-busy]="loading()">
+      <!-- جدول (ديسكتوب) -->
+      <div class="table-wrap card">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">الطالب</th>
+              <th scope="col">البريد الإلكتروني</th>
+              <th scope="col">الهاتف</th>
+              <th scope="col">المستوى</th>
+              <th scope="col">الكورسات</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">آخر دخول</th>
+              <th scope="col"><span class="sr-only">الإجراءات</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of items(); track s.id) {
+              <tr [class.is-off]="!s.isActive">
+                <td>
+                  <a class="who" [routerLink]="['/teacher/students', s.id]">
+                    <span class="av" [class]="'av av--' + ((s.id ?? 0) % 5)">{{
+                      initial(s.fullName)
+                    }}</span>
+                    <span class="who__text">
+                      <strong>{{ s.fullName }}</strong>
+                      <small dir="ltr">&#64;{{ s.userName }}</small>
+                    </span>
+                  </a>
+                </td>
+                <td>
+                  <span class="ltr ell" [attr.title]="s.email">{{ s.email }}</span>
+                </td>
+                <td>
+                  @if (s.phone) {
+                    <span class="ltr">{{ s.phone }}</span>
+                  } @else {
+                    <span class="muted">—</span>
+                  }
+                </td>
+                <td>
+                  <span class="chip">{{ s.levelName ?? '—' }}</span>
+                </td>
+                <td>{{ s.enrollmentsCount ?? 0 }} كورس</td>
+                <td>
+                  <span class="status" [class.status--on]="s.isActive">{{
+                    s.isActive ? 'نشط' : 'معطّل'
+                  }}</span>
+                </td>
+                <td>
+                  @if (s.lastLoginAt) {
+                    {{ ago(s.lastLoginAt) }}
+                  } @else {
+                    <span class="never"><i class="pi pi-clock"></i>لم يدخل بعد</span>
+                  }
+                </td>
+                <td class="actions">
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    (click)="openMenu($event, s)"
+                    aria-haspopup="menu"
+                    [attr.aria-label]="'إجراءات ' + s.fullName"
+                  >
+                    <i class="pi pi-ellipsis-h"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- كروت (موبايل وتابلت) -->
+      <div class="cards">
+        @for (s of items(); track s.id) {
+          <article class="scard" [class.scard--off]="!s.isActive">
+            <header class="scard__head">
+              <a class="who" [routerLink]="['/teacher/students', s.id]">
+                <span class="av" [class]="'av av--' + ((s.id ?? 0) % 5)">{{
+                  initial(s.fullName)
+                }}</span>
+                <span class="who__text">
+                  <strong>{{ s.fullName }}</strong>
+                  <small dir="ltr">&#64;{{ s.userName }}</small>
+                </span>
+              </a>
+              <button
+                type="button"
+                class="icon-btn"
+                (click)="openMenu($event, s)"
+                aria-haspopup="menu"
+                [attr.aria-label]="'إجراءات ' + s.fullName"
+              >
+                <i class="pi pi-ellipsis-h"></i>
+              </button>
+            </header>
+
+            <div class="scard__chips">
+              <span class="chip">{{ s.levelName ?? '—' }}</span>
+              <span class="status" [class.status--on]="s.isActive">{{
+                s.isActive ? 'نشط' : 'معطّل'
+              }}</span>
+            </div>
+
+            <ul class="scard__meta">
+              <li><i class="pi pi-book"></i>{{ s.enrollmentsCount ?? 0 }} كورس</li>
+              <li>
+                <i class="pi pi-clock"></i>
+                @if (s.lastLoginAt) {
+                  آخر دخول: {{ ago(s.lastLoginAt) }}
+                } @else {
+                  <span class="never">لم يدخل بعد</span>
+                }
+              </li>
+            </ul>
+
+            <footer class="scard__actions">
+              <a class="btn btn--primary btn--sm" [routerLink]="['/teacher/students', s.id]">
+                <i class="pi pi-eye"></i><span>التفاصيل</span>
+              </a>
+              <a
+                class="btn btn--secondary btn--sm"
+                [routerLink]="['/teacher/students', s.id, 'edit']"
+              >
+                <i class="pi pi-pencil"></i><span>تعديل</span>
+              </a>
+            </footer>
+          </article>
+        }
+      </div>
+
+      <!-- الترقيم -->
+      <nav class="card pager" aria-label="التنقل بين الصفحات">
+        <span class="pager__info">عرض {{ from() }}–{{ to() }} من {{ total() | number }} طالب</span>
+
+        <div class="pager__pages">
+          <button
+            type="button"
+            class="pager__btn"
+            [disabled]="page() === 1"
+            (click)="goTo(page() - 1)"
+            aria-label="الصفحة السابقة"
+          >
+            <i class="pi pi-chevron-right"></i>
+          </button>
+
+          @for (p of pageList(); track $index) {
+            @if (p === 0) {
+              <span class="pager__gap" aria-hidden="true">…</span>
+            } @else {
+              <button
+                type="button"
+                class="pager__btn pager__num"
+                [class.is-active]="p === page()"
+                [attr.aria-current]="p === page() ? 'page' : null"
+                (click)="goTo(p)"
+              >
+                {{ p }}
+              </button>
+            }
+          }
+
+          <button
+            type="button"
+            class="pager__btn"
+            [disabled]="page() === pages()"
+            (click)="goTo(page() + 1)"
+            aria-label="الصفحة التالية"
+          >
+            <i class="pi pi-chevron-left"></i>
+          </button>
+        </div>
+
+        <label class="pager__size">
+          <span>عرض في الصفحة</span>
+          <select
+            class="form-input"
+            [value]="pageSize()"
+            (change)="onSize($any($event.target).value)"
+          >
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+      </nav>
+    </div>
+  }
+</section>
+
+<p-menu #rowMenu [model]="menuItems()" [popup]="true" appendTo="body" />
+
+<!-- تغيير المستوى -->
+<p-dialog
+  header="تغيير المستوى"
+  [visible]="!!levelTarget()"
+  (visibleChange)="$event || levelTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!levelBusy()"
+  [closeOnEscape]="!levelBusy()"
+  [dismissableMask]="!levelBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <p class="dlg-note">
+    الطالب: <strong>{{ levelTarget()?.fullName }}</strong>
+  </p>
+
+  <div class="form-field">
+    <label for="chg-level">المستوى الجديد</label>
+    <select id="chg-level" class="form-input" [formControl]="levelControl">
+      <option [ngValue]="null" disabled>اختر المستوى</option>
+      @for (l of activeLevels(); track l.id) {
+        <option [ngValue]="l.id">{{ l.name }}</option>
+      }
+    </select>
+    @if (activeLevels().length === 0) {
+      <span class="form-error">تعذّر تحميل المستويات النشطة.</span>
+    }
+    <span class="form-hint"
+      >يرى الطالب كورسات المستوى الجديد في صفحة الاستكشاف، وتبقى كورساته المسجَّل فيها متاحة.</span
+    >
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="levelTarget.set(null)"
+      [disabled]="levelBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--primary"
+      (click)="saveLevel()"
+      [disabled]="levelBusy() || !canSaveLevel()"
+    >
+      @if (levelBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>حفظ</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- إعادة تعيين كلمة المرور -->
+<p-dialog
+  header="إعادة تعيين كلمة المرور"
+  [visible]="!!pwdTarget()"
+  (visibleChange)="$event || pwdTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!pwdBusy()"
+  [closeOnEscape]="!pwdBusy()"
+  [dismissableMask]="!pwdBusy()"
+  [style]="{ width: '480px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <p class="dlg-note">
+    الطالب: <strong>{{ pwdTarget()?.fullName }}</strong>
+  </p>
+
+  @if (pwdError()) {
+    <div class="alert" role="alert">
+      <i class="pi pi-exclamation-circle"></i><span>{{ pwdError() }}</span>
+    </div>
+  }
+
+  <div class="form-field">
+    <label for="rp-pwd">كلمة المرور الجديدة</label>
+    <div class="pwd">
+      <input
+        id="rp-pwd"
+        class="form-input"
+        [class.is-invalid]="pwdMismatchHint()"
+        [type]="pwdVisible() ? 'text' : 'password'"
+        [formControl]="pwdControl"
+        dir="ltr"
+        autocomplete="new-password"
+        maxlength="64"
+      />
+      <button
+        type="button"
+        class="pwd__btn"
+        (click)="pwdVisible.update((v) => !v)"
+        [attr.aria-label]="pwdVisible() ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"
+      >
+        <i class="pi" [class.pi-eye]="!pwdVisible()" [class.pi-eye-slash]="pwdVisible()"></i>
+      </button>
+      <button
+        type="button"
+        class="pwd__btn"
+        (click)="copyPwd()"
+        aria-label="نسخ كلمة المرور"
+        [disabled]="!pwdControl.value"
+      >
+        <i class="pi pi-copy"></i>
+      </button>
+    </div>
+
+    <button type="button" class="btn btn--outline btn--sm gen" (click)="generate()">
+      <i class="pi pi-bolt"></i><span>توليد كلمة مرور</span>
+    </button>
+
+    <ul class="rules">
+      @for (r of pwdRules(); track r.label) {
+        <li [class.is-ok]="r.state === 'ok'" [class.is-bad]="r.state === 'bad'">
+          <i
+            class="pi"
+            [class.pi-check-circle]="r.state === 'ok'"
+            [class.pi-times-circle]="r.state === 'bad'"
+            [class.pi-circle]="r.state === 'idle'"
+          ></i>
+          <span>{{ r.label }}</span>
+        </li>
+      }
+    </ul>
+
+    <span class="form-hint"
+      >سيُطلب من الطالب تغييرها عند أول دخول، ومتتبعتش في أي إيميل، سلّمها له بنفسك.</span
+    >
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="pwdTarget.set(null)"
+      [disabled]="pwdBusy()"
+    >
+      إلغاء
+    </button>
+    <button type="button" class="btn btn--primary" (click)="savePwd()" [disabled]="pwdBusy()">
+      @if (pwdBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>إعادة التعيين</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد التعطيل -->
+<p-dialog
+  header="تعطيل الحساب"
+  [visible]="!!statusTarget()"
+  (visibleChange)="$event || statusTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!statusBusy()"
+  [closeOnEscape]="!statusBusy()"
+  [dismissableMask]="!statusBusy()"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-ban"></i></span>
+    <h3>هل تريد تعطيل حساب «{{ statusTarget()?.fullName }}»؟</h3>
+    <p>لن يتمكن من الدخول، وسيُسحب أي جلسة مفتوحة له. تقدر تفعّله في أي وقت.</p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="statusTarget.set(null)"
+      [disabled]="statusBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--warning"
+      (click)="confirmDisable()"
+      [disabled]="statusBusy()"
+    >
+      @if (statusBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، عطّل</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد الحذف -->
+<p-dialog
+  header="حذف الطالب"
+  [visible]="!!deleteTarget()"
+  (visibleChange)="$event || deleteTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!deleteBusy()"
+  [closeOnEscape]="!deleteBusy()"
+  [dismissableMask]="!deleteBusy()"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف الطالب «{{ deleteTarget()?.fullName }}»؟</h3>
+    <p>لن يتمكن من الدخول بعد الحذف، ولن يظهر في القوائم.</p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="deleteTarget.set(null)"
+      [disabled]="deleteBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDelete()"
+      [disabled]="deleteBusy()"
+    >
+      @if (deleteBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

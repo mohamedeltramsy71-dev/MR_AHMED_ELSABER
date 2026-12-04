@@ -1,0 +1,188 @@
+<section class="k-page k-page--wide">
+  <header class="k-head">
+    <div>
+      <h1>الشهادات</h1>
+      <p>من أنهى كورساتك ومن استلم شهادته.</p>
+    </div>
+  </header>
+
+  <div class="k-stats" style="--cols: 3">
+    <div class="k-stat">
+      <span class="k-ico"><i class="pi pi-verified"></i></span>
+      <div>
+        <strong>{{ counts().all ?? '—' }}</strong
+        ><span>إجمالي الشهادات</span>
+      </div>
+    </div>
+    <div class="k-stat">
+      <span class="k-ico k-ico--success"><i class="pi pi-check-circle"></i></span>
+      <div>
+        <strong>{{ counts().Claimed ?? '—' }}</strong
+        ><span>مستلمة</span>
+      </div>
+    </div>
+    <div class="k-stat">
+      <span class="k-ico k-ico--warning"><i class="pi pi-clock"></i></span>
+      <div>
+        <strong>{{ counts().Available ?? '—' }}</strong
+        ><span>متاحة ولم تُستلم</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="k-card k-filters" aria-label="التصفية">
+    <select
+      class="form-input"
+      aria-label="الكورس"
+      [value]="courseId() ?? ''"
+      (change)="onCourse($any($event.target).value)"
+    >
+      <option value="">كل الكورسات</option>
+      @for (c of courses(); track c.id) {
+        <option [value]="c.id">{{ c.title }}</option>
+      }
+    </select>
+    <select
+      class="form-input"
+      aria-label="الحالة"
+      [value]="status()"
+      (change)="onStatus($any($event.target).value)"
+    >
+      <option value="all">كل الحالات</option>
+      <option value="Claimed">مستلمة</option>
+      <option value="Available">متاحة</option>
+    </select>
+    <label class="date"
+      ><span>من</span
+      ><input
+        type="date"
+        class="form-input"
+        [value]="from()"
+        (change)="onFrom($any($event.target).value)"
+    /></label>
+    <label class="date"
+      ><span>إلى</span
+      ><input
+        type="date"
+        class="form-input"
+        [value]="to()"
+        (change)="onTo($any($event.target).value)"
+    /></label>
+    @if (hasFilters()) {
+      <button type="button" class="reset" (click)="reset()">
+        <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+      </button>
+    }
+  </section>
+
+  @if (failed()) {
+    <div class="k-card k-state">
+      <i class="pi pi-exclamation-triangle k-state__icon"></i>
+      <h2>تعذّر تحميل الشهادات</h2>
+      <button type="button" class="btn btn--outline" (click)="reloadAll()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    @for (s of skeletons; track s) {
+      <div class="k-card k-skel-box"><span class="k-skel"></span></div>
+    }
+  } @else if (items().length === 0) {
+    <div class="k-card k-state">
+      <span class="k-state__badge"><i class="pi pi-verified"></i></span>
+      <h2>{{ hasFilters() ? 'لا توجد نتائج مطابقة' : 'لا توجد شهادات بعد' }}</h2>
+      <p>{{ hasFilters() ? 'جرّب تغيير الفلاتر.' : 'الشهادات بتظهر لما طلابك ينهوا الكورسات.' }}</p>
+      @if (hasFilters()) {
+        <button type="button" class="btn btn--outline" (click)="reset()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="results" [class.is-loading]="loading()" [attr.aria-busy]="loading()">
+      <div class="k-card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">الطالب</th>
+              <th scope="col">الكورس</th>
+              <th scope="col">رقم الشهادة</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">تاريخ الإصدار</th>
+              <th scope="col">تاريخ الاستلام</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of items(); track c.id) {
+              <tr>
+                <td>
+                  <a class="who" [routerLink]="['/teacher/students', c.studentId]"
+                    ><span class="k-av">{{ initial(c.studentName) }}</span
+                    ><strong>{{ c.studentName }}</strong></a
+                  >
+                </td>
+                <td>{{ c.courseTitle }}</td>
+                <td>
+                  <span class="no" dir="ltr">{{ c.certificateNumber }}</span>
+                </td>
+                <td>
+                  @if (c.status === 'Claimed') {
+                    <span class="k-chip k-chip--success"
+                      ><i class="pi pi-verified"></i> مستلمة</span
+                    >
+                  } @else {
+                    <span class="k-chip k-chip--warning"><i class="pi pi-clock"></i> متاحة</span>
+                  }
+                </td>
+                <td>{{ date(c.issuedAt) }}</td>
+                <td>
+                  @if (c.claimedAt) {
+                    {{ date(c.claimedAt) }}
+                  } @else {
+                    <span class="k-muted">—</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cards">
+        @for (c of items(); track c.id) {
+          <article class="k-card cert">
+            <header class="cert__h">
+              <a class="who" [routerLink]="['/teacher/students', c.studentId]"
+                ><span class="k-av">{{ initial(c.studentName) }}</span
+                ><strong>{{ c.studentName }}</strong></a
+              >
+              @if (c.status === 'Claimed') {
+                <span class="k-chip k-chip--success">مستلمة</span>
+              } @else {
+                <span class="k-chip k-chip--warning">متاحة</span>
+              }
+            </header>
+            <p class="cert__c">{{ c.courseTitle }}</p>
+            <span class="no" dir="ltr">{{ c.certificateNumber }}</span>
+            <small class="k-muted"
+              >أُتيحت: {{ date(c.issuedAt) }}
+              @if (c.claimedAt) {
+                · استُلمت: {{ date(c.claimedAt) }}
+              }
+            </small>
+          </article>
+        }
+      </div>
+
+      <app-pager
+        [page]="page()"
+        [pageSize]="effectiveSize()"
+        [total]="total()"
+        [sizes]="sizes"
+        noun="شهادة"
+        (pageChange)="goTo($event)"
+        (sizeChange)="onSize($event)"
+      />
+    </div>
+  }
+</section>

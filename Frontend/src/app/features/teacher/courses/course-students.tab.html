@@ -1,0 +1,327 @@
+<div class="wrap">
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل الطلاب</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    <div class="stats">
+      @for (s of skeletons.slice(0, 4); track s) {
+        <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+      }
+    </div>
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (summary().total === 0) {
+    <div class="card state">
+      <i class="pi pi-users state__icon state__icon--muted"></i>
+      <h2>لم يسجّل أحد في هذا الكورس بعد</h2>
+      <p>شارك كود الدخول مع طلابك من نفس المستوى عشان يقدروا ينضموا.</p>
+      <div class="code-chip">
+        <span>كود الدخول</span>
+        <strong dir="ltr">{{ code() || '—' }}</strong>
+      </div>
+      <button type="button" class="btn btn--primary" (click)="copyCode()" [disabled]="!code()">
+        <i class="pi" [class.pi-copy]="!copied()" [class.pi-check]="copied()"></i>
+        <span>{{ copied() ? 'تم النسخ' : 'نسخ كود الدخول' }}</span>
+      </button>
+      @if (!course().isPublished) {
+        <p class="warn">
+          <i class="pi pi-exclamation-triangle"></i> الكورس لسه مسودة، لازم تنشره الأول عشان الطلاب
+          يقدروا ينضموا.
+        </p>
+      }
+    </div>
+  } @else {
+    <!-- الملخص -->
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__icon"><i class="pi pi-users"></i></span>
+        <div>
+          <strong>{{ summary().total | number }}</strong
+          ><span>إجمالي المسجلين</span><small>متوسط التقدّم {{ summary().avg }}%</small>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--sky"><i class="pi pi-book"></i></span>
+        <div>
+          <strong>{{ summary().learning | number }}</strong
+          ><span>قيد الدراسة</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--success"><i class="pi pi-check-circle"></i></span>
+        <div>
+          <strong>{{ summary().done | number }}</strong
+          ><span>أتمّوا الكورس</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--warning"><i class="pi pi-verified"></i></span>
+        <div>
+          <strong>{{ summary().claimed | number }}</strong><span>شهادات مستلمة</span>
+          @if (summary().available > 0) {
+            <small class="amber">{{ summary().available }} متاحة لم تُستلم</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- البحث والتصفية -->
+    <section class="card filters" aria-label="البحث والتصفية">
+      <div class="filters__row">
+        <div class="search">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <input
+            type="search"
+            class="form-input"
+            aria-label="بحث"
+            placeholder="ابحث باسم الطالب أو اسم المستخدم"
+            [value]="search()"
+            (input)="onSearch($any($event.target).value)"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="btn btn--secondary filters__toggle"
+          (click)="filtersOpen.update((v) => !v)"
+          [attr.aria-expanded]="filtersOpen()"
+        >
+          <i class="pi pi-sliders-h"></i><span>تصفية</span>
+          @if (activeFilters() > 0) {
+            <span class="count">{{ activeFilters() }}</span>
+          }
+        </button>
+
+        <div class="filters__extra" [class.is-open]="filtersOpen()">
+          <select
+            class="form-input"
+            aria-label="حالة الدراسة"
+            [value]="status()"
+            (change)="onStatus($any($event.target).value)"
+          >
+            <option value="all">كل الحالات</option>
+            <option value="learning">قيد الدراسة</option>
+            <option value="done">مكتمل</option>
+          </select>
+          <select
+            class="form-input"
+            aria-label="الشهادة"
+            [value]="cert()"
+            (change)="onCert($any($event.target).value)"
+          >
+            <option value="all">الشهادة: الكل</option>
+            <option value="available">متاحة</option>
+            <option value="claimed">مستلمة</option>
+            <option value="none">بدون شهادة</option>
+          </select>
+          <select
+            class="form-input"
+            aria-label="الترتيب"
+            [value]="sort()"
+            (change)="onSort($any($event.target).value)"
+          >
+            <option value="newest">الأحدث انضمامًا</option>
+            <option value="progress">الأعلى تقدّمًا</option>
+            <option value="name">بالاسم</option>
+          </select>
+          @if (hasFilters()) {
+            <button type="button" class="reset" (click)="reset()">
+              <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filters__count">
+        <i class="pi pi-users"></i> {{ hasFilters() ? 'عدد النتائج' : 'إجمالي الطلاب' }}:
+        <strong>{{ filtered().length | number }}</strong>
+      </div>
+    </section>
+
+    @if (filtered().length === 0) {
+      <div class="card state">
+        <i class="pi pi-search state__icon state__icon--muted"></i>
+        <h2>لا توجد نتائج مطابقة</h2>
+        <p>جرّب تغيير كلمات البحث أو الفلاتر.</p>
+        <button type="button" class="btn btn--outline" (click)="reset()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      </div>
+    } @else {
+      <!-- جدول (ديسكتوب) -->
+      <div class="table-wrap card">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">الطالب</th>
+              <th scope="col">تاريخ التسجيل</th>
+              <th scope="col">التقدّم</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">الشهادة</th>
+              <th scope="col"><span class="sr-only">الإجراءات</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of paged(); track s.studentId) {
+              <tr>
+                <td>
+                  <a class="who" [routerLink]="['/teacher/students', s.studentId]">
+                    <span class="av" [class]="'av av--' + ((s.studentId ?? 0) % 5)">{{
+                      initial(s.fullName)
+                    }}</span>
+                    <span class="who__text"
+                      ><strong>{{ s.fullName }}</strong
+                      ><small dir="ltr">&#64;{{ s.userName }}</small></span
+                    >
+                  </a>
+                </td>
+                <td>{{ date(s.enrolledAt) }}</td>
+                <td class="prog">
+                  <div
+                    class="bar"
+                    role="progressbar"
+                    [attr.aria-valuenow]="s.progressPercent"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <span
+                      [style.width.%]="s.progressPercent ?? 0"
+                      [class.is-done]="!!s.completedAt"
+                    ></span>
+                  </div>
+                  <strong>{{ s.progressPercent ?? 0 | number: '1.0-0' }}%</strong>
+                </td>
+                <td>
+                  @switch (stateOf(s)) {
+                    @case ('done') {
+                      <span class="chip chip--success"><i class="pi pi-check"></i> مكتمل</span
+                      ><small class="sub">{{ date(s.completedAt) }}</small>
+                    }
+                    @case ('waiting') {
+                      <span class="chip chip--warning">أنهى الدروس، باقي الاختبارات</span>
+                    }
+                    @default {
+                      <span class="chip">قيد الدراسة</span>
+                    }
+                  }
+                </td>
+                <td>
+                  @if (s.certificateStatus === 'Claimed') {
+                    <span class="chip chip--success"><i class="pi pi-verified"></i> مستلمة</span>
+                  } @else if (s.certificateStatus === 'Available') {
+                    <span class="chip chip--warning"><i class="pi pi-clock"></i> متاحة</span>
+                  } @else {
+                    <span class="muted">—</span>
+                  }
+                </td>
+                <td class="actions">
+                  <a
+                    class="icon-btn"
+                    [routerLink]="['/teacher/students', s.studentId]"
+                    [attr.aria-label]="'ملف ' + s.fullName"
+                    title="ملف الطالب"
+                    ><i class="pi pi-user"></i
+                  ></a>
+                  <a
+                    class="icon-btn"
+                    routerLink="/teacher/chat"
+                    [queryParams]="{ student: s.studentId }"
+                    [attr.aria-label]="'محادثة ' + s.fullName"
+                    title="فتح المحادثة"
+                    ><i class="pi pi-comments"></i
+                  ></a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- كروت (موبايل وتابلت) -->
+      <div class="cards">
+        @for (s of paged(); track s.studentId) {
+          <article class="scard">
+            <header class="scard__head">
+              <a class="who" [routerLink]="['/teacher/students', s.studentId]">
+                <span class="av" [class]="'av av--' + ((s.studentId ?? 0) % 5)">{{
+                  initial(s.fullName)
+                }}</span>
+                <span class="who__text"
+                  ><strong>{{ s.fullName }}</strong
+                  ><small dir="ltr">&#64;{{ s.userName }}</small></span
+                >
+              </a>
+              @switch (stateOf(s)) {
+                @case ('done') {
+                  <span class="chip chip--success"><i class="pi pi-check"></i> مكتمل</span>
+                }
+                @case ('waiting') {
+                  <span class="chip chip--warning">باقي الاختبارات</span>
+                }
+                @default {
+                  <span class="chip">قيد الدراسة</span>
+                }
+              }
+            </header>
+
+            <div class="prog">
+              <div class="prog__top">
+                <span>نسبة التقدّم</span
+                ><strong>{{ s.progressPercent ?? 0 | number: '1.0-0' }}%</strong>
+              </div>
+              <div class="bar">
+                <span
+                  [style.width.%]="s.progressPercent ?? 0"
+                  [class.is-done]="!!s.completedAt"
+                ></span>
+              </div>
+            </div>
+
+            <ul class="scard__meta">
+              <li><i class="pi pi-calendar"></i> التسجيل: {{ date(s.enrolledAt) }}</li>
+              @if (s.completedAt) {
+                <li><i class="pi pi-check-circle"></i> الإتمام: {{ date(s.completedAt) }}</li>
+              }
+              <li>
+                <i class="pi pi-verified"></i> الشهادة:
+                @if (s.certificateStatus === 'Claimed') {
+                  <strong class="ok">مستلمة</strong>
+                } @else if (s.certificateStatus === 'Available') {
+                  <strong class="amber">متاحة</strong>
+                } @else {
+                  —
+                }
+              </li>
+            </ul>
+
+            <footer class="scard__actions">
+              <a class="btn btn--primary btn--sm" [routerLink]="['/teacher/students', s.studentId]"
+                ><i class="pi pi-user"></i><span>ملف الطالب</span></a
+              >
+              <a
+                class="btn btn--secondary btn--sm"
+                routerLink="/teacher/chat"
+                [queryParams]="{ student: s.studentId }"
+                ><i class="pi pi-comments"></i><span>محادثة</span></a
+              >
+            </footer>
+          </article>
+        }
+      </div>
+
+      <app-pager
+        [page]="page()"
+        [pageSize]="pageSize()"
+        [total]="filtered().length"
+        noun="طالب"
+        (pageChange)="page.set($event)"
+        (sizeChange)="onSize($event)"
+      />
+    }
+  }
+</div>

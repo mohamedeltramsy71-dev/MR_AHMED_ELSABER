@@ -1,0 +1,431 @@
+<div class="wrap">
+  <div class="card bar">
+    <button type="button" class="btn btn--primary" (click)="openSection(null)">
+      <i class="pi pi-plus-circle"></i><span>إضافة قسم</span>
+    </button>
+    @if (sections().length) {
+      <span class="bar__hint"
+        ><i class="pi pi-arrows-v"></i> اسحب العناصر من المقبض لإعادة ترتيبها</span
+      >
+      <button
+        type="button"
+        class="btn btn--secondary bar__mode"
+        (click)="reorderMode.update((v) => !v)"
+      >
+        <i class="pi" [class.pi-sort-alt]="!reorderMode()" [class.pi-check]="reorderMode()"></i>
+        <span>{{ reorderMode() ? 'تم' : 'ترتيب' }}</span>
+      </button>
+    }
+  </div>
+
+  @if (course().isPublished) {
+    <div class="note">
+      <i class="pi pi-info-circle"></i> الكورس منشور، فأي تعديل في المنهج بيظهر للطلاب على طول.
+    </div>
+  }
+
+  @if (sections().length === 0) {
+    <div class="card empty">
+      <i class="pi pi-sitemap"></i>
+      <h2>ابدأ بإضافة أول قسم</h2>
+      <p>قسّم الكورس لأقسام، وضيف جوه كل قسم دروسه (فيديو أو PDF أو نص).</p>
+      <button type="button" class="btn btn--primary" (click)="openSection(null)">
+        <i class="pi pi-plus"></i><span>إضافة أول قسم</span>
+      </button>
+    </div>
+  } @else {
+    <div
+      cdkDropList
+      class="sections"
+      [cdkDropListDisabled]="reorderBusy()"
+      (cdkDropListDropped)="dropSection($event)"
+    >
+      @for (s of sections(); track s.id; let i = $index; let first = $first; let last = $last) {
+        <article cdkDrag cdkDragLockAxis="y" class="sec" [class.is-busy]="reorderBusy()">
+          <header class="sec__head">
+            <span cdkDragHandle class="handle" aria-label="اسحب لإعادة ترتيب القسم"
+              ><i class="pi pi-bars"></i
+            ></span>
+
+            @if (reorderMode()) {
+              <span class="arrows">
+                <button
+                  type="button"
+                  (click)="moveSection(i, -1)"
+                  [disabled]="first || reorderBusy()"
+                  aria-label="تحريك القسم لأعلى"
+                >
+                  <i class="pi pi-arrow-up"></i>
+                </button>
+                <button
+                  type="button"
+                  (click)="moveSection(i, 1)"
+                  [disabled]="last || reorderBusy()"
+                  aria-label="تحريك القسم لأسفل"
+                >
+                  <i class="pi pi-arrow-down"></i>
+                </button>
+              </span>
+            }
+
+            <span class="sec__no">{{ i + 1 }}</span>
+            <div class="sec__title">
+              <h3>{{ s.title }}</h3>
+              <small
+                >{{ lessonsText((s.lessons ?? []).length) }} ·
+                {{ quizzesText((s.quizzes ?? []).length) }}</small
+              >
+            </div>
+
+            <div class="sec__actions">
+              <button
+                type="button"
+                class="btn btn--primary btn--sm"
+                (click)="openLesson(s.id!, null)"
+              >
+                <i class="pi pi-plus"></i><span>إضافة درس</span>
+              </button>
+              <button
+                type="button"
+                class="icon-btn"
+                (click)="openSection(s)"
+                [attr.aria-label]="'تعديل اسم القسم ' + s.title"
+              >
+                <i class="pi pi-pencil"></i>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn--danger"
+                (click)="delSection.set(s)"
+                [attr.aria-label]="'حذف القسم ' + s.title"
+              >
+                <i class="pi pi-trash"></i>
+              </button>
+            </div>
+          </header>
+
+          <div class="sec__body">
+            @if ((s.lessons ?? []).length) {
+              <div
+                cdkDropList
+                class="lessons"
+                [cdkDropListDisabled]="reorderBusy()"
+                (cdkDropListDropped)="dropLesson(s.id!, $event)"
+              >
+                @for (
+                  l of s.lessons ?? [];
+                  track l.id;
+                  let li = $index;
+                  let lf = $first;
+                  let ll = $last
+                ) {
+                  <div cdkDrag cdkDragLockAxis="y" class="lesson">
+                    <span cdkDragHandle class="handle" aria-label="اسحب لإعادة ترتيب الدرس"
+                      ><i class="pi pi-bars"></i
+                    ></span>
+
+                    @if (reorderMode()) {
+                      <span class="arrows">
+                        <button
+                          type="button"
+                          (click)="moveLesson(s.id!, li, -1)"
+                          [disabled]="lf || reorderBusy()"
+                          aria-label="تحريك الدرس لأعلى"
+                        >
+                          <i class="pi pi-arrow-up"></i>
+                        </button>
+                        <button
+                          type="button"
+                          (click)="moveLesson(s.id!, li, 1)"
+                          [disabled]="ll || reorderBusy()"
+                          aria-label="تحريك الدرس لأسفل"
+                        >
+                          <i class="pi pi-arrow-down"></i>
+                        </button>
+                      </span>
+                    }
+
+                    <span class="ltype" [class]="'ltype ltype--' + l.lessonType"
+                      ><i class="pi" [class]="'pi-' + typeIcon(l.lessonType)"></i
+                    ></span>
+
+                    <div class="lesson__main">
+                      <strong>{{ l.title }}</strong>
+                      <span class="lesson__meta">
+                        <span class="chip">{{ typeLabel(l.lessonType) }}</span>
+                        @if (l.lessonType === 'Video' && duration(l.durationSeconds)) {
+                          <span class="dur" dir="ltr"
+                            ><i class="pi pi-clock"></i> {{ duration(l.durationSeconds) }}</span
+                          >
+                        }
+                        @if (l.lessonType === 'Pdf' && !l.contentUrl) {
+                          <span class="chip chip--warning"
+                            ><i class="pi pi-exclamation-triangle"></i> لم يُرفع الملف</span
+                          >
+                        }
+                      </span>
+                    </div>
+
+                    <div class="lesson__actions">
+                      @if (l.lessonType === 'Pdf') {
+                        @if (l.contentUrl) {
+                          <button
+                            type="button"
+                            class="btn btn--secondary btn--sm"
+                            (click)="preview(l)"
+                          >
+                            <i class="pi pi-eye"></i><span>معاينة</span>
+                          </button>
+                        } @else {
+                          <button
+                            type="button"
+                            class="btn btn--outline btn--sm"
+                            (click)="openLesson(s.id!, l)"
+                          >
+                            <i class="pi pi-upload"></i><span>رفع الملف</span>
+                          </button>
+                        }
+                      }
+                      <button
+                        type="button"
+                        class="icon-btn"
+                        (click)="openLesson(s.id!, l)"
+                        [attr.aria-label]="'تعديل الدرس ' + l.title"
+                      >
+                        <i class="pi pi-pencil"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="icon-btn icon-btn--danger"
+                        (click)="delLesson.set({ sectionId: s.id!, lesson: l })"
+                        [attr.aria-label]="'حذف الدرس ' + l.title"
+                      >
+                        <i class="pi pi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="sec__empty">
+                <i class="pi pi-folder-open"></i>
+                <span>لا توجد دروس في هذا القسم</span>
+                <button
+                  type="button"
+                  class="btn btn--outline btn--sm"
+                  (click)="openLesson(s.id!, null)"
+                >
+                  <i class="pi pi-plus"></i><span>إضافة درس</span>
+                </button>
+              </div>
+            }
+
+            @for (q of s.quizzes ?? []; track q.id) {
+              <div class="quiz">
+                <span class="ltype ltype--quiz"><i class="pi pi-file-edit"></i></span>
+                <div class="lesson__main">
+                  <strong>{{ q.title }}</strong>
+                  <span class="lesson__meta">
+                    <span class="chip">اختبار</span>
+                    <span class="chip" [class.chip--success]="q.isPublished">{{
+                      q.isPublished ? 'منشور' : 'مسودة'
+                    }}</span>
+                    <span class="muted">{{ q.questionsCount ?? 0 }} سؤال</span>
+                  </span>
+                </div>
+                <a class="btn btn--secondary btn--sm" [routerLink]="['/teacher/quizzes', q.id]"
+                  ><i class="pi pi-external-link"></i><span>فتح الاختبار</span></a
+                >
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (generalQuizzes().length) {
+      <article class="card general">
+        <h2 class="general__title"><i class="pi pi-verified"></i> اختبارات عامة للكورس</h2>
+        <p class="muted">اختبارات غير مرتبطة بقسم معيّن.</p>
+        @for (q of generalQuizzes(); track q.id) {
+          <div class="quiz">
+            <span class="ltype ltype--quiz"><i class="pi pi-file-edit"></i></span>
+            <div class="lesson__main">
+              <strong>{{ q.title }}</strong>
+              <span class="lesson__meta">
+                <span class="chip" [class.chip--success]="q.isPublished">{{
+                  q.isPublished ? 'منشور' : 'مسودة'
+                }}</span>
+                @if (q.isRequiredForCertificate) {
+                  <span class="chip chip--warning">مطلوب للشهادة</span>
+                }
+                <span class="muted"
+                  >{{ q.questionsCount ?? 0 }} سؤال · النجاح {{ q.passingPercent }}%</span
+                >
+              </span>
+            </div>
+            <a class="btn btn--secondary btn--sm" [routerLink]="['/teacher/quizzes', q.id]"
+              ><i class="pi pi-external-link"></i><span>فتح الاختبار</span></a
+            >
+          </div>
+        }
+      </article>
+    }
+  }
+</div>
+
+<!-- نافذة الدرس -->
+@if (lessonDlg(); as d) {
+  <app-lesson-dialog
+    [sectionId]="d.sectionId"
+    [lesson]="d.lesson"
+    (closed)="lessonDlg.set(null)"
+    (done)="refresh.emit()"
+  />
+}
+
+<!-- إضافة / تعديل قسم -->
+<p-dialog
+  [header]="secTarget()?.id ? 'تعديل القسم' : 'إضافة قسم'"
+  [visible]="!!secTarget()"
+  (visibleChange)="$event || secTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!secSaving()"
+  [closeOnEscape]="!secSaving()"
+  [dismissableMask]="!secSaving()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <form id="sec-form" (submit)="$event.preventDefault(); saveSection()" novalidate>
+    <div class="form-field">
+      <label for="sec-title">عنوان القسم</label>
+      <input
+        id="sec-title"
+        class="form-input"
+        [class.is-invalid]="secError()"
+        [value]="secTitle()"
+        (input)="secTitle.set($any($event.target).value); secServer.set(null)"
+        maxlength="200"
+        autocomplete="off"
+        placeholder="مثال: مقدمة في لغة بايثون"
+      />
+      @if (secError(); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+  </form>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="secTarget.set(null)"
+      [disabled]="secSaving()"
+    >
+      إلغاء
+    </button>
+    <button type="submit" form="sec-form" class="btn btn--primary" [disabled]="secSaving()">
+      @if (secSaving()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>حفظ</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- حذف قسم -->
+<p-dialog
+  header="حذف القسم"
+  [visible]="!!delSection()"
+  (visibleChange)="$event || delSection.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!delBusy()"
+  [closeOnEscape]="!delBusy()"
+  [dismissableMask]="!delBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف «{{ delSection()?.title }}»؟</h3>
+    <p>
+      سيُحذف القسم وكل دروسه ({{ lessonsText((delSection()?.lessons ?? []).length) }}) ويتحذف
+      ملفاتها.
+      @if ((delSection()?.quizzes ?? []).length) {
+        اختبارات القسم هتتحوّل لاختبارات عامة للكورس.
+      }
+    </p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="delSection.set(null)"
+      [disabled]="delBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDeleteSection()"
+      [disabled]="delBusy()"
+    >
+      @if (delBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- حذف درس -->
+<p-dialog
+  header="حذف الدرس"
+  [visible]="!!delLesson()"
+  (visibleChange)="$event || delLesson.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!delBusy()"
+  [closeOnEscape]="!delBusy()"
+  [dismissableMask]="!delBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف «{{ delLesson()?.lesson?.title }}»؟</h3>
+    <p>هيتحذف الدرس وملفه، وتتحدّث نسب تقدّم الطلاب المسجلين.</p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="delLesson.set(null)"
+      [disabled]="delBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDeleteLesson()"
+      [disabled]="delBusy()"
+    >
+      @if (delBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

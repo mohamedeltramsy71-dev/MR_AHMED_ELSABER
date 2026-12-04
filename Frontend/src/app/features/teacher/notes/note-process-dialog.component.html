@@ -1,0 +1,183 @@
+<p-dialog
+  [header]="isPending() ? 'معالجة طلب المذكرة' : 'تفاصيل طلب المذكرة'"
+  [visible]="true"
+  (visibleChange)="$event || closed.emit()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!busy()"
+  [closeOnEscape]="!busy()"
+  [dismissableMask]="false"
+  [contentStyle]="{ 'max-height': '72vh', overflow: 'auto' }"
+  [style]="{ width: '640px' }"
+  [breakpoints]="{ '720px': '100vw' }"
+  appendTo="body"
+>
+  <div class="info">
+    <a class="who" [routerLink]="['/teacher/students', note().studentId]" (click)="closed.emit()">
+      <span class="k-av">{{ (note().studentName ?? '').charAt(0) }}</span>
+      <span class="who__t"
+        ><strong>{{ note().studentName }}</strong
+        ><small>{{ note().courseTitle }}</small></span
+      >
+    </a>
+    <span class="k-muted"><i class="pi pi-calendar"></i> {{ date(note().requestedAt) }}</span>
+  </div>
+
+  <div class="bubble">
+    <small>رسالة الطالب</small>
+    <p dir="auto">{{ note().message || 'بدون ملاحظات.' }}</p>
+  </div>
+
+  @if (isPending()) {
+    <div class="seg" role="radiogroup" aria-label="نوع الإجراء">
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="mode() === 'deliver'"
+        [class.is-active]="mode() === 'deliver'"
+        (click)="mode.set('deliver')"
+        [disabled]="busy()"
+      >
+        <i class="pi pi-upload"></i><span>تسليم المذكرة</span>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="mode() === 'reject'"
+        [class.is-active]="mode() === 'reject'"
+        (click)="mode.set('reject')"
+        [disabled]="busy()"
+      >
+        <i class="pi pi-ban"></i><span>رفض الطلب</span>
+      </button>
+    </div>
+
+    @if (error()) {
+      <div class="k-alert" role="alert">
+        <i class="pi pi-exclamation-circle"></i><span>{{ error() }}</span>
+      </div>
+    }
+
+    @if (mode() === 'deliver') {
+      <label
+        class="drop"
+        [class.is-drag]="dragging()"
+        (dragover)="$event.preventDefault(); dragging.set(true)"
+        (dragleave)="dragging.set(false)"
+        (drop)="onDrop($event)"
+      >
+        <input
+          type="file"
+          class="sr-only"
+          multiple
+          accept=".pdf,.docx,.pptx,.zip,.jpg,.jpeg,.png"
+          (change)="onPick($event)"
+          [disabled]="busy()"
+        />
+        <i class="pi pi-cloud-upload"></i>
+        <strong>اسحب الملفات هنا أو اضغط للاختيار</strong>
+        <small
+          >pdf أو docx أو pptx أو zip أو jpg أو png. حتى 5 ملفات، 25 ميجا للملف و30 للإجمالي.</small
+        >
+      </label>
+      @if (fileError(); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+
+      @if (files().length) {
+        <ul class="files">
+          @for (f of files(); track f.name + f.size; let i = $index) {
+            <li>
+              <i class="pi pi-file"></i><span dir="auto">{{ f.name }}</span
+              ><small>{{ fileSize(f.size) }}</small>
+              <button
+                type="button"
+                (click)="removeFile(i)"
+                [disabled]="busy()"
+                [attr.aria-label]="'إزالة ' + f.name"
+              >
+                <i class="pi pi-times"></i>
+              </button>
+            </li>
+          }
+        </ul>
+        <small class="k-muted">الإجمالي: {{ fileSize(total()) }} من 30 ميجا</small>
+      }
+
+      @if (progress() !== null) {
+        <div class="k-bar" role="progressbar" [attr.aria-valuenow]="progress()">
+          <span [style.width.%]="progress()"></span>
+        </div>
+      }
+      <p class="k-note">
+        <i class="pi pi-envelope"></i> الملفات اللي إجماليها أقل من 10 ميجا بتتبعت للطالب مرفقة
+        بالإيميل كمان.
+      </p>
+    }
+
+    <div class="form-field">
+      <label for="np-reply"
+        >{{ mode() === 'deliver' ? 'رسالة للطالب' : 'سبب الرفض' }} <small>(اختياري)</small></label
+      >
+      <textarea
+        id="np-reply"
+        class="form-input"
+        rows="3"
+        maxlength="1000"
+        dir="auto"
+        [value]="reply()"
+        (input)="reply.set($any($event.target).value)"
+        [disabled]="busy()"
+      ></textarea>
+      <small class="form-hint count">{{ reply().length }} / 1000</small>
+    </div>
+  } @else {
+    <div class="state-row">
+      <span [class]="'st st--' + note().status">{{
+        note().status === 'Delivered' ? 'تم التسليم' : 'مرفوض'
+      }}</span>
+      <span class="k-muted">{{ date(note().processedAt) }}</span>
+    </div>
+    @if (note().teacherReply) {
+      <div class="bubble bubble--teacher">
+        <small>ردّك</small>
+        <p dir="auto">{{ note().teacherReply }}</p>
+      </div>
+    }
+    @if ((details()?.files ?? []).length) {
+      <strong>الملفات المسلّمة</strong>
+      <ul class="files">
+        @for (f of details()!.files ?? []; track f.id) {
+          <li>
+            <i class="pi pi-file"></i><span dir="auto">{{ f.fileName }}</span
+            ><small>{{ fileSize(f.sizeBytes) }}</small>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  <ng-template #footer>
+    @if (isPending()) {
+      <button type="button" class="btn btn--secondary" (click)="closed.emit()" [disabled]="busy()">
+        إلغاء
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.btn--primary]="mode() === 'deliver'"
+        [class.btn--danger]="mode() === 'reject'"
+        (click)="submit()"
+        [disabled]="busy()"
+      >
+        @if (busy()) {
+          <i class="pi pi-spinner pi-spin"></i>
+        }
+        <span>{{ mode() === 'deliver' ? 'تأكيد التسليم' : 'تأكيد الرفض' }}</span>
+      </button>
+    } @else {
+      <button type="button" class="btn btn--secondary" (click)="closed.emit()">إغلاق</button>
+    }
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,198 @@
+<section class="page">
+  <a class="back" routerLink="/student/explore"><i class="pi pi-arrow-right"></i> رجوع للاستكشاف</a>
+
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-lock]="err.kind === 'level'"
+        [class.pi-book]="err.kind === 'notfound'"
+        [class.pi-exclamation-triangle]="err.kind === 'other'"
+      ></i>
+      <h2>
+        @switch (err.kind) {
+          @case ('level') {
+            هذا الكورس ليس من مستواك الدراسي
+          }
+          @case ('notfound') {
+            الكورس غير موجود أو غير منشور
+          }
+          @default {
+            تعذّر تحميل الكورس
+          }
+        }
+      </h2>
+      @if (err.kind === 'other') {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.kind === 'other') {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      } @else {
+        <a class="btn btn--primary" routerLink="/student/explore"
+          ><i class="pi pi-compass"></i><span>استكشاف الكورسات</span></a
+        >
+      }
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (course(); as c) {
+    <div class="layout">
+      <!-- معلومات الكورس -->
+      <article class="card head">
+        <div class="cover">
+          @if (c.thumbnailUrl && !coverBroken()) {
+            <img [src]="c.thumbnailUrl" alt="" (error)="coverBroken.set(true)" />
+          } @else {
+            <div class="cover__ph"><i class="pi pi-book"></i></div>
+          }
+        </div>
+
+        <div class="head__body">
+          <span class="chip">{{ c.levelName ?? '—' }}</span>
+          <h1>{{ c.title }}</h1>
+          @if (c.shortDescription) {
+            <p class="lead">{{ c.shortDescription }}</p>
+          }
+
+          <ul class="counts">
+            <li>
+              <i class="pi pi-sitemap"></i><strong>{{ sections().length }}</strong> قسم
+            </li>
+            <li>
+              <i class="pi pi-play-circle"></i><strong>{{ c.lessonsCount ?? 0 }}</strong> درس
+            </li>
+            <li>
+              <i class="pi pi-file-edit"></i><strong>{{ c.quizzesCount ?? 0 }}</strong> اختبار
+            </li>
+          </ul>
+
+          @if (c.description) {
+            <h2 class="h2">عن الكورس</h2>
+            <p class="desc">{{ c.description }}</p>
+          }
+        </div>
+      </article>
+
+      <!-- الانضمام / التقدّم -->
+      <aside class="side">
+        <article class="card">
+          @if (c.isEnrolled) {
+            <h2 class="side__title">
+              <i class="pi pi-check-circle ok"></i> أنت مسجّل في هذا الكورس
+            </h2>
+            <div class="prog">
+              <div class="prog__top">
+                <span>تقدّمك</span><strong>{{ c.progressPercent ?? 0 | number: '1.0-0' }}%</strong>
+              </div>
+              <div
+                class="bar"
+                role="progressbar"
+                [attr.aria-valuenow]="c.progressPercent"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <span [style.width.%]="c.progressPercent ?? 0" [class.is-done]="done()"></span>
+              </div>
+            </div>
+            <a class="btn btn--primary btn--block" [routerLink]="['/student/learn', c.id]">
+              <i class="pi pi-arrow-left"></i
+              ><span>{{ done() ? 'مراجعة الكورس' : 'متابعة التعلّم' }}</span>
+            </a>
+          } @else {
+            <h2 class="side__title"><i class="pi pi-key"></i> الانضمام للكورس</h2>
+            <p class="muted">اكتب كود الدخول اللي سلّمه لك المدرس عشان ينفتح لك الكورس.</p>
+            <app-join-code-form [courseId]="c.id!" (joined)="onJoined()" />
+          }
+        </article>
+      </aside>
+
+      <!-- المنهج -->
+      <section class="curr" aria-labelledby="curr-title">
+        <h2 id="curr-title" class="h2"><i class="pi pi-list"></i> محتوى الكورس</h2>
+
+        @if (sections().length === 0 && general().length === 0) {
+          <div class="card empty">
+            <i class="pi pi-folder-open"></i><span>لم يُضف المدرس محتوى لهذا الكورس بعد.</span>
+          </div>
+        } @else {
+          <div class="acc">
+            @for (s of sections(); track s.id; let i = $index) {
+              <article class="sec" [class.is-open]="isOpen(s.id!)">
+                <button
+                  type="button"
+                  class="sec__head"
+                  (click)="toggle(s.id!)"
+                  [attr.aria-expanded]="isOpen(s.id!)"
+                >
+                  <span class="sec__no">{{ i + 1 }}</span>
+                  <span class="sec__t">
+                    <strong>{{ s.title }}</strong>
+                    <small
+                      >{{ lessonsText((s.lessons ?? []).length) }} ·
+                      {{ quizzesText((s.quizzes ?? []).length) }}</small
+                    >
+                  </span>
+                  <i
+                    class="pi"
+                    [class.pi-chevron-up]="isOpen(s.id!)"
+                    [class.pi-chevron-down]="!isOpen(s.id!)"
+                  ></i>
+                </button>
+
+                @if (isOpen(s.id!)) {
+                  <ul class="items">
+                    @for (l of s.lessons ?? []; track l.id) {
+                      <li>
+                        <span [class]="'ltype ltype--' + l.lessonType"
+                          ><i class="pi" [class]="'pi-' + icon(l.lessonType)"></i
+                        ></span>
+                        <span class="items__t">{{ l.title }}</span>
+                        <span class="chip chip--gray">{{ label(l.lessonType) }}</span>
+                        @if (l.lessonType === 'Video' && duration(l.durationSeconds)) {
+                          <span class="dur" dir="ltr">{{ duration(l.durationSeconds) }}</span>
+                        }
+                      </li>
+                    }
+                    @for (q of s.quizzes ?? []; track q.id) {
+                      <li class="quiz">
+                        <span class="ltype ltype--quiz"><i class="pi pi-file-edit"></i></span>
+                        <span class="items__t">{{ q.title }}</span>
+                        <span class="chip">اختبار</span>
+                      </li>
+                    }
+                    @if ((s.lessons ?? []).length === 0 && (s.quizzes ?? []).length === 0) {
+                      <li class="none">لا توجد عناصر في هذا القسم بعد.</li>
+                    }
+                  </ul>
+                }
+              </article>
+            }
+
+            @if (general().length) {
+              <article class="sec is-open">
+                <div class="sec__head sec__head--static">
+                  <span class="sec__no sec__no--cert"><i class="pi pi-verified"></i></span>
+                  <span class="sec__t"
+                    ><strong>اختبارات عامة للكورس</strong
+                    ><small>{{ quizzesText(general().length) }}</small></span
+                  >
+                </div>
+                <ul class="items">
+                  @for (q of general(); track q.id) {
+                    <li class="quiz">
+                      <span class="ltype ltype--quiz"><i class="pi pi-file-edit"></i></span>
+                      <span class="items__t">{{ q.title }}</span>
+                      <span class="chip">اختبار</span>
+                    </li>
+                  }
+                </ul>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  }
+</section>

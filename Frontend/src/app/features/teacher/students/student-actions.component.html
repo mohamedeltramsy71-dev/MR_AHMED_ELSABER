@@ -1,0 +1,238 @@
+<!-- تغيير المستوى -->
+<p-dialog
+  header="تغيير المستوى"
+  [visible]="levelOpen()"
+  (visibleChange)="levelOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!levelBusy()"
+  [closeOnEscape]="!levelBusy()"
+  [dismissableMask]="!levelBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <p class="dlg-note">
+    الطالب: <strong>{{ student().fullName }}</strong>
+  </p>
+
+  <div class="form-field">
+    <label for="act-level">المستوى الجديد</label>
+    <select id="act-level" class="form-input" [formControl]="levelControl">
+      <option [ngValue]="null" disabled>اختر المستوى</option>
+      @for (l of levels(); track l.id) {
+        <option [ngValue]="l.id">{{ l.name }}</option>
+      }
+    </select>
+    <span class="form-hint"
+      >يرى الطالب كورسات المستوى الجديد في الاستكشاف، وتبقى كورساته المسجَّل فيها متاحة.</span
+    >
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="levelOpen.set(false)"
+      [disabled]="levelBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--primary"
+      (click)="saveLevel()"
+      [disabled]="levelBusy() || !canSaveLevel()"
+    >
+      @if (levelBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>حفظ</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- إعادة تعيين كلمة المرور -->
+<p-dialog
+  header="إعادة تعيين كلمة المرور"
+  [visible]="pwdOpen()"
+  (visibleChange)="pwdOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!pwdBusy()"
+  [closeOnEscape]="!pwdBusy()"
+  [dismissableMask]="!pwdBusy()"
+  [style]="{ width: '480px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <p class="dlg-note">
+    الطالب: <strong>{{ student().fullName }}</strong>
+  </p>
+
+  @if (pwdError()) {
+    <div class="alert" role="alert">
+      <i class="pi pi-exclamation-circle"></i><span>{{ pwdError() }}</span>
+    </div>
+  }
+
+  <div class="form-field">
+    <label for="act-pwd">كلمة المرور الجديدة</label>
+    <div class="pwd">
+      <input
+        id="act-pwd"
+        class="form-input"
+        [class.is-invalid]="pwdControl.touched && pwdControl.invalid"
+        [type]="pwdVisible() ? 'text' : 'password'"
+        [formControl]="pwdControl"
+        dir="ltr"
+        autocomplete="new-password"
+        maxlength="64"
+      />
+      <button
+        type="button"
+        class="pwd__btn"
+        (click)="pwdVisible.update((v) => !v)"
+        [attr.aria-label]="pwdVisible() ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"
+      >
+        <i class="pi" [class.pi-eye]="!pwdVisible()" [class.pi-eye-slash]="pwdVisible()"></i>
+      </button>
+      <button
+        type="button"
+        class="pwd__btn"
+        (click)="copyPassword()"
+        aria-label="نسخ كلمة المرور"
+        [disabled]="!pwdControl.value"
+      >
+        <i class="pi pi-copy"></i>
+      </button>
+    </div>
+
+    <button type="button" class="btn btn--outline btn--sm gen" (click)="generate()">
+      <i class="pi pi-bolt"></i><span>توليد كلمة مرور</span>
+    </button>
+
+    <ul class="rules">
+      @for (r of pwdRules(); track r.label) {
+        <li [class.is-ok]="r.state === 'ok'" [class.is-bad]="r.state === 'bad'">
+          <i
+            class="pi"
+            [class.pi-check-circle]="r.state === 'ok'"
+            [class.pi-times-circle]="r.state === 'bad'"
+            [class.pi-circle]="r.state === 'idle'"
+          ></i>
+          <span>{{ r.label }}</span>
+        </li>
+      }
+    </ul>
+
+    <span class="form-hint">سيُطلب من الطالب تغييرها عند أول دخول، وسلّمها له بنفسك.</span>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="pwdOpen.set(false)"
+      [disabled]="pwdBusy()"
+    >
+      إلغاء
+    </button>
+    <button type="button" class="btn btn--primary" (click)="savePassword()" [disabled]="pwdBusy()">
+      @if (pwdBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>إعادة التعيين</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد التعطيل -->
+<p-dialog
+  header="تعطيل الحساب"
+  [visible]="disableOpen()"
+  (visibleChange)="disableOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!statusBusy()"
+  [closeOnEscape]="!statusBusy()"
+  [dismissableMask]="!statusBusy()"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-ban"></i></span>
+    <h3>هل تريد تعطيل حساب «{{ student().fullName }}»؟</h3>
+    <p>لن يتمكن من الدخول، وسيُسحب أي جلسة مفتوحة له. تقدر تفعّله في أي وقت.</p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="disableOpen.set(false)"
+      [disabled]="statusBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--warning"
+      (click)="confirmDisable()"
+      [disabled]="statusBusy()"
+    >
+      @if (statusBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، عطّل</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد الحذف -->
+<p-dialog
+  header="حذف الطالب"
+  [visible]="deleteOpen()"
+  (visibleChange)="deleteOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!deleteBusy()"
+  [closeOnEscape]="!deleteBusy()"
+  [dismissableMask]="!deleteBusy()"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف الطالب «{{ student().fullName }}»؟</h3>
+    <p>لن يتمكن من الدخول بعد الحذف، ولن يظهر في القوائم.</p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="deleteOpen.set(false)"
+      [disabled]="deleteBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDelete()"
+      [disabled]="deleteBusy()"
+    >
+      @if (deleteBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

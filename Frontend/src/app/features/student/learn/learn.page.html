@@ -1,0 +1,294 @@
+<section class="page">
+  <a class="back" routerLink="/student/my-courses"><i class="pi pi-arrow-right"></i> كورساتي</a>
+
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-lock]="err.kind === 'notEnrolled'"
+        [class.pi-book]="err.kind === 'notfound'"
+        [class.pi-exclamation-triangle]="err.kind === 'other'"
+      ></i>
+      <h2>
+        @switch (err.kind) {
+          @case ('notEnrolled') {
+            أنت غير مسجّل في هذا الكورس
+          }
+          @case ('notfound') {
+            الكورس غير موجود
+          }
+          @default {
+            تعذّر تحميل الكورس
+          }
+        }
+      </h2>
+      @if (err.kind === 'other') {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.kind === 'notEnrolled') {
+        <a class="btn btn--primary" [routerLink]="['/student/courses', courseId]"
+          ><i class="pi pi-key"></i><span>الانضمام بالكود</span></a
+        >
+      } @else if (err.kind === 'other') {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      } @else {
+        <a class="btn btn--primary" routerLink="/student/my-courses"><span>كورساتي</span></a>
+      }
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (data(); as d) {
+    <header class="card top">
+      <div class="top__t">
+        <h1>{{ d.title }}</h1>
+      </div>
+      <div class="prog">
+        <div class="prog__top">
+          <span>تقدّمك في الكورس</span><strong>{{ progress().toFixed(0) }}%</strong>
+        </div>
+        <div
+          class="bar"
+          role="progressbar"
+          [attr.aria-valuenow]="progress()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <span [style.width.%]="progress()" [class.is-done]="progress() >= 100"></span>
+        </div>
+      </div>
+      <button type="button" class="btn btn--secondary top__menu" (click)="drawerOpen.set(true)">
+        <i class="pi pi-list"></i><span>المنهج</span>
+      </button>
+    </header>
+
+    @if (flat().length === 0) {
+      <div class="card state">
+        <i class="pi pi-folder-open state__icon state__icon--muted"></i>
+        <h2>لا توجد دروس في هذا الكورس بعد</h2>
+        <p>المدرس لسه ما أضافش دروس. تقدر ترجع لاحقًا.</p>
+      </div>
+    } @else {
+      <div class="layout">
+        <main class="main">
+          @if (current(); as c) {
+            <div class="lhead">
+              <span class="chip">القسم {{ c.sectionNo }}: {{ c.sectionTitle }}</span>
+              <h2>{{ c.lesson.title }}</h2>
+              <div class="lhead__meta">
+                <span class="chip chip--gray"
+                  ><i class="pi" [class]="'pi-' + icon(c.lesson.lessonType)"></i>
+                  {{ label(c.lesson.lessonType) }}</span
+                >
+                @if (c.lesson.lessonType === 'Video' && duration(c.lesson.durationSeconds)) {
+                  <span class="chip chip--gray" dir="ltr"
+                    ><i class="pi pi-clock"></i> {{ duration(c.lesson.durationSeconds) }}</span
+                  >
+                }
+                <span class="muted">الدرس {{ index() + 1 }} من {{ flat().length }}</span>
+              </div>
+            </div>
+
+            @for (l of [c.lesson]; track l.id) {
+              <app-lesson-viewer [lesson]="l" />
+            }
+
+            <div class="actions">
+              <button
+                type="button"
+                class="btn btn--secondary"
+                [disabled]="!prev()"
+                (click)="select(prev()!.lesson.id!)"
+              >
+                <i class="pi pi-arrow-right"></i><span>الدرس السابق</span>
+              </button>
+
+              @if (currentDone()) {
+                <span class="done"><i class="pi pi-check-circle"></i> تم إتمام الدرس</span>
+              } @else {
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  (click)="complete()"
+                  [disabled]="completing()"
+                >
+                  @if (completing()) {
+                    <i class="pi pi-spinner pi-spin"></i>
+                  } @else {
+                    <i class="pi pi-check-circle"></i>
+                  }
+                  <span>{{ next() ? 'إتمام الدرس والانتقال للتالي' : 'إتمام الدرس' }}</span>
+                </button>
+              }
+
+              <button
+                type="button"
+                class="btn btn--secondary"
+                [disabled]="!next()"
+                (click)="select(next()!.lesson.id!)"
+              >
+                <span>الدرس التالي</span><i class="pi pi-arrow-left"></i>
+              </button>
+            </div>
+          }
+
+          @if (completed()) {
+            <article class="card finish">
+              <span class="finish__icon"><i class="pi pi-verified"></i></span>
+              <div>
+                <h3>أنهيت الكورس 🎉</h3>
+                <p>
+                  أتممت كل المطلوب.
+                  @if (certAvailable()) {
+                    شهادتك جاهزة للاستلام.
+                  } @else {
+                    راجع شهاداتك لو الكورس بيمنح شهادة.
+                  }
+                </p>
+              </div>
+              <div class="finish__a">
+                <a class="btn btn--primary btn--sm" routerLink="/student/certificates"
+                  ><i class="pi pi-verified"></i><span>الشهادات</span></a
+                >
+                <a
+                  class="btn btn--outline btn--sm"
+                  [routerLink]="['/student/courses', courseId, 'review']"
+                  ><i class="pi pi-star"></i><span>قيّم الكورس</span></a
+                >
+              </div>
+            </article>
+          } @else if (progress() >= 100) {
+            <p class="tip">
+              <i class="pi pi-info-circle"></i> أنهيت كل الدروس. لو فيه اختبارات مطلوبة لسه ما نجحتش
+              فيها هتلاقيها في المنهج.
+            </p>
+          }
+        </main>
+
+        <aside class="card aside"><ng-container *ngTemplateOutlet="curriculum" /></aside>
+      </div>
+    }
+  }
+</section>
+
+<ng-template #curriculum>
+  @if (data(); as d) {
+    <h2 class="cur__title">
+      <i class="pi pi-book"></i> منهج الكورس <small>{{ doneCount() }} من {{ flat().length }}</small>
+    </h2>
+
+    <div class="cur">
+      @for (s of d.sections ?? []; track s.id; let i = $index) {
+        <section class="csec">
+          <button
+            type="button"
+            class="csec__head"
+            (click)="toggle(s.id!)"
+            [attr.aria-expanded]="isOpen(s.id!)"
+          >
+            <span class="csec__no">{{ i + 1 }}</span>
+            <span class="csec__t"
+              ><strong>{{ s.title }}</strong
+              ><small>{{ sectionDone(s) }} من {{ (s.lessons ?? []).length }} دروس</small></span
+            >
+            <i
+              class="pi"
+              [class.pi-chevron-up]="isOpen(s.id!)"
+              [class.pi-chevron-down]="!isOpen(s.id!)"
+            ></i>
+          </button>
+
+          @if (isOpen(s.id!)) {
+            <ul class="citems">
+              @for (l of s.lessons ?? []; track l.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="citem"
+                    [class.is-current]="l.id === currentId()"
+                    (click)="select(l.id!)"
+                    [attr.aria-current]="l.id === currentId() ? 'true' : null"
+                  >
+                    <span class="mark" [class.is-done]="isDone(l.id!)">
+                      @if (isDone(l.id!)) {
+                        <i class="pi pi-check"></i>
+                      } @else {
+                        <i class="pi" [class]="'pi-' + icon(l.lessonType)"></i>
+                      }
+                    </span>
+                    <span class="citem__t">{{ l.title }}</span>
+                    @if (l.lessonType === 'Video' && duration(l.durationSeconds)) {
+                      <small dir="ltr">{{ duration(l.durationSeconds) }}</small>
+                    }
+                  </button>
+                </li>
+              }
+              @for (q of s.quizzes ?? []; track q.id) {
+                <li>
+                  <a
+                    class="citem citem--quiz"
+                    [routerLink]="['/student/quizzes', q.id]"
+                    (click)="drawerOpen.set(false)"
+                  >
+                    <span class="mark"><i class="pi pi-file-edit"></i></span>
+                    <span class="citem__t">{{ q.title }}</span>
+                    @if (q.isPassed) {
+                      <span class="chip chip--success">ناجح</span>
+                    } @else if (q.attemptsLeft != null) {
+                      <span class="chip">متبقي {{ q.attemptsLeft }}</span>
+                    }
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+
+      @if ((d.generalQuizzes ?? []).length) {
+        <section class="csec">
+          <div class="csec__head csec__head--static">
+            <span class="csec__no csec__no--cert"><i class="pi pi-verified"></i></span>
+            <span class="csec__t"><strong>اختبارات عامة</strong></span>
+          </div>
+          <ul class="citems">
+            @for (q of d.generalQuizzes ?? []; track q.id) {
+              <li>
+                <a
+                  class="citem citem--quiz"
+                  [routerLink]="['/student/quizzes', q.id]"
+                  (click)="drawerOpen.set(false)"
+                >
+                  <span class="mark"><i class="pi pi-file-edit"></i></span>
+                  <span class="citem__t">{{ q.title }}</span>
+                  @if (q.isPassed) {
+                    <span class="chip chip--success">ناجح</span>
+                  } @else if (q.attemptsLeft != null) {
+                    <span class="chip">متبقي {{ q.attemptsLeft }}</span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+</ng-template>
+
+<!-- المنهج على الموبايل -->
+<p-dialog
+  header="منهج الكورس"
+  position="bottom"
+  [visible]="drawerOpen()"
+  (visibleChange)="drawerOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [style]="{ width: '100vw', 'max-height': '82vh' }"
+  appendTo="body"
+>
+  <ng-container *ngTemplateOutlet="curriculum" />
+</p-dialog>

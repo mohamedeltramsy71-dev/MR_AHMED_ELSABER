@@ -1,0 +1,195 @@
+@use '../../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  font-weight: 700;
+}
+
+.head {
+  h1 {
+    margin: 0;
+    color: var(--primary-900);
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    @include up($bp-lg) {
+      font-size: var(--fs-3xl);
+    }
+  }
+  p {
+    margin: var(--space-1) 0 0;
+    color: var(--text-muted);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+
+  @include up($bp-md) {
+    padding: var(--space-6);
+  }
+}
+
+.req {
+  color: var(--error-600);
+}
+
+select.form-input {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2377777F' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat left 1rem center;
+  cursor: pointer;
+}
+
+.form-input--area {
+  min-height: 0;
+  padding: var(--space-3) var(--space-4);
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--error-200);
+  border-radius: var(--radius-md);
+  background: var(--error-50);
+  color: var(--error-700);
+  font-size: var(--fs-sm);
+}
+
+.switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--gray-50);
+  cursor: pointer;
+
+  strong {
+    display: block;
+  }
+  small {
+    color: var(--text-muted);
+  }
+}
+
+.hint-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--primary-50);
+  color: var(--primary-800);
+  font-size: var(--fs-sm);
+
+  .pi {
+    margin-top: 3px;
+    color: var(--primary-600);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
+
+  @include up($bp-md) {
+    flex-direction: row;
+  }
+  .btn {
+    width: 100%;
+    @include up($bp-md) {
+      width: auto;
+    }
+  }
+  .is-disabled {
+    pointer-events: none;
+    opacity: 0.55;
+  }
+}
+
+.state {
+  align-items: center;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    color: var(--primary-900);
+  }
+  p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+}
+
+.state__icon {
+  font-size: 2.25rem;
+  color: var(--warning-500);
+  &--muted {
+    color: var(--primary-300);
+  }
+}
+
+.skeleton-card {
+  min-height: 420px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.skeleton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

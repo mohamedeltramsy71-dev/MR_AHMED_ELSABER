@@ -1,0 +1,361 @@
+<section class="page">
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-file-edit]="err.notFound"
+        [class.pi-exclamation-triangle]="!err.notFound"
+      ></i>
+      <h2>{{ err.notFound ? 'الاختبار غير موجود أو غير متاح' : 'تعذّر تحميل الاختبار' }}</h2>
+      @if (!err.notFound) {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.notFound) {
+        <a class="btn btn--primary" routerLink="/student/my-courses"><span>كورساتي</span></a>
+      } @else {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      }
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (quiz(); as qz) {
+    @if (attempt(); as a) {
+      <!-- ===== جلسة الاختبار ===== -->
+      <div
+        class="bar card"
+        [class.is-warn]="timeState() === 'warn'"
+        [class.is-danger]="timeState() === 'danger'"
+      >
+        <div class="bar__t">
+          <strong>{{ a.title }}</strong
+          ><small>سؤال {{ index() + 1 }} من {{ questions().length }}</small>
+        </div>
+
+        <div class="bar__prog">
+          <div class="meter"><span [style.width.%]="progressPct()"></span></div>
+          <small>أجبت عن {{ answeredCount() }} من {{ questions().length }}</small>
+        </div>
+
+        @if (remaining() !== null) {
+          <div class="timer" role="timer" [attr.aria-label]="'الوقت المتبقي ' + clock()">
+            <i class="pi pi-clock"></i><span dir="ltr">{{ clock() }}</span>
+          </div>
+        }
+
+        <button
+          type="button"
+          class="btn btn--danger btn--sm"
+          (click)="askSubmit()"
+          [disabled]="submitting()"
+        >
+          @if (submitting()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          } @else {
+            <i class="pi pi-send"></i>
+          }
+          <span>تسليم</span>
+        </button>
+      </div>
+
+      @if (submitError()) {
+        <div class="alert" role="alert">
+          <i class="pi pi-exclamation-circle"></i><span>{{ submitError() }}</span>
+        </div>
+      }
+
+      <div class="layout">
+        <main class="main">
+          @if (q(); as qq) {
+            <article class="card qcard">
+              <header class="qcard__head">
+                <span class="chip">سؤال {{ index() + 1 }} من {{ questions().length }}</span>
+                <span class="chip chip--sky">{{ qq.points | number: '1.0-2' }} درجة</span>
+                <span class="hint">{{ hint(qq) }}</span>
+                <button
+                  type="button"
+                  class="flag"
+                  [class.is-on]="flags().has(qq.id!)"
+                  (click)="toggleFlag(qq.id!)"
+                  [attr.aria-pressed]="flags().has(qq.id!)"
+                >
+                  <i
+                    class="pi"
+                    [class.pi-bookmark-fill]="flags().has(qq.id!)"
+                    [class.pi-bookmark]="!flags().has(qq.id!)"
+                  ></i
+                  ><span>للمراجعة</span>
+                </button>
+              </header>
+
+              <p class="qtext" dir="auto">{{ qq.text }}</p>
+              @if (qq.imageUrl) {
+                <img
+                  class="qimg"
+                  [src]="qq.imageUrl"
+                  alt=""
+                  (error)="$any($event.target).hidden = true"
+                />
+              }
+
+              <div class="opts" [attr.role]="multi(qq) ? 'group' : 'radiogroup'">
+                @for (o of qq.options ?? []; track o.id; let i = $index) {
+                  <button
+                    type="button"
+                    class="opt"
+                    [class.is-sel]="isSel(qq.id!, o.id!)"
+                    [attr.role]="multi(qq) ? 'checkbox' : 'radio'"
+                    [attr.aria-checked]="isSel(qq.id!, o.id!)"
+                    (click)="pick(qq, o.id!)"
+                  >
+                    <span class="opt__mark" [class.opt__mark--box]="multi(qq)">
+                      @if (isSel(qq.id!, o.id!)) {
+                        <i class="pi pi-check"></i>
+                      }
+                    </span>
+                    <span class="opt__t" dir="auto">{{ o.text }}</span>
+                  </button>
+                }
+              </div>
+
+              <footer class="qcard__foot">
+                <button
+                  type="button"
+                  class="btn btn--secondary"
+                  [disabled]="index() === 0"
+                  (click)="go(index() - 1)"
+                >
+                  <i class="pi pi-arrow-right"></i><span>السابق</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--ghost"
+                  (click)="clearAnswer(qq)"
+                  [disabled]="!isAnswered(qq)"
+                >
+                  <i class="pi pi-eraser"></i><span>مسح الإجابة</span>
+                </button>
+                @if (index() < questions().length - 1) {
+                  <button type="button" class="btn btn--primary" (click)="go(index() + 1)">
+                    <span>التالي</span><i class="pi pi-arrow-left"></i>
+                  </button>
+                } @else {
+                  <button type="button" class="btn btn--primary" (click)="askSubmit()">
+                    <i class="pi pi-send"></i><span>مراجعة وتسليم</span>
+                  </button>
+                }
+              </footer>
+            </article>
+          }
+          <p class="saved">
+            <i class="pi pi-info-circle"></i> إجاباتك بتتحفظ في متصفحك كمسودة، وبتتبعت للمدرس لما
+            تسلّم.
+          </p>
+        </main>
+
+        <aside class="card aside">
+          <button
+            type="button"
+            class="aside__toggle"
+            (click)="navOpen.update((v) => !v)"
+            [attr.aria-expanded]="navOpen()"
+          >
+            <span><i class="pi pi-th-large"></i> خريطة الأسئلة</span>
+            <i
+              class="pi"
+              [class.pi-chevron-up]="navOpen()"
+              [class.pi-chevron-down]="!navOpen()"
+            ></i>
+          </button>
+          <div class="aside__body" [class.is-open]="navOpen()">
+            <div class="map">
+              @for (x of questions(); track x.id; let i = $index) {
+                <button
+                  type="button"
+                  class="map__n"
+                  [class.is-cur]="i === index()"
+                  [class.is-done]="isAnswered(x)"
+                  [class.is-flag]="flags().has(x.id!)"
+                  (click)="go(i)"
+                  [attr.aria-label]="
+                    'السؤال ' + (i + 1) + (isAnswered(x) ? ' تمت الإجابة' : ' بدون إجابة')
+                  "
+                  [attr.aria-current]="i === index() ? 'true' : null"
+                >
+                  {{ i + 1 }}
+                </button>
+              }
+            </div>
+            <ul class="legend">
+              <li><span class="dot dot--done"></span> تمت الإجابة</li>
+              <li><span class="dot dot--cur"></span> السؤال الحالي</li>
+              <li><span class="dot dot--flag"></span> للمراجعة</li>
+              <li><span class="dot"></span> بدون إجابة</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    } @else {
+      <!-- ===== شاشة البدء ===== -->
+      <a class="back" [routerLink]="['/student/learn', qz.courseId]"
+        ><i class="pi pi-arrow-right"></i> الرجوع لمشغّل الكورس</a
+      >
+
+      <header class="card intro">
+        <span class="intro__icon"><i class="pi pi-file-edit"></i></span>
+        <div class="intro__t">
+          <h1>{{ qz.title }}</h1>
+          @if (qz.description) {
+            <p>{{ qz.description }}</p>
+          }
+        </div>
+        @if (qz.isPassed) {
+          <span class="chip chip--success"
+            ><i class="pi pi-check-circle"></i> نجحت في هذا الاختبار</span
+          >
+        }
+      </header>
+
+      <div class="facts">
+        <div class="fact">
+          <i class="pi pi-percentage"></i><strong>{{ qz.passingPercent }}%</strong
+          ><span>نسبة النجاح المطلوبة</span>
+        </div>
+        <div class="fact">
+          <i class="pi pi-clock"></i
+          ><strong>{{ qz.timeLimitMinutes ? qz.timeLimitMinutes + ' دقيقة' : 'بدون وقت' }}</strong
+          ><span>مدة الاختبار</span>
+        </div>
+        <div class="fact">
+          <i class="pi pi-list"></i><strong>{{ qz.questionsCount }}</strong
+          ><span>عدد الأسئلة</span>
+        </div>
+        <div class="fact">
+          <i class="pi pi-star"></i><strong>{{ qz.totalPoints | number: '1.0-2' }}</strong
+          ><span>إجمالي الدرجات</span>
+        </div>
+        <div class="fact">
+          <i class="pi pi-replay"></i
+          ><strong>{{ qz.attemptsLeft != null ? qz.attemptsLeft : 'غير محدودة' }}</strong
+          ><span>المحاولات المتبقية</span>
+        </div>
+        <div class="fact">
+          <i class="pi pi-chart-line"></i
+          ><strong>{{
+            qz.bestPercent != null ? (qz.bestPercent | number: '1.0-1') + '%' : '—'
+          }}</strong
+          ><span>أفضل نتيجة سابقة</span>
+        </div>
+      </div>
+
+      <section class="card start">
+        @if (exhausted()) {
+          <div class="warn">
+            <i class="pi pi-ban"></i>
+            <div>
+              <strong>استنفدت كل المحاولات المسموحة</strong
+              ><span>مفيش محاولات متبقية لهذا الاختبار.</span>
+            </div>
+          </div>
+          <a class="btn btn--secondary" [routerLink]="['/student/learn', qz.courseId]"
+            ><span>الرجوع للكورس</span></a
+          >
+        } @else {
+          @if (qz.openAttemptId) {
+            <div class="warn warn--info">
+              <i class="pi pi-history"></i>
+              <div>
+                <strong>عندك محاولة مفتوحة</strong>
+                <span>
+                  @if (qz.openAttemptEndsAt) {
+                    وقتها بينتهي الساعة {{ timeOf(qz.openAttemptEndsAt) }}.
+                  } @else {
+                    تقدر تكمّلها.
+                  }
+                </span>
+              </div>
+            </div>
+          }
+          @if (startError()) {
+            <div class="alert" role="alert">
+              <i class="pi pi-exclamation-circle"></i><span>{{ startError() }}</span>
+            </div>
+          }
+          <button
+            type="button"
+            class="btn btn--primary btn--lg"
+            (click)="start()"
+            [disabled]="starting()"
+          >
+            @if (starting()) {
+              <i class="pi pi-spinner pi-spin"></i>
+            } @else {
+              <i class="pi pi-play"></i>
+            }
+            <span>{{ qz.openAttemptId ? 'استكمال المحاولة' : 'ابدأ الاختبار' }}</span>
+          </button>
+        }
+      </section>
+
+      <section class="card rules">
+        <h2><i class="pi pi-list-check"></i> قبل ما تبدأ</h2>
+        <ul>
+          <li>إجاباتك بتتبعت للتصحيح لما تضغط «تسليم» (أو تلقائيًا لما الوقت يخلص).</li>
+          <li>
+            لو حدّثت الصفحة أثناء الحل، ارجع واضغط «استكمال المحاولة» وهنرجّعلك إجاباتك المحفوظة في
+            المتصفح.
+          </li>
+          <li>بتقدر تتنقل بين الأسئلة وتعدّل إجاباتك وتعلّم الأسئلة «للمراجعة» قبل التسليم.</li>
+          <li>اللي بيتحسب لك في شرط النجاح هو أعلى نتيجة وصلت لها.</li>
+        </ul>
+      </section>
+    }
+  }
+</section>
+
+<!-- تأكيد التسليم -->
+<p-dialog
+  header="تسليم الاختبار"
+  [visible]="confirmOpen()"
+  (visibleChange)="confirmOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '480px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon" [class.confirm__icon--ok]="unanswered().length === 0"
+      ><i
+        class="pi"
+        [class.pi-send]="unanswered().length === 0"
+        [class.pi-exclamation-triangle]="unanswered().length > 0"
+      ></i
+    ></span>
+    @if (unanswered().length) {
+      <h3>لسه فيه {{ unanswered().length }} سؤال بدون إجابة</h3>
+      <p>تقدر ترجع لهم قبل التسليم:</p>
+      <div class="jump">
+        @for (i of unanswered(); track i) {
+          <button type="button" (click)="go(i)">{{ i + 1 }}</button>
+        }
+      </div>
+    } @else {
+      <h3>هل تريد تسليم الاختبار؟</h3>
+      <p>أجبت عن كل الأسئلة. بعد التسليم مش هتقدر تعدّل إجاباتك.</p>
+    }
+  </div>
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="confirmOpen.set(false)">
+      متابعة الحل
+    </button>
+    <button type="button" class="btn btn--primary" (click)="submit()" [disabled]="submitting()">
+      @if (submitting()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، سلّم</span>
+    </button>
+  </ng-template>
+</p-dialog>

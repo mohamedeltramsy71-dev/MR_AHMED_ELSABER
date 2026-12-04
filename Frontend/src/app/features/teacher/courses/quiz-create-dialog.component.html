@@ -1,0 +1,171 @@
+<p-dialog
+  header="إضافة اختبار"
+  [visible]="true"
+  (visibleChange)="$event || closed.emit()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!saving()"
+  [closeOnEscape]="!saving()"
+  [dismissableMask]="false"
+  [style]="{ width: '620px' }"
+  [breakpoints]="{ '640px': '96vw' }"
+  appendTo="body"
+>
+  <form id="quiz-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    @if (formError()) {
+      <div class="alert" role="alert">
+        <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+      </div>
+    }
+
+    <div class="form-field">
+      <label for="qz-title">عنوان الاختبار <b class="req">*</b></label>
+      <input
+        id="qz-title"
+        class="form-input"
+        [class.is-invalid]="errorOf('title')"
+        formControlName="title"
+        maxlength="200"
+        autocomplete="off"
+        placeholder="مثال: اختبار المتغيرات وأنواع البيانات"
+      />
+      @if (errorOf('title'); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="qz-desc">وصف مختصر <small>(اختياري)</small></label>
+      <textarea
+        id="qz-desc"
+        class="form-input form-input--area"
+        rows="2"
+        maxlength="1000"
+        [class.is-invalid]="errorOf('description')"
+        formControlName="description"
+        placeholder="يظهر للطالب قبل ما يبدأ الاختبار"
+      ></textarea>
+      @if (errorOf('description'); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+
+    <div class="grid">
+      <div class="form-field">
+        <label for="qz-section">القسم التابع له</label>
+        <select id="qz-section" class="form-input" formControlName="sectionId">
+          <option [ngValue]="null">اختبار عام للكورس</option>
+          @for (s of sections(); track s.id) {
+            <option [ngValue]="s.id">{{ s.title }}</option>
+          }
+        </select>
+        <span class="form-hint">اتركه "عام" لو الاختبار مش تابع لقسم معيّن.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="qz-pass">نسبة النجاح المطلوبة (%) <b class="req">*</b></label>
+        <input
+          id="qz-pass"
+          class="form-input"
+          type="number"
+          min="1"
+          max="100"
+          inputmode="numeric"
+          dir="ltr"
+          [class.is-invalid]="errorOf('passingPercent')"
+          formControlName="passingPercent"
+        />
+        @if (errorOf('passingPercent'); as msg) {
+          <span class="form-error" role="alert">{{ msg }}</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="qz-time">مدة الاختبار (بالدقائق)</label>
+        <input
+          id="qz-time"
+          class="form-input"
+          type="number"
+          min="1"
+          inputmode="numeric"
+          dir="ltr"
+          [class.is-invalid]="errorOf('timeLimitMinutes')"
+          formControlName="timeLimitMinutes"
+          placeholder="بدون وقت"
+        />
+        @if (errorOf('timeLimitMinutes'); as msg) {
+          <span class="form-error" role="alert">{{ msg }}</span>
+        } @else {
+          <span class="form-hint">اتركه فاضي لو مفيش حد للوقت.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="qz-attempts">الحد الأقصى للمحاولات</label>
+        <input
+          id="qz-attempts"
+          class="form-input"
+          type="number"
+          min="1"
+          inputmode="numeric"
+          dir="ltr"
+          [class.is-invalid]="errorOf('maxAttempts')"
+          formControlName="maxAttempts"
+          placeholder="غير محدود"
+        />
+        @if (errorOf('maxAttempts'); as msg) {
+          <span class="form-error" role="alert">{{ msg }}</span>
+        } @else {
+          <span class="form-hint">بيتحسب للطالب أعلى نتيجة وصل لها.</span>
+        }
+      </div>
+    </div>
+
+    <label class="switch-row">
+      <input
+        type="checkbox"
+        class="switch"
+        role="switch"
+        formControlName="isRequiredForCertificate"
+      />
+      <span>
+        <strong>مطلوب لإصدار الشهادة</strong>
+        <small>لازم الطالب ينجح فيه عشان يُعتبر الكورس منتهيًا وتتاح له الشهادة.</small>
+      </span>
+    </label>
+
+    <label class="switch-row">
+      <input type="checkbox" class="switch" role="switch" formControlName="shuffleQuestions" />
+      <span>
+        <strong>ترتيب الأسئلة عشوائيًا</strong>
+        <small>كل طالب بيشوف الأسئلة بترتيب مختلف.</small>
+      </span>
+    </label>
+
+    <label class="switch-row">
+      <input type="checkbox" class="switch" role="switch" formControlName="showCorrectAnswers" />
+      <span>
+        <strong>إظهار الإجابات الصحيحة بعد التسليم</strong>
+        <small>الطالب بيراجع إجاباته وشرح الإجابة الصحيحة بعد ما يسلّم.</small>
+      </span>
+    </label>
+
+    <p class="hint-box">
+      <i class="pi pi-lightbulb"></i> بعد الإنشاء تضيف الأسئلة من محرر الاختبار، والاختبار بيفضل
+      مسودة لحد ما تنشره.
+    </p>
+  </form>
+
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="closed.emit()" [disabled]="saving()">
+      إلغاء
+    </button>
+    <button type="submit" form="quiz-form" class="btn btn--primary" [disabled]="saving()">
+      @if (saving()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>إنشاء الاختبار</span>
+    </button>
+  </ng-template>
+</p-dialog>

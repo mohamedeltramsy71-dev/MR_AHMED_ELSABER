@@ -1,0 +1,311 @@
+<section class="k-page k-page--wide">
+  <header class="k-head">
+    <div>
+      <h1>التقييمات</h1>
+      <p>آراء طلابك في كل كورساتك.</p>
+    </div>
+  </header>
+
+  @if (summaryFailed()) {
+    <div class="k-card k-state">
+      <i class="pi pi-exclamation-triangle k-state__icon"></i>
+      <h2>تعذّر تحميل التقييمات</h2>
+      <button type="button" class="btn btn--outline" (click)="loadSummary(); reloadFeed()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!summary()) {
+    <div class="sum">
+      @for (s of skeletons; track s) {
+        <div class="k-card k-skel-box"><span class="k-skel"></span></div>
+      }
+    </div>
+  } @else if ((summary()?.count ?? 0) === 0) {
+    <div class="k-card k-state">
+      <span class="k-state__badge"><i class="pi pi-star"></i></span>
+      <h2>لا توجد تقييمات بعد</h2>
+      <p>التقييمات بتظهر لما الطلاب ينهوا الكورسات ويقدّموا رأيهم.</p>
+    </div>
+  } @else if (summary(); as s) {
+    <section class="sum" aria-label="ملخص التقييمات">
+      <article class="k-card box">
+        <h3>التقييم العام</h3>
+        <strong class="big">{{ s.averageRating ?? 0 | number: '1.1-1' }}</strong>
+        <span class="stars">
+          @for (i of stars; track i) {
+            <i
+              class="pi"
+              [class.pi-star-fill]="i <= avgRounded()"
+              [class.pi-star]="i > avgRounded()"
+            ></i>
+          }
+        </span>
+        <small>{{ s.count | number }} تقييم</small>
+      </article>
+      <article class="k-card box">
+        <h3>نسبة التوصية</h3>
+        @if (s.recommendPercent != null) {
+          <strong class="big">{{ s.recommendPercent | number: '1.0-0' }}%</strong>
+          <div class="k-bar w"><span [style.width.%]="s.recommendPercent"></span></div>
+          <small>من الطلاب بيوصوا بكورساتك</small>
+        } @else {
+          <strong class="big muted">—</strong><small>لم يجب أحد على سؤال التوصية</small>
+        }
+      </article>
+      <article class="k-card box">
+        <h3>جودة الكورسات</h3>
+        <ul class="q">
+          <li>
+            <div>
+              <span>المحتوى</span
+              ><strong>{{ s.avgContent != null ? (s.avgContent | number: '1.1-1') : '—' }}</strong>
+            </div>
+            <div class="k-bar"><span [style.width.%]="((s.avgContent ?? 0) / 5) * 100"></span></div>
+          </li>
+          <li>
+            <div>
+              <span>الشرح</span
+              ><strong>{{
+                s.avgExplanation != null ? (s.avgExplanation | number: '1.1-1') : '—'
+              }}</strong>
+            </div>
+            <div class="k-bar">
+              <span [style.width.%]="((s.avgExplanation ?? 0) / 5) * 100"></span>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="k-card box">
+        <h3>توزيع النجوم</h3>
+        <ul class="d">
+          @for (b of bars(); track b.star) {
+            <li>
+              <span class="d__s">{{ b.star }} <i class="pi pi-star-fill"></i></span>
+              <div class="k-bar warn"><span [style.width.%]="b.width"></span></div>
+              <span class="d__n">{{ b.n }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    </section>
+
+    @if (perCourse().length) {
+      <section aria-labelledby="pc-title">
+        <h2 id="pc-title" class="sec"><i class="pi pi-chart-bar"></i> تقييمات الكورسات</h2>
+        <div class="pc">
+          @for (c of perCourse(); track c.courseId) {
+            <a
+              class="k-card pc__c"
+              [routerLink]="['/teacher/courses', c.courseId]"
+              [queryParams]="{ tab: 'reviews' }"
+            >
+              <strong>{{ c.title }}</strong>
+              <span class="stars stars--sm">
+                @for (i of stars; track i) {
+                  <i
+                    class="pi"
+                    [class.pi-star-fill]="i <= rounded(c.average)"
+                    [class.pi-star]="i > rounded(c.average)"
+                  ></i>
+                }
+              </span>
+              <small class="k-muted"
+                >{{ c.average | number: '1.1-1' }} من 5 · {{ c.count }} تقييم</small
+              >
+              <span class="pc__go">فتح تقييمات الكورس <i class="pi pi-arrow-left"></i></span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="k-card k-filters" aria-label="تصفية التقييمات">
+      <select
+        class="form-input"
+        aria-label="الكورس"
+        [value]="courseId() ?? ''"
+        (change)="onCourse($any($event.target).value)"
+      >
+        <option value="">كل الكورسات</option>
+        @for (c of perCourse(); track c.courseId) {
+          <option [value]="c.courseId">{{ c.title }}</option>
+        }
+      </select>
+      <select
+        class="form-input"
+        aria-label="التقييم"
+        [value]="rating() ?? ''"
+        (change)="onRating($any($event.target).value)"
+      >
+        <option value="">كل التقييمات</option>
+        @for (i of [5, 4, 3, 2, 1]; track i) {
+          <option [value]="i">{{ i }} نجوم</option>
+        }
+      </select>
+      <label class="check"
+        ><input
+          type="checkbox"
+          class="switch"
+          role="switch"
+          [checked]="withComment()"
+          (change)="onComment($any($event.target).checked)"
+        /><span>فيه تعليق فقط</span></label
+      >
+      <label class="check"
+        ><input
+          type="checkbox"
+          class="switch"
+          role="switch"
+          [checked]="unseenOnly()"
+          (change)="onUnseen($any($event.target).checked)"
+        /><span
+          >الجديدة فقط
+          @if (unseen() > 0) {
+            ({{ unseen() }})
+          }
+        </span></label
+      >
+      @if (hasFilters()) {
+        <button type="button" class="reset" (click)="reset()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      }
+      @if (unseen() > 0) {
+        <button
+          type="button"
+          class="btn btn--outline all"
+          (click)="markAll()"
+          [disabled]="markAllBusy()"
+        >
+          @if (markAllBusy()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          } @else {
+            <i class="pi pi-check-circle"></i>
+          }
+          <span>تعليم الكل كمقروء</span>
+        </button>
+      }
+    </section>
+
+    @if (failed()) {
+      <div class="k-card k-state">
+        <i class="pi pi-exclamation-triangle k-state__icon"></i>
+        <h2>تعذّر تحميل التقييمات</h2>
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      </div>
+    } @else if (!data()) {
+      <div class="k-card k-skel-box"><span class="k-skel"></span></div>
+    } @else if (items().length === 0) {
+      <div class="k-card k-state">
+        <i class="pi pi-search k-state__icon k-state__icon--muted"></i>
+        <h2>لا توجد مراجعات تطابق هذا الفلتر</h2>
+        <button type="button" class="btn btn--outline" (click)="reset()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      </div>
+    } @else {
+      <div class="feed" [class.is-loading]="loading()" [attr.aria-busy]="loading()">
+        @for (r of items(); track r.id) {
+          <article class="k-card rv" [class.rv--new]="!r.isSeen">
+            <header class="rv__h">
+              @if (r.student; as st) {
+                <a class="who" [routerLink]="['/teacher/students', st.id]"
+                  ><span class="k-av">{{ (st.fullName ?? '').charAt(0) }}</span
+                  ><strong>{{ st.fullName }}</strong></a
+                >
+              } @else {
+                <span class="who"
+                  ><span class="k-av anon"><i class="pi pi-eye-slash"></i></span
+                  ><span class="who__t"
+                    ><strong>طالب مجهول</strong><small>اختار إخفاء هويته</small></span
+                  ></span
+                >
+              }
+              <div class="rv__m">
+                @if (!r.isSeen) {
+                  <span class="k-chip k-chip--success">جديد</span>
+                }
+                <small [attr.title]="date(r.createdAt)">{{ ago(r.createdAt) }}</small>
+              </div>
+            </header>
+
+            <div class="rv__r">
+              <span class="stars stars--sm">
+                @for (i of stars; track i) {
+                  <i
+                    class="pi"
+                    [class.pi-star-fill]="i <= (r.rating ?? 0)"
+                    [class.pi-star]="i > (r.rating ?? 0)"
+                  ></i>
+                }
+              </span>
+              <span class="k-chip k-chip--gray"
+                ><i class="pi pi-book"></i> {{ r.courseTitle }}</span
+              >
+              @if (r.contentRating) {
+                <span class="k-chip">المحتوى {{ r.contentRating }}/5</span>
+              }
+              @if (r.explanationRating) {
+                <span class="k-chip">الشرح {{ r.explanationRating }}/5</span>
+              }
+              @if (r.wouldRecommend === true) {
+                <span class="k-chip k-chip--success"><i class="pi pi-thumbs-up"></i> يوصي</span>
+              }
+              @if (r.wouldRecommend === false) {
+                <span class="k-chip k-chip--error"><i class="pi pi-thumbs-down"></i> لا يوصي</span>
+              }
+            </div>
+
+            @if (r.likedText || r.improveText) {
+              <div class="rv__t">
+                @if (r.likedText) {
+                  <div class="txt txt--ok">
+                    <h4><i class="pi pi-heart-fill"></i> ما أعجبني</h4>
+                    <p>{{ r.likedText }}</p>
+                  </div>
+                }
+                @if (r.improveText) {
+                  <div class="txt txt--warn">
+                    <h4><i class="pi pi-lightbulb"></i> ما يحتاج تحسين</h4>
+                    <p>{{ r.improveText }}</p>
+                  </div>
+                }
+              </div>
+            } @else {
+              <p class="k-muted">لم يكتب تعليقًا.</p>
+            }
+
+            @if (!r.isSeen) {
+              <footer class="rv__f">
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm"
+                  (click)="markSeen(r)"
+                  [disabled]="isBusy(r.id)"
+                >
+                  @if (isBusy(r.id)) {
+                    <i class="pi pi-spinner pi-spin"></i>
+                  } @else {
+                    <i class="pi pi-check"></i>
+                  }
+                  <span>تعليم كمقروء</span>
+                </button>
+              </footer>
+            }
+          </article>
+        }
+      </div>
+      <app-pager
+        [page]="page()"
+        [pageSize]="effectiveSize()"
+        [total]="total()"
+        [sizes]="sizes"
+        noun="تقييم"
+        (pageChange)="goTo($event)"
+        (sizeChange)="onSize($event)"
+      />
+    }
+  }
+</section>

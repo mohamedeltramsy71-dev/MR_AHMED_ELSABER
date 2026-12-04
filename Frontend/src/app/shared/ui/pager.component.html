@@ -1,0 +1,52 @@
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <span class="pager__info"
+    >عرض {{ from() }}–{{ to() }} من {{ total() | number }} {{ noun() }}</span
+  >
+
+  <div class="pager__pages">
+    <button
+      type="button"
+      class="pager__btn"
+      [disabled]="page() === 1"
+      (click)="go(page() - 1)"
+      aria-label="الصفحة السابقة"
+    >
+      <i class="pi pi-chevron-right"></i>
+    </button>
+
+    @for (p of list(); track $index) {
+      @if (p === 0) {
+        <span class="pager__gap" aria-hidden="true">…</span>
+      } @else {
+        <button
+          type="button"
+          class="pager__btn"
+          [class.is-active]="p === page()"
+          [attr.aria-current]="p === page() ? 'page' : null"
+          (click)="go(p)"
+        >
+          {{ p }}
+        </button>
+      }
+    }
+
+    <button
+      type="button"
+      class="pager__btn"
+      [disabled]="page() === pages()"
+      (click)="go(page() + 1)"
+      aria-label="الصفحة التالية"
+    >
+      <i class="pi pi-chevron-left"></i>
+    </button>
+  </div>
+
+  <label class="pager__size">
+    <span>عرض في الصفحة</span>
+    <select class="form-input" (change)="sizeChange.emit(+$any($event.target).value)">
+      @for (s of sizes(); track s) {
+        <option [value]="s" [selected]="s === pageSize()">{{ s }}</option>
+      }
+    </select>
+  </label>
+</nav>

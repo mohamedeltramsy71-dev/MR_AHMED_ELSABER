@@ -1,0 +1,116 @@
+<div class="vf">
+  <header class="vf__top">
+    <a routerLink="/login" aria-label="البشمبرمج"
+      ><img src="images/logo.png" alt="البشمبرمج" class="logo"
+    /></a>
+  </header>
+
+  <main class="vf__main">
+    <span class="eyebrow"><i class="pi pi-shield"></i> التحقق من الشهادات</span>
+    <h1>التحقق من صحة الشهادة</h1>
+    <p class="lead">
+      اكتب رقم الشهادة (أو افتح رابط الـ QR الموجود عليها) للتأكد إنها صادرة فعلًا من منصة البشمبرمج.
+    </p>
+
+    <form class="search" (submit)="$event.preventDefault(); submit()" novalidate>
+      <div class="search__field">
+        <i class="pi pi-hashtag" aria-hidden="true"></i>
+        <input
+          class="form-input"
+          dir="ltr"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="30"
+          placeholder="LMS-2026-AB12CD"
+          aria-label="رقم الشهادة"
+          [class.is-invalid]="inputError()"
+          [value]="input()"
+          (input)="input.set($any($event.target).value); inputError.set(null)"
+        />
+      </div>
+      <button type="submit" class="btn btn--primary" [disabled]="state() === 'loading'">
+        @if (state() === 'loading') {
+          <i class="pi pi-spinner pi-spin"></i>
+        } @else {
+          <i class="pi pi-search"></i>
+        }
+        <span>تحقق الآن</span>
+      </button>
+    </form>
+    @if (inputError(); as msg) {
+      <span class="form-error" role="alert">{{ msg }}</span>
+    }
+
+    @switch (state()) {
+      @case ('loading') {
+        <div class="res res--load" role="status"><span class="skeleton"></span></div>
+      }
+
+      @case ('valid') {
+        @if (result(); as r) {
+          <article class="res res--ok" role="status">
+            <header class="res__head">
+              <span class="res__icon"><i class="pi pi-check"></i></span>
+              <div>
+                <strong>شهادة صحيحة ومعتمدة</strong
+                ><span>هذه الشهادة صادرة من منصة البشمبرمج.</span>
+              </div>
+            </header>
+            <dl class="res__body">
+              <div>
+                <dt>اسم الطالب</dt>
+                <dd>{{ r.studentName }}</dd>
+              </div>
+              <div>
+                <dt>الكورس</dt>
+                <dd>{{ r.courseTitle }}</dd>
+              </div>
+              <div>
+                <dt>رقم الشهادة</dt>
+                <dd class="mono" dir="ltr">{{ r.certificateNumber }}</dd>
+              </div>
+              <div>
+                <dt>تاريخ الاستلام</dt>
+                <dd>{{ date(r.claimedAt ?? r.issuedAt) }}</dd>
+              </div>
+            </dl>
+            <button type="button" class="btn btn--secondary" (click)="copyLink()">
+              <i class="pi" [class.pi-link]="!copied()" [class.pi-check]="copied()"></i
+              ><span>{{ copied() ? 'تم النسخ' : 'نسخ رابط التحقق' }}</span>
+            </button>
+          </article>
+        }
+      }
+
+      @case ('invalid') {
+        <article class="res res--bad" role="alert">
+          <header class="res__head">
+            <span class="res__icon"><i class="pi pi-times"></i></span>
+            <div>
+              <strong>شهادة غير صحيحة أو لم تُستلم بعد</strong
+              ><span>مفيش شهادة مستلمة بالرقم ده. راجع الرقم وجرّب تاني.</span>
+            </div>
+          </header>
+        </article>
+      }
+
+      @case ('error') {
+        <article class="res res--bad" role="alert">
+          <header class="res__head">
+            <span class="res__icon"><i class="pi pi-exclamation-triangle"></i></span>
+            <div>
+              <strong>تعذّر التحقق حاليًا</strong
+              ><span>تأكد من الاتصال بالإنترنت وحاول مرة أخرى.</span>
+            </div>
+          </header>
+          <button type="button" class="btn btn--outline" (click)="submit()">
+            <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+          </button>
+        </article>
+      }
+    }
+  </main>
+
+  <footer class="vf__foot">منصة البشمبرمج — منصة تعليمية للبرمجة</footer>
+</div>

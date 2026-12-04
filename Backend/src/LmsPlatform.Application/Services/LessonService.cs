@@ -158,17 +158,25 @@ public class LessonService : ILessonService
         }
     }
 
-    private static LessonDto ToDto(Lesson l) => new()
+    private static LessonDto ToDto(Lesson l)
     {
-        Id = l.Id,
-        Title = l.Title,
-        LessonType = l.LessonType,
-        // مسار PDF الخاص لا يُكشف؛ نعرض رابط الـ Endpoint بدله
-        ContentUrl = l.LessonType == LessonType.Pdf
-            ? (l.ContentUrl == null ? null : $"/api/lessons/{l.Id}/file")
-            : l.ContentUrl,
-        TextContent = l.TextContent,
-        DurationSeconds = l.DurationSeconds,
-        SortOrder = l.SortOrder
-    };
+        var video = l.LessonType == LessonType.Video ? VideoUrl.TryParse(l.ContentUrl) : null;
+
+        return new LessonDto
+        {
+            Id = l.Id,
+            Title = l.Title,
+            LessonType = l.LessonType,
+            // مسار PDF الخاص لا يُكشف؛ نعرض رابط الـ Endpoint بدله
+            ContentUrl = l.LessonType == LessonType.Pdf
+                ? (l.ContentUrl == null ? null : $"/api/lessons/{l.Id}/file")
+                : l.ContentUrl,
+            TextContent = l.TextContent,
+            DurationSeconds = l.DurationSeconds,
+            SortOrder = l.SortOrder,
+            VideoProvider = video?.ProviderName,
+            VideoId = video?.VideoId,
+            EmbedUrl = video?.EmbedUrl
+        };
+    }
 }

@@ -1,0 +1,344 @@
+<section class="page">
+  <header class="head">
+    <div>
+      <h1>الكورسات</h1>
+      <p>إدارة كورساتك ومحتواها</p>
+    </div>
+    <a class="btn btn--primary" routerLink="/teacher/courses/new">
+      <i class="pi pi-plus-circle"></i><span>إضافة كورس</span>
+    </a>
+  </header>
+
+  <!-- البحث والتصفية -->
+  <section class="card filters" aria-label="البحث والتصفية">
+    <div class="filters__row">
+      <div class="search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input
+          type="search"
+          class="form-input"
+          aria-label="بحث"
+          placeholder="ابحث باسم الكورس"
+          [value]="searchText()"
+          (input)="onSearch($any($event.target).value)"
+        />
+      </div>
+
+      <button
+        type="button"
+        class="btn btn--secondary filters__toggle"
+        (click)="filtersOpen.update((v) => !v)"
+        [attr.aria-expanded]="filtersOpen()"
+      >
+        <i class="pi pi-sliders-h"></i><span>تصفية</span>
+        @if (activeFilters() > 0) {
+          <span class="count">{{ activeFilters() }}</span>
+        }
+      </button>
+
+      <div class="filters__extra" [class.is-open]="filtersOpen()">
+        <select
+          class="form-input"
+          aria-label="المستوى"
+          [value]="levelId() ?? ''"
+          (change)="onLevel($any($event.target).value)"
+        >
+          <option value="">كل المستويات</option>
+          @for (l of levels(); track l.id) {
+            <option [value]="l.id">{{ l.name }}{{ l.isActive ? '' : ' (معطّل)' }}</option>
+          }
+        </select>
+
+        <select
+          class="form-input"
+          aria-label="الحالة"
+          [value]="status()"
+          (change)="onStatus($any($event.target).value)"
+        >
+          <option value="all">الحالة: الكل</option>
+          <option value="published">منشور</option>
+          <option value="draft">مسودة</option>
+        </select>
+
+        @if (hasFilters()) {
+          <button type="button" class="reset" (click)="resetFilters()">
+            <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (data()) {
+      <div class="filters__count">
+        <i class="pi pi-book"></i>
+        {{ hasFilters() ? 'عدد النتائج' : 'إجمالي الكورسات' }}:
+        <strong>{{ total() | number }}</strong>
+      </div>
+    }
+  </section>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل الكورسات</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="reload()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    <div class="grid">
+      @for (s of skeletons; track s) {
+        <div class="ccard ccard--skeleton"><span class="skeleton"></span></div>
+      }
+    </div>
+  } @else if (items().length === 0) {
+    @if (hasFilters()) {
+      <div class="card state">
+        <i class="pi pi-search state__icon state__icon--muted"></i>
+        <h2>لا توجد نتائج مطابقة</h2>
+        <p>جرّب تغيير كلمات البحث أو الفلاتر.</p>
+        <button type="button" class="btn btn--outline" (click)="resetFilters()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      </div>
+    } @else {
+      <div class="card state">
+        <i class="pi pi-book state__icon state__icon--muted"></i>
+        <h2>لا توجد كورسات بعد</h2>
+        <p>ابدأ بتأليف أول كورس لطلابك على المنصة.</p>
+        <a class="btn btn--primary" routerLink="/teacher/courses/new"
+          ><i class="pi pi-plus"></i><span>إضافة أول كورس</span></a
+        >
+      </div>
+    }
+  } @else {
+    <div class="results" [class.is-loading]="loading()" [attr.aria-busy]="loading()">
+      <div class="grid">
+        @for (c of items(); track c.id) {
+          <article class="ccard">
+            <div class="cover">
+              @if (c.thumbnailUrl && !broken().has(c.id!)) {
+                <img [src]="c.thumbnailUrl" alt="" loading="lazy" (error)="markBroken(c.id!)" />
+              } @else {
+                <div class="cover__ph">
+                  <i class="pi pi-book"></i><span>لا توجد صورة غلاف</span>
+                </div>
+              }
+              <span class="pill" [class.pill--on]="c.isPublished">{{
+                c.isPublished ? 'منشور' : 'مسودة'
+              }}</span>
+              <span class="rate">
+                @if (c.averageRating != null) {
+                  <i class="pi pi-star-fill"></i> {{ c.averageRating.toFixed(1) }}
+                } @else {
+                  لا توجد تقييمات
+                }
+              </span>
+            </div>
+
+            <div class="ccard__body">
+              <span class="chip">{{ c.levelName ?? '—' }}</span>
+              <h3>
+                <a [routerLink]="['/teacher/courses', c.id]">{{ c.title }}</a>
+              </h3>
+
+              <ul class="stats">
+                <li>
+                  <strong>{{ c.lessonsCount ?? 0 }}</strong
+                  ><span>درس</span>
+                </li>
+                <li>
+                  <strong>{{ c.quizzesCount ?? 0 }}</strong
+                  ><span>اختبار</span>
+                </li>
+                <li>
+                  <strong>{{ c.studentsCount ?? 0 }}</strong
+                  ><span>طالب</span>
+                </li>
+              </ul>
+
+              <div class="code">
+                <span class="code__label">كود الدخول</span>
+                <button
+                  type="button"
+                  class="code__value"
+                  (click)="copyCode(c)"
+                  [attr.aria-label]="'نسخ كود الدخول ' + code(c)"
+                >
+                  <span dir="ltr">{{ code(c) }}</span>
+                  @if (copiedId() === c.id) {
+                    <small>تم النسخ</small><i class="pi pi-check"></i>
+                  } @else {
+                    <i class="pi pi-copy"></i>
+                  }
+                </button>
+              </div>
+            </div>
+
+            <footer class="ccard__foot">
+              <a class="btn btn--primary" [routerLink]="['/teacher/courses', c.id]">
+                <i
+                  class="pi"
+                  [class.pi-cog]="c.isPublished"
+                  [class.pi-file-edit]="!c.isPublished"
+                ></i>
+                <span>{{ c.isPublished ? 'إدارة الكورس' : 'تعديل المسودة' }}</span>
+              </a>
+              <button
+                type="button"
+                class="icon-btn"
+                (click)="openMenu($event, c)"
+                aria-haspopup="menu"
+                [attr.aria-label]="'المزيد من الإجراءات: ' + c.title"
+              >
+                <i class="pi pi-ellipsis-v"></i>
+              </button>
+            </footer>
+          </article>
+        }
+      </div>
+
+      <app-pager
+        [page]="page()"
+        [pageSize]="effectiveSize()"
+        [total]="total()"
+        [sizes]="sizes"
+        noun="كورس"
+        (pageChange)="goTo($event)"
+        (sizeChange)="onSize($event)"
+      />
+    </div>
+  }
+</section>
+
+<p-menu #rowMenu [model]="menuItems()" [popup]="true" appendTo="body" />
+
+<!-- لا يمكن النشر بدون دروس -->
+<p-dialog
+  header="لا يمكن نشر الكورس"
+  [visible]="!!blockedTarget()"
+  (visibleChange)="$event || blockedTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-ban"></i></span>
+    <h3>«{{ blockedTarget()?.title }}» لا يحتوي على دروس</h3>
+    <p>لازم تضيف درسًا واحدًا على الأقل قبل ما تنشر الكورس للطلاب.</p>
+  </div>
+
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="blockedTarget.set(null)">
+      إغلاق
+    </button>
+    <a
+      class="btn btn--primary"
+      [routerLink]="['/teacher/courses', blockedTarget()?.id]"
+      [queryParams]="{ tab: 'curriculum' }"
+      (click)="blockedTarget.set(null)"
+    >
+      <i class="pi pi-plus-circle"></i><span>إضافة دروس أولًا</span>
+    </a>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد إلغاء النشر -->
+<p-dialog
+  header="إلغاء نشر الكورس"
+  [visible]="!!unpublishTarget()"
+  (visibleChange)="$event || unpublishTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!unpublishBusy()"
+  [closeOnEscape]="!unpublishBusy()"
+  [dismissableMask]="!unpublishBusy()"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-eye-slash"></i></span>
+    <h3>هل تريد إلغاء نشر «{{ unpublishTarget()?.title }}»؟</h3>
+    <p>
+      مسجّل فيه {{ unpublishTarget()?.studentsCount }} طالب. الكورس غير المنشور لا يظهر للطلاب، وتقدر
+      تنشره تاني في أي وقت.
+    </p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="unpublishTarget.set(null)"
+      [disabled]="unpublishBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--warning"
+      (click)="confirmUnpublish()"
+      [disabled]="unpublishBusy()"
+    >
+      @if (unpublishBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، ألغِ النشر</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد الحذف -->
+<p-dialog
+  header="حذف الكورس"
+  [visible]="!!deleteTarget()"
+  (visibleChange)="$event || deleteTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!deleteBusy()"
+  [closeOnEscape]="!deleteBusy()"
+  [dismissableMask]="!deleteBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف «{{ deleteTarget()?.title }}»؟</h3>
+    <p>
+      لن يظهر الكورس للطلاب بعد الحذف.
+      @if ((deleteTarget()?.studentsCount ?? 0) > 0) {
+        <br /><strong>مسجّل فيه {{ deleteTarget()?.studentsCount }} طالب.</strong>
+      }
+    </p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="deleteTarget.set(null)"
+      [disabled]="deleteBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDelete()"
+      [disabled]="deleteBusy()"
+    >
+      @if (deleteBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

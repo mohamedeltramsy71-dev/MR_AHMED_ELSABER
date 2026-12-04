@@ -1,0 +1,215 @@
+<section class="page">
+  <a class="back" routerLink="/teacher/courses"
+    ><i class="pi pi-arrow-right"></i> رجوع إلى الكورسات</a
+  >
+
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-book]="err.notFound"
+        [class.pi-exclamation-triangle]="!err.notFound"
+      ></i>
+      <h2>{{ err.notFound ? 'الكورس غير موجود' : 'تعذّر تحميل الكورس' }}</h2>
+      @if (!err.notFound) {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.notFound) {
+        <a class="btn btn--primary" routerLink="/teacher/courses"><span>العودة للكورسات</span></a>
+      } @else {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      }
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (course(); as c) {
+    <header class="card head">
+      <div class="head__main">
+        <h1>{{ c.title }}</h1>
+        <div class="chips">
+          <span class="status" [class.status--on]="c.isPublished">{{
+            c.isPublished ? 'منشور' : 'مسودة'
+          }}</span>
+          <span class="chip">{{ c.levelName ?? '—' }}</span>
+        </div>
+      </div>
+
+      <div class="head__actions">
+        @if (c.isPublished) {
+          <button
+            type="button"
+            class="btn btn--outline"
+            (click)="unpublishOpen.set(true)"
+            [disabled]="publishBusy()"
+          >
+            <i class="pi pi-eye-slash"></i><span>إلغاء النشر</span>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="btn btn--primary"
+            (click)="publish()"
+            [disabled]="publishBusy()"
+          >
+            @if (publishBusy()) {
+              <i class="pi pi-spinner pi-spin"></i>
+            } @else {
+              <i class="pi pi-send"></i>
+            }
+            <span>نشر الكورس</span>
+          </button>
+        }
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="أقسام الكورس">
+      @for (t of tabs(); track t.key) {
+        <a
+          role="tab"
+          class="tab"
+          [class.is-active]="tab() === t.key"
+          [attr.aria-selected]="tab() === t.key"
+          [routerLink]="[]"
+          [queryParams]="{ tab: t.key }"
+          queryParamsHandling="merge"
+          replaceUrl
+        >
+          <i class="pi" [class]="'pi-' + t.icon"></i>
+          <span>{{ t.label }}</span>
+          @if (t.count !== null) {
+            <span class="tab__count">{{ t.count }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="panel" role="tabpanel">
+      @switch (tab()) {
+        @case ('info') {
+          <app-course-info-tab
+            [course]="c"
+            [studentsCount]="studentsCount()"
+            [sections]="sectionsCount()"
+            [lessons]="lessonsCount()"
+            [quizzes]="quizzesCount()"
+            (saved)="onSaved($event)"
+            (refresh)="load(true)"
+          />
+        }
+        @case ('settings') {
+          <app-course-settings-tab
+            [course]="c"
+            [studentsCount]="studentsCount()"
+            [lessons]="lessonsCount()"
+            [publishBusy]="publishBusy()"
+            (patch)="onPatch($event)"
+            (publishClick)="publish()"
+            (unpublishClick)="unpublishOpen.set(true)"
+          />
+        }
+        @case ('students') {
+          <app-course-students-tab [course]="c" />
+        }
+        @case ('reviews') {
+          <app-course-reviews-tab [course]="c" />
+        }
+        @case ('quizzes') {
+          <app-course-quizzes-tab [course]="c" (refresh)="load(true)" />
+        }
+        @default {
+          <div class="card soon">
+            <i class="pi pi-clock"></i>
+            <h2>هذا التبويب قيد الإنشاء</h2>
+            <p>هيظهر هنا بعد ما نعمل تصميمه.</p>
+          </div>
+        }
+        @case ('curriculum') {
+          <app-course-curriculum-tab [course]="c" (refresh)="load(true)" />
+        }
+      }
+    </div>
+  }
+</section>
+
+<!-- لا يمكن النشر بدون دروس -->
+<p-dialog
+  header="لا يمكن نشر الكورس"
+  [visible]="blockedOpen()"
+  (visibleChange)="blockedOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-ban"></i></span>
+    <h3>الكورس لا يحتوي على دروس</h3>
+    <p>لازم تضيف درسًا واحدًا على الأقل قبل ما تنشره للطلاب.</p>
+  </div>
+
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="blockedOpen.set(false)">إغلاق</button>
+    <a
+      class="btn btn--primary"
+      [routerLink]="[]"
+      [queryParams]="{ tab: 'curriculum' }"
+      queryParamsHandling="merge"
+      (click)="blockedOpen.set(false)"
+      ><i class="pi pi-plus-circle"></i><span>إضافة دروس أولًا</span></a
+    >
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد إلغاء النشر -->
+<p-dialog
+  header="إلغاء نشر الكورس"
+  [visible]="unpublishOpen()"
+  (visibleChange)="unpublishOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!publishBusy()"
+  [closeOnEscape]="!publishBusy()"
+  [dismissableMask]="!publishBusy()"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-eye-slash"></i></span>
+    <h3>هل تريد إلغاء نشر هذا الكورس؟</h3>
+    <p>
+      @if ((studentsCount() ?? 0) > 0) {
+        مسجّل فيه {{ studentsCount() }} طالب.
+      }
+      الكورس غير المنشور لا يظهر للطلاب، وتقدر تنشره تاني في أي وقت.
+    </p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="unpublishOpen.set(false)"
+      [disabled]="publishBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--warning"
+      (click)="confirmUnpublish()"
+      [disabled]="publishBusy()"
+    >
+      @if (publishBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، ألغِ النشر</span>
+    </button>
+  </ng-template>
+</p-dialog>

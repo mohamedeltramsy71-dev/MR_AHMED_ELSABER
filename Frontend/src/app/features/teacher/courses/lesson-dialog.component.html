@@ -1,0 +1,206 @@
+<p-dialog
+  [header]="isEdit() ? 'تعديل الدرس' : 'إضافة درس'"
+  [visible]="true"
+  (visibleChange)="$event || closed.emit()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!saving()"
+  [closeOnEscape]="!saving()"
+  [dismissableMask]="false"
+  [style]="{ width: '600px' }"
+  [breakpoints]="{ '640px': '96vw' }"
+  appendTo="body"
+>
+  <form id="lesson-form" (submit)="$event.preventDefault(); save()" novalidate>
+    @if (formError()) {
+      <div class="alert" role="alert">
+        <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+      </div>
+    }
+
+    <div class="seg" role="radiogroup" aria-label="نوع الدرس">
+      @for (t of types; track t.key) {
+        <button
+          type="button"
+          role="radio"
+          [attr.aria-checked]="type() === t.key"
+          [class.is-active]="type() === t.key"
+          [disabled]="isEdit() || saving()"
+          (click)="setType(t.key)"
+        >
+          <i class="pi" [class]="'pi-' + t.icon"></i><span>{{ t.label }}</span>
+        </button>
+      }
+    </div>
+    @if (isEdit()) {
+      <p class="form-hint">نوع الدرس لا يمكن تغييره بعد الإنشاء.</p>
+    }
+
+    <div class="form-field">
+      <label for="ls-title">عنوان الدرس <b class="req">*</b></label>
+      <input
+        id="ls-title"
+        class="form-input"
+        [class.is-invalid]="titleError()"
+        [value]="title()"
+        (input)="title.set($any($event.target).value); clear('title')"
+        maxlength="200"
+        autocomplete="off"
+        placeholder="مثال: مقدمة في المتغيرات"
+      />
+      @if (titleError(); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+
+    @switch (type()) {
+      @case ('Video') {
+        <div class="form-field">
+          <label for="ls-url">رابط الفيديو <b class="req">*</b></label>
+          <input
+            id="ls-url"
+            class="form-input"
+            [class.is-invalid]="urlError()"
+            [value]="url()"
+            (input)="url.set($any($event.target).value); clear('contentUrl')"
+            dir="ltr"
+            autocomplete="off"
+            inputmode="url"
+            placeholder="https://iframe.mediadelivery.net/embed/..."
+          />
+          @if (urlError(); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          } @else {
+            <span class="form-hint"
+              >الصق رابط التضمين (Embed) من Bunny، لازم يبدأ بـ https://.</span
+            >
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="ls-min">مدة الفيديو <small>(اختياري)</small></label>
+          <div class="dur">
+            <input
+              id="ls-min"
+              class="form-input"
+              type="number"
+              min="0"
+              inputmode="numeric"
+              dir="ltr"
+              [class.is-invalid]="durError()"
+              [value]="minutes()"
+              (input)="minutes.set($any($event.target).value); clear('durationSeconds')"
+              placeholder="0"
+              aria-label="الدقائق"
+            />
+            <span>دقيقة</span>
+            <input
+              class="form-input"
+              type="number"
+              min="0"
+              max="59"
+              inputmode="numeric"
+              dir="ltr"
+              [class.is-invalid]="durError()"
+              [value]="seconds()"
+              (input)="seconds.set($any($event.target).value); clear('durationSeconds')"
+              placeholder="0"
+              aria-label="الثواني"
+            />
+            <span>ثانية</span>
+          </div>
+          @if (durError(); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          }
+        </div>
+      }
+
+      @case ('Pdf') {
+        <div class="form-field">
+          <label
+            >ملف الدرس
+            @if (!isEdit()) {
+              <b class="req">*</b>
+            }
+          </label>
+
+          <label
+            class="drop"
+            [class.is-drag]="dragging()"
+            [class.is-invalid]="fileError()"
+            (dragover)="onDragOver($event)"
+            (dragleave)="dragging.set(false)"
+            (drop)="onDrop($event)"
+          >
+            <input
+              type="file"
+              class="sr-only"
+              accept=".pdf,application/pdf"
+              (change)="onPick($event)"
+              [disabled]="saving()"
+            />
+            @if (file(); as f) {
+              <i class="pi pi-file-pdf"></i>
+              <strong>{{ f.name }}</strong>
+              <small>{{ size(f.size) }} · اضغط لاختيار ملف آخر</small>
+            } @else {
+              <i class="pi pi-cloud-upload"></i>
+              <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+              <small>PDF بحد أقصى 20 ميجا</small>
+            }
+          </label>
+
+          @if (progress() !== null) {
+            <div
+              class="progress"
+              role="progressbar"
+              [attr.aria-valuenow]="progress()"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span [style.width.%]="progress()"></span>
+            </div>
+            <small class="form-hint">جاري رفع الملف... {{ progress() }}%</small>
+          }
+
+          @if (fileError(); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          } @else if (isEdit() && hasFile() && !file()) {
+            <span class="form-hint">يوجد ملف مرفوع بالفعل، اختر ملفًا جديدًا لو عايز تستبدله.</span>
+          } @else if (isEdit() && !hasFile() && !file()) {
+            <span class="form-hint warn">لم يُرفع ملف لهذا الدرس بعد.</span>
+          } @else {
+            <span class="form-hint">الدرس بيتنشأ الأول، وبعده الملف بيترفع.</span>
+          }
+        </div>
+      }
+
+      @case ('Text') {
+        <div class="form-field">
+          <label>محتوى الدرس <b class="req">*</b></label>
+          <app-rich-text
+            [html]="initialHtml()"
+            [invalid]="!!textError()"
+            (changed)="html.set($event); clear('textContent')"
+          />
+          @if (textError(); as msg) {
+            <span class="form-error" role="alert">{{ msg }}</span>
+          }
+        </div>
+      }
+    }
+  </form>
+
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="closed.emit()" [disabled]="saving()">
+      إلغاء
+    </button>
+    <button type="submit" form="lesson-form" class="btn btn--primary" [disabled]="saving()">
+      @if (saving()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>{{ isEdit() ? 'حفظ' : 'إضافة الدرس' }}</span>
+    </button>
+  </ng-template>
+</p-dialog>

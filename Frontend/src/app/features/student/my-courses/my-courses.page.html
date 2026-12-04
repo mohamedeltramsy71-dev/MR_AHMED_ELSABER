@@ -1,0 +1,196 @@
+<section class="page">
+  <header class="head">
+    <div>
+      <h1>كورساتي</h1>
+      <p>تابع تقدّمك واستكمل دروسك.</p>
+    </div>
+    <div class="head__actions">
+      <button type="button" class="btn btn--outline" (click)="joinOpen.set(true)">
+        <i class="pi pi-key"></i><span>انضم بكود</span>
+      </button>
+      <a class="btn btn--primary" routerLink="/student/explore"
+        ><i class="pi pi-compass"></i><span>استكشاف الكورسات</span></a
+      >
+    </div>
+  </header>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل كورساتك</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    <div class="grid">
+      @for (s of skeletons; track s) {
+        <div class="ccard ccard--skeleton"><span class="skeleton"></span></div>
+      }
+    </div>
+  } @else if (counts().total === 0) {
+    <div class="card state">
+      <span class="state__badge"><i class="pi pi-book"></i></span>
+      <h2>لم تسجّل في أي كورس بعد</h2>
+      <p>ابدأ رحلتك بالانضمام لكورس من مستواك الدراسي، أو استخدم كود الكورس اللي سلّمه لك المدرس.</p>
+      <div class="state__actions">
+        <a class="btn btn--primary" routerLink="/student/explore"
+          ><i class="pi pi-compass"></i><span>استكشاف الكورسات</span></a
+        >
+        <button type="button" class="btn btn--outline" (click)="joinOpen.set(true)">
+          <i class="pi pi-key"></i><span>انضم بكود</span>
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__icon"><i class="pi pi-book"></i></span>
+        <div>
+          <strong>{{ counts().learning }}</strong
+          ><span>قيد الدراسة</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--success"><i class="pi pi-check-circle"></i></span>
+        <div>
+          <strong>{{ counts().done }}</strong
+          ><span>مكتملة</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="card filters" aria-label="البحث والتصفية">
+      <div class="search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input
+          type="search"
+          class="form-input"
+          aria-label="بحث"
+          placeholder="ابحث في كورساتك"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+      </div>
+      <div class="chips" role="tablist" aria-label="تصفية الكورسات">
+        <button
+          type="button"
+          role="tab"
+          [class.is-active]="filter() === 'all'"
+          [attr.aria-selected]="filter() === 'all'"
+          (click)="filter.set('all')"
+        >
+          الكل ({{ counts().total }})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [class.is-active]="filter() === 'learning'"
+          [attr.aria-selected]="filter() === 'learning'"
+          (click)="filter.set('learning')"
+        >
+          قيد الدراسة ({{ counts().learning }})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [class.is-active]="filter() === 'done'"
+          [attr.aria-selected]="filter() === 'done'"
+          (click)="filter.set('done')"
+        >
+          مكتمل ({{ counts().done }})
+        </button>
+      </div>
+    </section>
+
+    @if (visible().length === 0) {
+      <div class="card state">
+        <i class="pi pi-search state__icon state__icon--muted"></i>
+        <h2>لا توجد نتائج مطابقة</h2>
+        <button type="button" class="btn btn--outline" (click)="reset()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (c of visible(); track c.courseId) {
+          <article class="ccard">
+            <div class="cover">
+              @if (c.thumbnailUrl && !broken().has(c.courseId!)) {
+                <img
+                  [src]="c.thumbnailUrl"
+                  alt=""
+                  loading="lazy"
+                  (error)="markBroken(c.courseId!)"
+                />
+              } @else {
+                <div class="cover__ph"><i class="pi pi-book"></i></div>
+              }
+              <span class="pill" [class.pill--on]="c.isCompleted">
+                @if (c.isCompleted) {
+                  <i class="pi pi-check-circle"></i> مكتمل
+                } @else {
+                  قيد الدراسة
+                }
+              </span>
+            </div>
+
+            <div class="ccard__body">
+              <span class="chip">{{ c.levelName ?? '—' }}</span>
+              <h3>
+                <a [routerLink]="['/student/learn', c.courseId]">{{ c.title }}</a>
+              </h3>
+
+              <div class="prog">
+                <div class="prog__top">
+                  <span>التقدّم</span
+                  ><strong>{{ c.progressPercent ?? 0 | number: '1.0-0' }}%</strong>
+                </div>
+                <div
+                  class="bar"
+                  role="progressbar"
+                  [attr.aria-valuenow]="c.progressPercent"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <span
+                    [style.width.%]="c.progressPercent ?? 0"
+                    [class.is-done]="c.isCompleted"
+                  ></span>
+                </div>
+              </div>
+
+              <ul class="meta">
+                <li><i class="pi pi-calendar"></i> التسجيل: {{ date(c.enrolledAt) }}</li>
+                @if (c.isCompleted && c.completedAt) {
+                  <li><i class="pi pi-check-circle"></i> الإكمال: {{ date(c.completedAt) }}</li>
+                } @else if (c.lastAccessedAt) {
+                  <li><i class="pi pi-clock"></i> آخر دخول: {{ ago(c.lastAccessedAt) }}</li>
+                }
+              </ul>
+            </div>
+
+            <footer class="ccard__foot">
+              <a class="btn btn--primary" [routerLink]="['/student/learn', c.courseId]">
+                <i class="pi pi-arrow-left"></i
+                ><span>{{ c.isCompleted ? 'مراجعة الكورس' : 'متابعة التعلّم' }}</span>
+              </a>
+              @if (needsReview(c)) {
+                <a
+                  class="btn btn--outline"
+                  [routerLink]="['/student/courses', c.courseId, 'review']"
+                  ><i class="pi pi-star"></i><span>قيّم الكورس</span></a
+                >
+              }
+            </footer>
+          </article>
+        }
+      </div>
+    }
+  }
+</section>
+
+@if (joinOpen()) {
+  <app-join-code-dialog (closed)="joinOpen.set(false)" (joined)="onJoined($event)" />
+}

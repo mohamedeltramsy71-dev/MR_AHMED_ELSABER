@@ -1,0 +1,147 @@
+<ng-template #avatarTpl>
+  @if (user()?.avatarUrl) {
+    <img [src]="user()?.avatarUrl" alt="" />
+  } @else {
+    {{ initial() }}
+  }
+</ng-template>
+
+<div class="shell">
+  <!-- الشريط الجانبي (ديسكتوب) / القائمة المنزلقة (موبايل) -->
+  <aside
+    id="app-drawer"
+    class="sidebar"
+    [class.sidebar--open]="drawerOpen()"
+    aria-label="القائمة الرئيسية"
+  >
+    <div class="sidebar__head">
+      <a class="brand" [routerLink]="homeRoute()" aria-label="البشمبرمج">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>البشمبرمج</span>
+      </a>
+      <button
+        #closeBtn
+        type="button"
+        class="icon-btn sidebar__close"
+        (click)="closeDrawer()"
+        aria-label="إغلاق القائمة"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+
+    <div class="sidebar__user">
+      <span class="avatar"><ng-container *ngTemplateOutlet="avatarTpl" /></span>
+      <div class="user-info">
+        <strong>{{ user()?.fullName }}</strong>
+        <small>{{ roleLabel() }}</small>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="التنقل">
+      @for (item of items(); track item.route) {
+        <a
+          class="menu__item"
+          [routerLink]="item.route"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >
+          <i class="pi" [class]="'pi-' + item.icon"></i>
+          <span class="menu__label">{{ item.label }}</span>
+          @if (badgeOf(item); as n) {
+            <span [class]="'badge badge--' + (item.badgeTone ?? 'primary')">{{
+              badgeText(n)
+            }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="logout" (click)="logout()">
+      <i class="pi pi-sign-out"></i>
+      <span>تسجيل الخروج</span>
+    </button>
+  </aside>
+
+  <div class="backdrop" [class.backdrop--show]="drawerOpen()" (click)="closeDrawer()"></div>
+
+  <div class="main" [attr.inert]="drawerOpen() ? '' : null">
+    <header class="topbar">
+      <button
+        #menuBtn
+        type="button"
+        class="icon-btn topbar__menu"
+        (click)="openDrawer()"
+        aria-label="فتح القائمة"
+        aria-controls="app-drawer"
+        [attr.aria-expanded]="drawerOpen()"
+      >
+        <i class="pi pi-bars"></i>
+      </button>
+
+      <div class="topbar__title">{{ heading() }}</div>
+
+      <a class="brand brand--center" [routerLink]="homeRoute()" aria-label="البشمبرمج">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>البشمبرمج</span>
+      </a>
+
+      <div class="topbar__actions">
+        <a
+          class="icon-btn"
+          [routerLink]="notificationsRoute()"
+          [attr.aria-label]="
+            notificationsCount() ? 'الإشعارات (' + notificationsCount() + ' جديد)' : 'الإشعارات'
+          "
+        >
+          <i class="pi pi-bell"></i>
+          @if (notificationsCount() > 0) {
+            <span class="dot" aria-hidden="true"></span>
+          }
+        </a>
+
+        <button
+          type="button"
+          class="user-btn"
+          (click)="userMenu.toggle($event)"
+          aria-haspopup="menu"
+          aria-label="قائمة الحساب"
+        >
+          <span class="avatar avatar--sm"><ng-container *ngTemplateOutlet="avatarTpl" /></span>
+          <span class="user-btn__text">
+            <strong>{{ user()?.fullName }}</strong>
+            <small>{{ roleLabel() }}</small>
+          </span>
+          <i class="pi pi-chevron-down user-btn__chev"></i>
+        </button>
+        <p-menu #userMenu [model]="userMenuItems()" [popup]="true" appendTo="body" />
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+
+    <!-- الشريط السفلي (موبايل) -->
+    <nav class="bottom-nav" aria-label="التنقل السريع">
+      @for (item of bottomItems(); track item.route) {
+        <a
+          class="bottom-nav__item"
+          [routerLink]="item.route"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >
+          <span class="bottom-nav__icon">
+            <i class="pi" [class]="'pi-' + item.icon"></i>
+            @if (badgeOf(item); as n) {
+              <span [class]="'badge badge--' + (item.badgeTone ?? 'primary')">{{
+                badgeText(n)
+              }}</span>
+            }
+          </span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </div>
+</div>

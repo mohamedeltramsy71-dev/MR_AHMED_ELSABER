@@ -1,0 +1,177 @@
+<section class="page">
+  <a class="back" routerLink="/student/my-courses"><i class="pi pi-arrow-right"></i> كورساتي</a>
+
+  @if (error(); as msg) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل التقييم</h2>
+      <p>{{ msg }}</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (done(); as kind) {
+    <div class="card state">
+      <span class="state__badge state__badge--ok"><i class="pi pi-check"></i></span>
+      <h2>{{ kind === 'created' ? 'شكرًا على تقييمك!' : 'تم تحديث تقييمك' }}</h2>
+      <p>رأيك بيساعد المدرس يحسّن الكورس.</p>
+      <div class="state__actions">
+        <a class="btn btn--primary" routerLink="/student/certificates"
+          ><i class="pi pi-verified"></i><span>الشهادات</span></a
+        >
+        <a class="btn btn--secondary" routerLink="/student/my-courses"
+          ><i class="pi pi-book"></i><span>كورساتي</span></a
+        >
+        <button type="button" class="btn btn--outline" (click)="done.set(null)">
+          <i class="pi pi-pencil"></i><span>تعديل تقييمي</span>
+        </button>
+      </div>
+    </div>
+  } @else if (locked()) {
+    <div class="card state">
+      <span class="state__badge"><i class="pi pi-lock"></i></span>
+      <h2>تقدر تقيّم الكورس بعد إنهائه</h2>
+      <p>كمّل دروس الكورس واختباراته المطلوبة، وبعدها هيظهر لك نموذج التقييم.</p>
+      <a class="btn btn--primary" [routerLink]="['/student/learn', courseId]"
+        ><i class="pi pi-play"></i><span>متابعة الكورس</span></a
+      >
+    </div>
+  } @else {
+    <header class="head">
+      <h1>{{ existing() ? 'تعديل تقييم الكورس' : 'تقييم الكورس' }}</h1>
+      @if (course(); as c) {
+        <p>
+          {{ c.title }} <span class="chip">{{ c.levelName }}</span>
+        </p>
+      }
+    </header>
+
+    @if (existing(); as r) {
+      <div class="note">
+        <i class="pi pi-info-circle"></i> أرسلت تقييمك في {{ date(r.createdAt) }}. تقدر تعدّله من
+        هنا.
+      </div>
+    }
+
+    <form class="card form" (submit)="$event.preventDefault(); submit()" novalidate>
+      @if (formError()) {
+        <div class="alert" role="alert">
+          <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+        </div>
+      }
+
+      <section class="block">
+        <h2>التقييم العام للكورس <b class="req">*</b></h2>
+        <p class="muted">قيّم الكورس ككل من 1 إلى 5 نجوم.</p>
+        <div class="rate">
+          <app-star-input size="lg" label="التقييم العام" [(value)]="rating" />
+          @if (rateText()) {
+            <span class="rate__t">{{ rateText() }}</span>
+          }
+        </div>
+        @if (ratingError(); as msg) {
+          <span class="form-error" role="alert">{{ msg }}</span>
+        }
+      </section>
+
+      <section class="block">
+        <h2>تفاصيل التقييم <small>(اختياري)</small></h2>
+        <div class="two">
+          <div class="sub">
+            <strong>جودة المحتوى</strong
+            ><app-star-input label="جودة المحتوى" [clearable]="true" [(value)]="content" />
+          </div>
+          <div class="sub">
+            <strong>وضوح الشرح</strong
+            ><app-star-input label="وضوح الشرح" [clearable]="true" [(value)]="explanation" />
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="form-field">
+          <label for="rv-liked">ما أعجبني في الكورس <small>(اختياري)</small></label>
+          <textarea
+            id="rv-liked"
+            class="form-input form-input--area"
+            rows="4"
+            maxlength="2000"
+            dir="auto"
+            [value]="liked()"
+            (input)="liked.set($any($event.target).value)"
+            placeholder="اكتب النقاط الإيجابية..."
+          ></textarea>
+          <small class="form-hint count">{{ liked().length }} / 2000</small>
+        </div>
+        <div class="form-field">
+          <label for="rv-improve">ما يحتاج إلى تحسين <small>(اختياري)</small></label>
+          <textarea
+            id="rv-improve"
+            class="form-input form-input--area"
+            rows="4"
+            maxlength="2000"
+            dir="auto"
+            [value]="improve()"
+            (input)="improve.set($any($event.target).value)"
+            placeholder="اقتراحاتك للتطوير..."
+          ></textarea>
+          <small class="form-hint count">{{ improve().length }} / 2000</small>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>هل توصي بهذا الكورس لزملائك؟ <small>(اختياري)</small></h2>
+        <div class="rec">
+          <button
+            type="button"
+            class="rec__o"
+            [class.is-on]="recommend() === true"
+            [attr.aria-pressed]="recommend() === true"
+            (click)="toggleRecommend(true)"
+          >
+            <i class="pi pi-thumbs-up"></i
+            ><span><strong>نعم، أوصي به</strong><small>كورس مفيد لزملائي</small></span>
+          </button>
+          <button
+            type="button"
+            class="rec__o rec__o--no"
+            [class.is-on]="recommend() === false"
+            [attr.aria-pressed]="recommend() === false"
+            (click)="toggleRecommend(false)"
+          >
+            <i class="pi pi-thumbs-down"></i
+            ><span><strong>لا أوصي به</strong><small>يحتاج تحسينات</small></span>
+          </button>
+        </div>
+      </section>
+
+      <label class="switch-row">
+        <input
+          type="checkbox"
+          class="switch"
+          role="switch"
+          [checked]="anonymous()"
+          (change)="anonymous.set($any($event.target).checked)"
+        />
+        <span
+          ><strong>إخفاء اسمي عن المدرس</strong
+          ><small>لو فعّلتها، المدرس هيشوف تقييمك على إنه «طالب مجهول» بدون اسمك.</small></span
+        >
+      </label>
+
+      <footer class="actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving()">
+          @if (saving()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          } @else {
+            <i class="pi pi-send"></i>
+          }
+          <span>{{ existing() ? 'حفظ التعديلات' : 'إرسال التقييم' }}</span>
+        </button>
+        <a class="btn btn--secondary" routerLink="/student/my-courses">إلغاء</a>
+      </footer>
+    </form>
+  }
+</section>

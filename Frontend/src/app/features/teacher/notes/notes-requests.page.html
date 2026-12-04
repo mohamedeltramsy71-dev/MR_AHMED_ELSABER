@@ -1,0 +1,174 @@
+<section class="k-page">
+  <header class="k-head">
+    <div>
+      <h1>المذكرات</h1>
+      <p>طلبات المذكرات من طلابك: سلّم الملفات أو ارفض الطلب.</p>
+    </div>
+  </header>
+
+  <div class="k-stats" style="--cols: 4">
+    <div class="k-stat">
+      <span class="k-ico"><i class="pi pi-inbox"></i></span>
+      <div>
+        <strong>{{ counts().all ?? '—' }}</strong
+        ><span>إجمالي الطلبات</span>
+      </div>
+    </div>
+    <div class="k-stat">
+      <span class="k-ico k-ico--warning"><i class="pi pi-clock"></i></span>
+      <div>
+        <strong>{{ counts().Pending ?? '—' }}</strong
+        ><span>قيد المراجعة</span>
+      </div>
+    </div>
+    <div class="k-stat">
+      <span class="k-ico k-ico--success"><i class="pi pi-check-circle"></i></span>
+      <div>
+        <strong>{{ counts().Delivered ?? '—' }}</strong
+        ><span>تم التسليم</span>
+      </div>
+    </div>
+    <div class="k-stat">
+      <span class="k-ico k-ico--error"><i class="pi pi-ban"></i></span>
+      <div>
+        <strong>{{ counts().Rejected ?? '—' }}</strong
+        ><span>مرفوضة</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="k-card k-filters" aria-label="التصفية">
+    <div class="k-tabs grow" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="status() === 'all'"
+        [attr.aria-selected]="status() === 'all'"
+        (click)="setStatus('all')"
+      >
+        الكل
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="status() === 'Pending'"
+        [attr.aria-selected]="status() === 'Pending'"
+        (click)="setStatus('Pending')"
+      >
+        قيد المراجعة
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="status() === 'Delivered'"
+        [attr.aria-selected]="status() === 'Delivered'"
+        (click)="setStatus('Delivered')"
+      >
+        تم التسليم
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="status() === 'Rejected'"
+        [attr.aria-selected]="status() === 'Rejected'"
+        (click)="setStatus('Rejected')"
+      >
+        مرفوض
+      </button>
+    </div>
+    <select
+      class="form-input"
+      aria-label="الكورس"
+      [value]="courseId() ?? ''"
+      (change)="onCourse($any($event.target).value)"
+    >
+      <option value="">كل الكورسات</option>
+      @for (c of courses(); track c.id) {
+        <option [value]="c.id">{{ c.title }}</option>
+      }
+    </select>
+  </section>
+
+  @if (failed()) {
+    <div class="k-card k-state">
+      <i class="pi pi-exclamation-triangle k-state__icon"></i>
+      <h2>تعذّر تحميل الطلبات</h2>
+      <button type="button" class="btn btn--outline" (click)="reloadAll()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    @for (s of skeletons; track s) {
+      <div class="k-card k-skel-box"><span class="k-skel"></span></div>
+    }
+  } @else if (items().length === 0) {
+    <div class="k-card k-state">
+      <span class="k-state__badge"><i class="pi pi-file"></i></span>
+      <h2>لا توجد طلبات مذكرات</h2>
+      <p>
+        {{
+          status() === 'all' && courseId() === null
+            ? 'لسه ما وصلش أي طلب من طلابك.'
+            : 'مفيش طلبات بالتصفية دي.'
+        }}
+      </p>
+    </div>
+  } @else {
+    <div class="list" [class.is-loading]="loading()" [attr.aria-busy]="loading()">
+      @for (n of items(); track n.id) {
+        <article class="k-card n">
+          <header class="n__head">
+            <a class="who" [routerLink]="['/teacher/students', n.studentId]">
+              <span class="k-av">{{ (n.studentName ?? '').charAt(0) }}</span>
+              <span class="who__t"
+                ><strong>{{ n.studentName }}</strong
+                ><small>{{ n.courseTitle }}</small></span
+              >
+            </a>
+            <span [class]="'st st--' + n.status">{{ statusText(n.status) }}</span>
+          </header>
+
+          @if (n.message) {
+            <p class="n__msg" dir="auto">{{ n.message }}</p>
+          } @else {
+            <p class="k-muted">بدون ملاحظات من الطالب.</p>
+          }
+
+          <footer class="n__foot">
+            <small class="k-muted"><i class="pi pi-calendar"></i> {{ ago(n.requestedAt) }}</small>
+            @if ((n.filesCount ?? 0) > 0) {
+              <small class="k-muted"><i class="pi pi-paperclip"></i> {{ n.filesCount }} ملف</small>
+            }
+            <button
+              type="button"
+              class="btn btn-sm btn--sm"
+              [class.btn--primary]="n.status === 'Pending'"
+              [class.btn--secondary]="n.status !== 'Pending'"
+              (click)="target.set(n)"
+            >
+              <i
+                class="pi"
+                [class.pi-pencil]="n.status === 'Pending'"
+                [class.pi-eye]="n.status !== 'Pending'"
+              ></i>
+              <span>{{ n.status === 'Pending' ? 'معالجة الطلب' : 'عرض' }}</span>
+            </button>
+          </footer>
+        </article>
+      }
+    </div>
+    <app-pager
+      [page]="page()"
+      [pageSize]="effectiveSize()"
+      [total]="total()"
+      [sizes]="sizes"
+      noun="طلب"
+      (pageChange)="goTo($event)"
+      (sizeChange)="onSize($event)"
+    />
+  }
+</section>
+
+@if (target(); as t) {
+  <app-note-process-dialog [note]="t" (closed)="target.set(null)" (changed)="onChanged()" />
+}

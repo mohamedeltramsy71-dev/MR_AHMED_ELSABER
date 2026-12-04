@@ -1,0 +1,528 @@
+<section class="page">
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-file-edit]="err.notFound"
+        [class.pi-exclamation-triangle]="!err.notFound"
+      ></i>
+      <h2>{{ err.notFound ? 'الاختبار غير موجود' : 'تعذّر تحميل الاختبار' }}</h2>
+      @if (!err.notFound) {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.notFound) {
+        <a class="btn btn--primary" routerLink="/teacher/courses"><span>العودة للكورسات</span></a>
+      } @else {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      }
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+  } @else if (quiz(); as qz) {
+    <a
+      class="back"
+      [routerLink]="['/teacher/courses', qz.courseId]"
+      [queryParams]="{ tab: 'quizzes' }"
+    >
+      <i class="pi pi-arrow-right"></i> رجوع إلى اختبارات الكورس
+    </a>
+
+    <header class="card head">
+      <div class="head__main">
+        <h1>{{ qz.title }}</h1>
+        <div class="chips">
+          <span class="status" [class.status--on]="qz.isPublished">{{
+            qz.isPublished ? 'منشور للطلاب' : 'مسودة'
+          }}</span>
+          @if (qz.isRequiredForCertificate) {
+            <span class="chip chip--warning"><i class="pi pi-verified"></i> مطلوب للشهادة</span>
+          }
+          <span class="chip">{{ questions().length }} سؤال</span>
+          <span class="chip">النجاح {{ qz.passingPercent }}%</span>
+        </div>
+      </div>
+
+      <div class="head__actions">
+        <a class="btn btn--secondary" [routerLink]="['/teacher/quizzes', qz.id, 'results']">
+          <i class="pi pi-chart-line"></i><span>نتائج الطلاب</span>
+        </a>
+        @if (qz.isPublished) {
+          <button
+            type="button"
+            class="btn btn--outline"
+            (click)="unpublish()"
+            [disabled]="publishBusy()"
+          >
+            @if (publishBusy()) {
+              <i class="pi pi-spinner pi-spin"></i>
+            } @else {
+              <i class="pi pi-eye-slash"></i>
+            }
+            <span>إلغاء النشر</span>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="btn btn--primary"
+            (click)="publish()"
+            [disabled]="publishBusy()"
+          >
+            @if (publishBusy()) {
+              <i class="pi pi-spinner pi-spin"></i>
+            } @else {
+              <i class="pi pi-send"></i>
+            }
+            <span>نشر الاختبار</span>
+          </button>
+        }
+      </div>
+    </header>
+
+    @if (hasAttempts()) {
+      <div class="banner" role="status">
+        <i class="pi pi-lock"></i>
+        <div>
+          <strong>
+            @if (attempts() !== null) {
+              عليه {{ attempts() }} محاولة طلاب
+            } @else {
+              عليه محاولات طلاب
+            }
+          </strong>
+          <p>
+            عشان نتائج الطلاب السابقة تفضل صحيحة، نوع السؤال والدرجة وعدد الاختيارات والإجابات
+            الصحيحة مقفولة، وحذف الأسئلة كمان. تقدر تعدّل النصوص والصور والشرح.
+          </p>
+        </div>
+      </div>
+    }
+
+    <div class="layout">
+      <!-- الأسئلة -->
+      <section class="main" aria-label="الأسئلة">
+        <div class="card qhead">
+          <div class="qhead__t">
+            <h2>الأسئلة ({{ questions().length }})</h2>
+            <span class="chip chip--sky"
+              >إجمالي الدرجات: {{ totalPoints() | number: '1.0-2' }}</span
+            >
+          </div>
+          <div class="qhead__a">
+            @if (questions().length > 1) {
+              <button
+                type="button"
+                class="btn btn--secondary qhead__mode"
+                (click)="reorderMode.update((v) => !v)"
+              >
+                <i
+                  class="pi"
+                  [class.pi-sort-alt]="!reorderMode()"
+                  [class.pi-check]="reorderMode()"
+                ></i>
+                <span>{{ reorderMode() ? 'تم' : 'ترتيب' }}</span>
+              </button>
+            }
+            <button
+              type="button"
+              class="btn btn--primary"
+              (click)="openQuestion(null, questions().length)"
+            >
+              <i class="pi pi-plus-circle"></i><span>إضافة سؤال</span>
+            </button>
+          </div>
+        </div>
+
+        @if (questions().length === 0) {
+          <div class="card state">
+            <i class="pi pi-question-circle state__icon state__icon--muted"></i>
+            <h2>لا توجد أسئلة بعد</h2>
+            <p>أضف الأسئلة (اختيار واحد أو متعدد أو صح وخطأ) وبعدها انشر الاختبار.</p>
+            <button type="button" class="btn btn--primary" (click)="openQuestion(null, 0)">
+              <i class="pi pi-plus"></i><span>إضافة أول سؤال</span>
+            </button>
+          </div>
+        } @else {
+          @if (questions().length > 1) {
+            <p class="hint">
+              <i class="pi pi-arrows-v"></i> اسحب الأسئلة من المقبض لإعادة ترتيبها.
+            </p>
+          }
+
+          <div
+            cdkDropList
+            class="qlist"
+            [cdkDropListDisabled]="reorderBusy()"
+            (cdkDropListDropped)="dropQuestion($event)"
+          >
+            @for (
+              q of questions();
+              track q.id;
+              let i = $index;
+              let first = $first;
+              let last = $last
+            ) {
+              <article cdkDrag cdkDragLockAxis="y" class="card q" [class.is-busy]="reorderBusy()">
+                <header class="q__head">
+                  <span cdkDragHandle class="handle" aria-label="اسحب لإعادة ترتيب السؤال"
+                    ><i class="pi pi-bars"></i
+                  ></span>
+
+                  @if (reorderMode()) {
+                    <span class="arrows">
+                      <button
+                        type="button"
+                        (click)="moveQuestion(i, -1)"
+                        [disabled]="first || reorderBusy()"
+                        aria-label="تحريك السؤال لأعلى"
+                      >
+                        <i class="pi pi-arrow-up"></i>
+                      </button>
+                      <button
+                        type="button"
+                        (click)="moveQuestion(i, 1)"
+                        [disabled]="last || reorderBusy()"
+                        aria-label="تحريك السؤال لأسفل"
+                      >
+                        <i class="pi pi-arrow-down"></i>
+                      </button>
+                    </span>
+                  }
+
+                  <span class="q__no">{{ i + 1 }}</span>
+                  <span class="chip">{{ typeLabel(q.questionType) }}</span>
+                  <span class="chip chip--sky">{{ q.points | number: '1.0-2' }} درجة</span>
+
+                  <div class="q__actions">
+                    <button
+                      type="button"
+                      class="icon-btn"
+                      (click)="openQuestion(q, i)"
+                      [attr.aria-label]="'تعديل السؤال ' + (i + 1)"
+                    >
+                      <i class="pi pi-pencil"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="icon-btn icon-btn--danger"
+                      (click)="delTarget.set(q)"
+                      [disabled]="hasAttempts()"
+                      [attr.title]="
+                        hasAttempts() ? 'لا يمكن حذف سؤال في اختبار عليه محاولات' : null
+                      "
+                      [attr.aria-label]="'حذف السؤال ' + (i + 1)"
+                    >
+                      <i
+                        class="pi"
+                        [class.pi-trash]="!hasAttempts()"
+                        [class.pi-lock]="hasAttempts()"
+                      ></i>
+                    </button>
+                  </div>
+                </header>
+
+                <p class="q__text" dir="auto">{{ q.text }}</p>
+
+                @if (q.imageUrl) {
+                  <img
+                    class="q__img"
+                    [src]="q.imageUrl"
+                    alt=""
+                    loading="lazy"
+                    (error)="$any($event.target).hidden = true"
+                  />
+                }
+
+                <ul class="opts">
+                  @for (o of opts(q); track o.id) {
+                    <li class="opt" [class.is-correct]="o.isCorrect">
+                      <i
+                        class="pi"
+                        [class.pi-check-circle]="o.isCorrect"
+                        [class.pi-circle]="!o.isCorrect"
+                      ></i>
+                      <span dir="auto">{{ o.text }}</span>
+                      @if (o.isCorrect) {
+                        <span class="chip chip--success">الإجابة الصحيحة</span>
+                      }
+                    </li>
+                  }
+                </ul>
+
+                @if (q.explanation) {
+                  <div class="expl">
+                    <i class="pi pi-lightbulb"></i
+                    ><span><strong>الشرح:</strong> {{ q.explanation }}</span>
+                  </div>
+                }
+              </article>
+            }
+          </div>
+        }
+      </section>
+
+      <!-- الإعدادات -->
+      <aside class="aside">
+        <form class="card" [formGroup]="form" (ngSubmit)="saveSettings()" novalidate>
+          <button
+            type="button"
+            class="aside__toggle"
+            (click)="settingsOpen.update((v) => !v)"
+            [attr.aria-expanded]="settingsOpen()"
+          >
+            <span class="aside__title"
+              ><i class="pi pi-sliders-h"></i> إعدادات ومعايير الاختبار</span
+            >
+            <i
+              class="pi"
+              [class.pi-chevron-up]="settingsOpen()"
+              [class.pi-chevron-down]="!settingsOpen()"
+            ></i>
+          </button>
+
+          <div class="aside__body" [class.is-open]="settingsOpen()">
+            @if (formError()) {
+              <div class="alert" role="alert">
+                <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+              </div>
+            }
+
+            <div class="form-field">
+              <label for="qe-title">عنوان الاختبار <b class="req">*</b></label>
+              <input
+                id="qe-title"
+                class="form-input"
+                [class.is-invalid]="errorOf('title')"
+                formControlName="title"
+                maxlength="200"
+                autocomplete="off"
+              />
+              @if (errorOf('title'); as msg) {
+                <span class="form-error" role="alert">{{ msg }}</span>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="qe-desc">وصف مختصر</label>
+              <textarea
+                id="qe-desc"
+                class="form-input form-input--area"
+                rows="3"
+                maxlength="1000"
+                [class.is-invalid]="errorOf('description')"
+                formControlName="description"
+              ></textarea>
+              @if (errorOf('description'); as msg) {
+                <span class="form-error" role="alert">{{ msg }}</span>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="qe-section">القسم التابع له</label>
+              <select id="qe-section" class="form-input" formControlName="sectionId">
+                <option [ngValue]="null">اختبار عام للكورس</option>
+                @for (s of sectionOptions(); track s.id) {
+                  <option [ngValue]="s.id">{{ s.title }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="two">
+              <div class="form-field">
+                <label for="qe-pass">نسبة النجاح (%) <b class="req">*</b></label>
+                <input
+                  id="qe-pass"
+                  class="form-input"
+                  type="number"
+                  min="1"
+                  max="100"
+                  inputmode="numeric"
+                  dir="ltr"
+                  [class.is-invalid]="errorOf('passingPercent')"
+                  formControlName="passingPercent"
+                />
+                @if (errorOf('passingPercent'); as msg) {
+                  <span class="form-error" role="alert">{{ msg }}</span>
+                }
+              </div>
+              <div class="form-field">
+                <label for="qe-time">المدة (دقيقة)</label>
+                <input
+                  id="qe-time"
+                  class="form-input"
+                  type="number"
+                  min="1"
+                  inputmode="numeric"
+                  dir="ltr"
+                  [class.is-invalid]="errorOf('timeLimitMinutes')"
+                  formControlName="timeLimitMinutes"
+                  placeholder="بدون وقت"
+                />
+                @if (errorOf('timeLimitMinutes'); as msg) {
+                  <span class="form-error" role="alert">{{ msg }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="qe-att">الحد الأقصى للمحاولات</label>
+              <input
+                id="qe-att"
+                class="form-input"
+                type="number"
+                min="1"
+                inputmode="numeric"
+                dir="ltr"
+                [class.is-invalid]="errorOf('maxAttempts')"
+                formControlName="maxAttempts"
+                placeholder="غير محدود"
+              />
+              @if (errorOf('maxAttempts'); as msg) {
+                <span class="form-error" role="alert">{{ msg }}</span>
+              } @else {
+                <span class="form-hint">اتركه فاضي لو مفيش حد للمحاولات.</span>
+              }
+            </div>
+
+            <label class="switch-row">
+              <input
+                type="checkbox"
+                class="switch"
+                role="switch"
+                formControlName="isRequiredForCertificate"
+              />
+              <span
+                ><strong>مطلوب لإصدار الشهادة</strong
+                ><small>لازم الطالب ينجح فيه عشان تتاح له الشهادة.</small></span
+              >
+            </label>
+            <label class="switch-row">
+              <input
+                type="checkbox"
+                class="switch"
+                role="switch"
+                formControlName="shuffleQuestions"
+              />
+              <span
+                ><strong>ترتيب الأسئلة عشوائيًا</strong
+                ><small>كل طالب بيشوف الأسئلة بترتيب مختلف.</small></span
+              >
+            </label>
+            <label class="switch-row">
+              <input
+                type="checkbox"
+                class="switch"
+                role="switch"
+                formControlName="showCorrectAnswers"
+              />
+              <span
+                ><strong>إظهار الإجابات الصحيحة بعد التسليم</strong
+                ><small>مراجعة الأخطاء وشرح الإجابات فور التسليم.</small></span
+              >
+            </label>
+
+            <div class="actions">
+              <button type="submit" class="btn btn--primary" [disabled]="saving() || !form.dirty">
+                @if (saving()) {
+                  <i class="pi pi-spinner pi-spin"></i>
+                } @else {
+                  <i class="pi pi-check"></i>
+                }
+                <span>حفظ الإعدادات</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn--secondary"
+                (click)="discard()"
+                [disabled]="saving() || !form.dirty"
+              >
+                تجاهل
+              </button>
+            </div>
+          </div>
+        </form>
+      </aside>
+    </div>
+  }
+</section>
+
+<!-- محرر السؤال -->
+@if (dlg(); as d) {
+  <app-question-dialog
+    [quizId]="quiz()!.id!"
+    [question]="d.question"
+    [number]="d.number"
+    [locked]="hasAttempts()"
+    (closed)="dlg.set(null)"
+    (saved)="onSaved($event)"
+  />
+}
+
+<!-- لا يمكن نشر اختبار بدون أسئلة -->
+<p-dialog
+  header="لا يمكن نشر الاختبار"
+  [visible]="blockedOpen()"
+  (visibleChange)="blockedOpen.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-ban"></i></span>
+    <h3>الاختبار لا يحتوي على أسئلة</h3>
+    <p>أضف سؤالًا واحدًا على الأقل (وفيه إجابة صحيحة) قبل ما تنشر الاختبار.</p>
+  </div>
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="blockedOpen.set(false)">إغلاق</button>
+    <button
+      type="button"
+      class="btn btn--primary"
+      (click)="blockedOpen.set(false); openQuestion(null, 0)"
+    >
+      <i class="pi pi-plus-circle"></i><span>إضافة سؤال</span>
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد حذف سؤال -->
+<p-dialog
+  header="حذف السؤال"
+  [visible]="!!delTarget()"
+  (visibleChange)="$event || delTarget.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!delBusy()"
+  [closeOnEscape]="!delBusy()"
+  [dismissableMask]="!delBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف هذا السؤال؟</h3>
+    <p dir="auto" class="clip">{{ delTarget()?.text }}</p>
+  </div>
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="delTarget.set(null)"
+      [disabled]="delBusy()"
+    >
+      إلغاء
+    </button>
+    <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="delBusy()">
+      @if (delBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

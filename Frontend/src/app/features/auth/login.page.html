@@ -1,0 +1,106 @@
+<div class="login">
+  <!-- الفورم -->
+  <section class="login__form-side">
+    <img src="images/logo.png" alt="البشمبرمج" class="logo" />
+
+    <div class="card">
+      <h1 class="card__title">مرحبًا بك في البشمبرمج</h1>
+      <p class="card__subtitle">سجّل دخولك للوصول إلى حسابك</p>
+
+      @if (errorMessage()) {
+        <div class="alert" role="alert">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="userName">اسم المستخدم</label>
+          <div class="input" [class.input--invalid]="isInvalid('userName')">
+            <i class="pi pi-user input__icon"></i>
+            <input
+              id="userName"
+              type="text"
+              formControlName="userName"
+              placeholder="أدخل اسم المستخدم"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              dir="ltr"
+            />
+          </div>
+          @if (isInvalid('userName')) {
+            <small class="field__error">اسم المستخدم مطلوب</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="input" [class.input--invalid]="isInvalid('password')">
+            <i class="pi pi-lock input__icon"></i>
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="أدخل كلمة المرور"
+              autocomplete="current-password"
+              dir="ltr"
+            />
+            <button
+              type="button"
+              class="input__toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"
+            >
+              <i
+                class="pi"
+                [class.pi-eye]="!showPassword()"
+                [class.pi-eye-slash]="showPassword()"
+              ></i>
+            </button>
+          </div>
+          @if (isInvalid('password')) {
+            <small class="field__error">كلمة المرور مطلوبة</small>
+          }
+        </div>
+
+        <p-button
+          type="submit"
+          label="تسجيل الدخول"
+          icon="pi pi-sign-in"
+          [loading]="loading()"
+          styleClass="submit"
+        />
+      </form>
+
+      <p class="help">نسيت كلمة المرور؟ تواصل مع المدرس لإعادة تعيينها.</p>
+    </div>
+  </section>
+
+  <!-- لوحة الهوية (الشاشات الكبيرة فقط) -->
+  <aside class="login__hero">
+    <span class="circle circle--1"></span>
+    <span class="circle circle--2"></span>
+
+    <div class="hero__text">
+      <h2>منصة البشمبرمج</h2>
+      <h3>تعلّم البرمجة خطوة بخطوة</h3>
+      <p>ادخل بحسابك الذي أنشأه لك المدرس، وتابع دروسك واختباراتك وشهاداتك في مكان واحد.</p>
+    </div>
+
+    <div class="hero__art">
+      <img src="images/hero-robot.png" alt="" class="hero__img" />
+      <span class="hero__shadow"></span>
+    </div>
+
+    <ul class="hero__features">
+      @for (f of features; track f.label) {
+        <li>
+          <i class="pi" [class]="f.icon"></i>
+          <span>{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </aside>
+</div>

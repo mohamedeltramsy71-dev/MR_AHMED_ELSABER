@@ -1,0 +1,281 @@
+<section class="page">
+  <a class="back" routerLink="/teacher/students"
+    ><i class="pi pi-arrow-right"></i> رجوع إلى الطلاب</a
+  >
+
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-user-minus]="err.notFound"
+        [class.pi-exclamation-triangle]="!err.notFound"
+      ></i>
+      <h2>{{ err.notFound ? 'الطالب غير موجود' : 'تعذّر تحميل بيانات الطالب' }}</h2>
+      @if (!err.notFound) {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.notFound) {
+        <a class="btn btn--primary" routerLink="/teacher/students"><span>العودة للطلاب</span></a>
+      } @else {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      }
+    </div>
+  } @else if (loading()) {
+    <div class="card skeleton-card"><span class="skeleton"></span></div>
+    <div class="stats">
+      <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+      <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+      <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+    </div>
+  } @else if (s(); as st) {
+    <!-- البطاقة الشخصية -->
+    <article class="card profile">
+      <span class="avatar">
+        @if (st.avatarUrl) {
+          <img [src]="st.avatarUrl" alt="" />
+        } @else {
+          {{ initial() }}
+        }
+      </span>
+
+      <div class="profile__main">
+        <h1>{{ st.fullName }}</h1>
+        <small class="ltr">&#64;{{ st.userName }}</small>
+        <div class="chips">
+          <span class="chip">{{ st.levelName ?? 'بدون مستوى' }}</span>
+          <span class="status" [class.status--on]="st.isActive">{{
+            st.isActive ? 'نشط' : 'معطّل'
+          }}</span>
+          @if (st.mustChangePassword) {
+            <span class="chip chip--warning"><i class="pi pi-key"></i> لم يغيّر كلمته المؤقتة</span>
+          }
+        </div>
+
+        <dl class="info">
+          <div>
+            <dt><i class="pi pi-envelope"></i> البريد</dt>
+            <dd class="ltr">{{ st.email }}</dd>
+          </div>
+          <div>
+            <dt><i class="pi pi-phone"></i> الهاتف</dt>
+            <dd>
+              @if (st.phone) {
+                <span class="ltr">{{ st.phone }}</span>
+              } @else {
+                —
+              }
+            </dd>
+          </div>
+          <div>
+            <dt><i class="pi pi-calendar"></i> تاريخ الانضمام</dt>
+            <dd>{{ date(st.createdAt) }}</dd>
+          </div>
+          <div>
+            <dt><i class="pi pi-clock"></i> آخر دخول</dt>
+            <dd>
+              @if (st.lastLoginAt) {
+                {{ ago(st.lastLoginAt) }}
+              } @else {
+                لم يدخل بعد
+              }
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="profile__actions">
+        <a class="btn btn--primary" [routerLink]="['/teacher/students', st.id, 'edit']"
+          ><i class="pi pi-pencil"></i><span>تعديل البيانات</span></a
+        >
+        <a class="btn btn--outline" routerLink="/teacher/chat" [queryParams]="{ student: st.id }"
+          ><i class="pi pi-comments"></i><span>فتح المحادثة</span></a
+        >
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="openMenu($event)"
+          aria-haspopup="menu"
+          aria-label="المزيد من الإجراءات"
+        >
+          <i class="pi pi-ellipsis-v"></i>
+        </button>
+      </div>
+    </article>
+
+    <!-- الملخص -->
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__icon"><i class="pi pi-book"></i></span>
+        <div>
+          <strong>{{ summary().courses }}</strong
+          ><span>الكورسات المسجلة</span><small>{{ summary().completed }} مكتملة</small>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--sky"><i class="pi pi-file-edit"></i></span>
+        <div>
+          <strong>{{ summary().attempts }}</strong
+          ><span>محاولات الاختبارات</span><small>{{ summary().passed }} ناجحة</small>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--success"><i class="pi pi-verified"></i></span>
+        <div>
+          <strong>{{ summary().claimed }}</strong><span>الشهادات المستلمة</span>
+          @if (summary().available > 0) {
+            <small>{{ summary().available }} متاحة لم تُستلم</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويبات الموبايل -->
+    <div class="tabs" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="tab() === 'courses'"
+        [attr.aria-selected]="tab() === 'courses'"
+        (click)="tab.set('courses')"
+      >
+        الكورسات ({{ summary().courses }})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="tab() === 'quizzes'"
+        [attr.aria-selected]="tab() === 'quizzes'"
+        (click)="tab.set('quizzes')"
+      >
+        الاختبارات ({{ quizzes().length }})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="tab() === 'certs'"
+        [attr.aria-selected]="tab() === 'certs'"
+        (click)="tab.set('certs')"
+      >
+        الشهادات ({{ certs().length }})
+      </button>
+    </div>
+
+    <!-- الكورسات -->
+    <article class="card sec" [class.is-active]="tab() === 'courses'">
+      <h2 class="sec__title"><i class="pi pi-book"></i> الكورسات المسجّل بها</h2>
+      @if (courses().length) {
+        <ul class="list">
+          @for (c of courses(); track c.courseId) {
+            <li class="course">
+              <div class="course__top">
+                <a class="course__title" [routerLink]="['/teacher/courses', c.courseId]">{{
+                  c.courseTitle
+                }}</a>
+                @if (c.completedAt) {
+                  <span class="chip chip--success"><i class="pi pi-check"></i> مكتمل</span>
+                } @else {
+                  <span class="chip">قيد الدراسة</span>
+                }
+              </div>
+              <div
+                class="progress"
+                role="progressbar"
+                [attr.aria-valuenow]="c.progressPercent"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-label]="'التقدّم في ' + c.courseTitle"
+              >
+                <span
+                  [style.width.%]="c.progressPercent ?? 0"
+                  [class.is-done]="!!c.completedAt"
+                ></span>
+              </div>
+              <div class="course__meta">
+                <strong>{{ c.progressPercent ?? 0 | number: '1.0-0' }}%</strong>
+                <span>التسجيل: {{ date(c.enrolledAt) }}</span>
+                @if (c.completedAt) {
+                  <span>الإتمام: {{ date(c.completedAt) }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty"><i class="pi pi-book"></i><span>لم يسجّل في أي كورس بعد</span></div>
+      }
+    </article>
+
+    <!-- الاختبارات -->
+    <article class="card sec" [class.is-active]="tab() === 'quizzes'">
+      <h2 class="sec__title"><i class="pi pi-file-edit"></i> نتائج الاختبارات</h2>
+      @if (quizzes().length) {
+        <ul class="list">
+          @for (q of quizzes(); track q.attemptId) {
+            <li class="quiz">
+              <div class="quiz__main">
+                <strong>{{ q.quizTitle }}</strong>
+                <span class="muted">{{ q.courseTitle }} · المحاولة {{ q.attemptNumber }}</span>
+              </div>
+              <div class="quiz__side">
+                <span class="pct">{{ percent(q.percent) }}</span>
+                @if (!q.submittedAt) {
+                  <span class="chip">قيد الحل</span>
+                } @else if (q.isPassed) {
+                  <span class="chip chip--success"><i class="pi pi-check"></i> ناجح</span>
+                } @else {
+                  <span class="chip chip--error"><i class="pi pi-times"></i> راسب</span>
+                }
+                <small class="muted">{{ q.submittedAt ? date(q.submittedAt) : '' }}</small>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty">
+          <i class="pi pi-file-edit"></i><span>لا توجد محاولات اختبارات</span>
+        </div>
+      }
+    </article>
+
+    <!-- الشهادات -->
+    <article class="card sec" [class.is-active]="tab() === 'certs'">
+      <h2 class="sec__title"><i class="pi pi-verified"></i> الشهادات</h2>
+      @if (certs().length) {
+        <ul class="certs">
+          @for (c of certs(); track c.id) {
+            <li class="cert" [class.cert--claimed]="c.status === 'Claimed'">
+              <div class="cert__top">
+                <strong>{{ c.courseTitle }}</strong>
+                @if (c.status === 'Claimed') {
+                  <span class="chip chip--success">مستلمة</span>
+                } @else {
+                  <span class="chip chip--warning">متاحة</span>
+                }
+              </div>
+              <span class="cert__no ltr">{{ c.certificateNumber }}</span>
+              <small class="muted">
+                أُتيحت: {{ date(c.issuedAt) }}
+                @if (c.claimedAt) {
+                  · استُلمت: {{ date(c.claimedAt) }}
+                }
+              </small>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty"><i class="pi pi-verified"></i><span>لا توجد شهادات</span></div>
+      }
+    </article>
+  }
+</section>
+
+<p-menu #menu [model]="menuItems()" [popup]="true" appendTo="body" />
+
+<app-student-actions
+  [student]="actionStudent()"
+  (levelChanged)="onLevel($event)"
+  (statusChanged)="onStatus($event)"
+  (deleted)="onDeleted()"
+/>

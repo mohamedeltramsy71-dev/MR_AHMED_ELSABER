@@ -1,0 +1,260 @@
+<div class="wrap">
+  <div class="card head">
+    <div>
+      <h2>اختبارات الكورس</h2>
+      <p>أنشئ اختبارات مرحلية أو نهائية، وحدد شروط النجاح وارتباطها بالشهادة.</p>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="createOpen.set(true)">
+      <i class="pi pi-plus-circle"></i><span>إضافة اختبار</span>
+    </button>
+  </div>
+
+  @if (summary().total === 0) {
+    <div class="card state">
+      <i class="pi pi-file-edit state__icon"></i>
+      <h2>لا توجد اختبارات في هذا الكورس بعد</h2>
+      <p>الاختبارات بتساعدك تقيس استيعاب الطلاب، وممكن تخلّيها شرط لإصدار الشهادة.</p>
+      <button type="button" class="btn btn--primary" (click)="createOpen.set(true)">
+        <i class="pi pi-plus"></i><span>إضافة أول اختبار</span>
+      </button>
+    </div>
+  } @else {
+    <!-- الملخص -->
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__icon"><i class="pi pi-file-edit"></i></span>
+        <div>
+          <strong>{{ summary().total }}</strong
+          ><span>إجمالي الاختبارات</span
+          ><small>{{ summary().inSections }} في الأقسام · {{ summary().general }} عامة</small>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--success"><i class="pi pi-check-circle"></i></span>
+        <div>
+          <strong>{{ summary().published }}</strong
+          ><span>منشورة</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--warning"><i class="pi pi-verified"></i></span>
+        <div>
+          <strong>{{ summary().required }}</strong
+          ><span>مطلوبة للشهادة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- البحث والتصفية -->
+    <section class="card filters" aria-label="البحث والتصفية">
+      <div class="search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input
+          type="search"
+          class="form-input"
+          aria-label="بحث"
+          placeholder="ابحث باسم الاختبار"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+      </div>
+      <select
+        class="form-input"
+        aria-label="القسم"
+        [value]="sectionFilter()"
+        (change)="sectionFilter.set($any($event.target).value)"
+      >
+        <option value="all">كل الأقسام</option>
+        <option value="general">الاختبارات العامة</option>
+        @for (s of sections(); track s.id) {
+          <option [value]="s.id">{{ s.title }}</option>
+        }
+      </select>
+      @if (hasFilters()) {
+        <button type="button" class="reset" (click)="reset()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      }
+    </section>
+
+    @if (filtered().length === 0) {
+      <div class="card state">
+        <i class="pi pi-search state__icon state__icon--muted"></i>
+        <h2>لا توجد نتائج مطابقة</h2>
+        <button type="button" class="btn btn--outline" (click)="reset()">
+          <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+        </button>
+      </div>
+    } @else {
+      <ul class="list">
+        @for (r of filtered(); track r.id) {
+          <li class="card row">
+            <span class="row__icon"><i class="pi pi-file-edit"></i></span>
+
+            <div class="row__main">
+              <strong>{{ r.title }}</strong>
+              <span class="chips">
+                @if (r.sectionTitle) {
+                  <span class="chip"><i class="pi pi-folder"></i> {{ r.sectionTitle }}</span>
+                } @else {
+                  <span class="chip chip--sky"><i class="pi pi-verified"></i> عام للكورس</span>
+                }
+                <span class="chip" [class.chip--success]="r.isPublished">{{
+                  r.isPublished ? 'منشور' : 'مسودة'
+                }}</span>
+                @if (r.required) {
+                  <span class="chip chip--warning">مطلوب للشهادة</span>
+                }
+                @if (r.questions === 0) {
+                  <span class="chip chip--error"
+                    ><i class="pi pi-exclamation-triangle"></i> بدون أسئلة</span
+                  >
+                }
+              </span>
+            </div>
+
+            <ul class="facts">
+              <li>
+                <strong>{{ r.questions }}</strong
+                ><span>سؤال</span>
+              </li>
+              <li>
+                <strong>{{ r.passing }}%</strong><span>للنجاح</span>
+              </li>
+            </ul>
+
+            <div class="row__actions">
+              <a class="btn btn--secondary btn--sm" [routerLink]="['/teacher/quizzes', r.id]"
+                ><i class="pi pi-pencil"></i><span>فتح الاختبار</span></a
+              >
+              @if (r.isPublished) {
+                <button
+                  type="button"
+                  class="btn btn--outline btn--sm"
+                  (click)="unpublish(r)"
+                  [disabled]="busyId() !== null"
+                >
+                  @if (busyId() === r.id) {
+                    <i class="pi pi-spinner pi-spin"></i>
+                  } @else {
+                    <i class="pi pi-eye-slash"></i>
+                  }
+                  <span>إلغاء النشر</span>
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  (click)="publish(r)"
+                  [disabled]="busyId() !== null"
+                >
+                  @if (busyId() === r.id) {
+                    <i class="pi pi-spinner pi-spin"></i>
+                  } @else {
+                    <i class="pi pi-send"></i>
+                  }
+                  <span>نشر</span>
+                </button>
+              }
+              <button
+                type="button"
+                class="icon-btn"
+                (click)="deleting.set(r)"
+                [attr.aria-label]="'حذف الاختبار ' + r.title"
+              >
+                <i class="pi pi-trash"></i>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+      <p class="foot">
+        <i class="pi pi-info-circle"></i> الاختبار المطلوب للشهادة لازم الطالب ينجح فيه عشان يُعتبر
+        الكورس منتهيًا.
+      </p>
+    }
+  }
+</div>
+
+@if (createOpen()) {
+  <app-quiz-create-dialog
+    [courseId]="course().id!"
+    [sections]="sections()"
+    (closed)="createOpen.set(false)"
+    (created)="refresh.emit()"
+  />
+}
+
+<!-- لا يمكن نشر اختبار بدون أسئلة -->
+<p-dialog
+  header="لا يمكن نشر الاختبار"
+  [visible]="!!blocked()"
+  (visibleChange)="$event || blocked.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '440px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon confirm__icon--warning"><i class="pi pi-ban"></i></span>
+    <h3>«{{ blocked()?.title }}» لا يحتوي على أسئلة</h3>
+    <p>لازم تضيف سؤالًا واحدًا على الأقل (وفيه إجابة صحيحة) قبل ما تنشر الاختبار.</p>
+  </div>
+
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="blocked.set(null)">إغلاق</button>
+    <a
+      class="btn btn--primary"
+      [routerLink]="['/teacher/quizzes', blocked()?.id]"
+      (click)="blocked.set(null)"
+    >
+      <i class="pi pi-plus-circle"></i><span>فتح الاختبار</span>
+    </a>
+  </ng-template>
+</p-dialog>
+
+<!-- تأكيد الحذف -->
+<p-dialog
+  header="حذف الاختبار"
+  [visible]="!!deleting()"
+  (visibleChange)="$event || deleting.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!deleteBusy()"
+  [closeOnEscape]="!deleteBusy()"
+  [dismissableMask]="!deleteBusy()"
+  [style]="{ width: '460px' }"
+  [breakpoints]="{ '640px': '94vw' }"
+  appendTo="body"
+>
+  <div class="confirm">
+    <span class="confirm__icon"><i class="pi pi-trash"></i></span>
+    <h3>هل تريد حذف «{{ deleting()?.title }}»؟</h3>
+    <p>هيتحذف الاختبار بكل أسئلته. ولو عليه محاولات طلاب مش هيتحذف، ألغِ نشره بدل كده.</p>
+  </div>
+
+  <ng-template #footer>
+    <button
+      type="button"
+      class="btn btn--secondary"
+      (click)="deleting.set(null)"
+      [disabled]="deleteBusy()"
+    >
+      إلغاء
+    </button>
+    <button
+      type="button"
+      class="btn btn--danger"
+      (click)="confirmDelete()"
+      [disabled]="deleteBusy()"
+    >
+      @if (deleteBusy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>نعم، احذف</span>
+    </button>
+  </ng-template>
+</p-dialog>

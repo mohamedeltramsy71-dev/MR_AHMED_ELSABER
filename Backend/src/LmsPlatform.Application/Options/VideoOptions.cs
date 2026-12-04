@@ -1,13 +1,26 @@
-﻿namespace LmsPlatform.Application.Options;
+﻿using LmsPlatform.Application.Common;
+
+namespace LmsPlatform.Application.Options;
 
 public class VideoOptions
 {
     public const string SectionName = "Video";
 
-    // مزوّدو الفيديو المعتمدون (Bunny Stream افتراضيًا)
-    public static readonly string[] DefaultHosts =
-        { "iframe.mediadelivery.net", "player.mediadelivery.net" };
+    // أسماء المزوّدين المسموحين (YouTube, Vimeo, GoogleDrive). فارغ = كلهم.
+    public string[] AllowedProviders { get; set; } = Array.Empty<string>();
 
-    // فارغ = نستخدم DefaultHosts
-    public string[] AllowedHosts { get; set; } = Array.Empty<string>();
+    public IReadOnlySet<VideoProvider> ResolveProviders()
+    {
+        var set = new HashSet<VideoProvider>();
+
+        foreach (var name in AllowedProviders)
+            if (Enum.TryParse<VideoProvider>(name, ignoreCase: true, out var parsed))
+                set.Add(parsed);
+
+        if (set.Count == 0)
+            foreach (var all in Enum.GetValues<VideoProvider>())
+                set.Add(all);
+
+        return set;
+    }
 }

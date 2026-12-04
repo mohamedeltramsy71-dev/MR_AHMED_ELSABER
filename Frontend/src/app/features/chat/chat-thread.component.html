@@ -1,0 +1,165 @@
+<section class="thread">
+  <header class="head">
+    @if (showBack()) {
+      <button type="button" class="back" (click)="back.emit()" aria-label="رجوع للمحادثات">
+        <i class="pi pi-arrow-right"></i>
+      </button>
+    }
+    <span class="av"
+      >{{ peerName().charAt(0) }}<span class="presence" [class.is-on]="peerOnline()"></span
+    ></span>
+    <div class="head__t">
+      <strong>{{ peerName() }}</strong>
+      <small [class.is-on]="peerOnline()">{{ peerOnline() ? 'متصل الآن' : 'غير متصل' }}</small>
+    </div>
+  </header>
+
+  @if (reconnecting()) {
+    <div class="banner" role="status">
+      <i class="pi pi-sync pi-spin"></i><span>جاري إعادة الاتصال...</span>
+    </div>
+  }
+
+  <div #scroller class="msgs" (scroll)="onScroll()">
+    @if (loading()) {
+      <div class="skel"><span></span><span></span><span></span></div>
+    } @else if (failed()) {
+      <div class="state">
+        <i class="pi pi-exclamation-triangle state__i"></i>
+        <strong>تعذّر تحميل الرسائل</strong>
+        <button type="button" class="btn btn--outline btn--sm" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      </div>
+    } @else {
+      @if (hasMore()) {
+        <button type="button" class="more" (click)="loadMore()" [disabled]="loadingMore()">
+          @if (loadingMore()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          } @else {
+            <i class="pi pi-history"></i>
+          }
+          <span>تحميل رسائل أقدم</span>
+        </button>
+      }
+
+      @if (messages().length === 0) {
+        <div class="state">
+          <span class="state__b"><i class="pi pi-comments"></i></span>
+          <strong>ابدأ المحادثة</strong>
+          <small>اكتب أول رسالة لـ {{ peerName() }}.</small>
+        </div>
+      }
+
+      @for (g of groups(); track g.key) {
+        <div class="day">
+          <span>{{ g.label }}</span>
+        </div>
+        @for (m of g.items; track m.id) {
+          <div class="row" [class.row--me]="m.senderId === me()">
+            <div class="bubble">
+              @if (m.attachmentUrl || m.attachmentName) {
+                <app-message-attachment [message]="m" />
+              }
+              @if (m.content) {
+                <p dir="auto">{{ m.content }}</p>
+              }
+              <span class="meta">
+                {{ time(m) }}
+                @if (m.senderId === me()) {
+                  @if (m.isRead) {
+                    <span class="read"
+                      ><i class="pi pi-check"></i><i class="pi pi-check"></i> قُرئت</span
+                    >
+                  } @else {
+                    <i class="pi pi-check"></i>
+                  }
+                }
+              </span>
+            </div>
+          </div>
+        }
+      }
+
+      @if (peerTyping()) {
+        <div class="row">
+          <div class="bubble typing" aria-label="يكتب الآن">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  @if (newCount() > 0) {
+    <button type="button" class="newbtn" (click)="toBottom()">
+      <i class="pi pi-arrow-down"></i><span>رسائل جديدة ({{ newCount() }})</span>
+    </button>
+  }
+
+  <footer class="composer">
+    @if (sendError(); as msg) {
+      <div class="err" role="alert">
+        <i class="pi pi-exclamation-circle"></i><span>{{ msg }}</span>
+      </div>
+    }
+
+    @if (file(); as f) {
+      <div class="chip">
+        <i class="pi pi-paperclip"></i><span dir="auto">{{ f.name }}</span
+        ><small>{{ fileSize(f.size) }}</small>
+        <button type="button" (click)="file.set(null)" aria-label="إزالة المرفق">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+    }
+
+    <div class="composer__row">
+      <label
+        class="attach"
+        [class.is-disabled]="sending()"
+        title="إرفاق ملف (صورة أو PDF حتى 10 ميجا)"
+      >
+        <i class="pi pi-paperclip"></i>
+        <input
+          type="file"
+          class="sr-only"
+          accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+          (change)="onFile($event)"
+          [disabled]="sending()"
+        />
+      </label>
+
+      <textarea
+        #composer
+        rows="1"
+        class="box"
+        dir="auto"
+        maxlength="4000"
+        placeholder="اكتب رسالتك..."
+        [value]="draft()"
+        [disabled]="sending()"
+        (input)="onInput($event)"
+        (keydown)="onKeydown($event)"
+        (blur)="stopTyping()"
+      ></textarea>
+
+      <button
+        type="button"
+        class="send"
+        (click)="send()"
+        [disabled]="!canSend()"
+        aria-label="إرسال"
+      >
+        @if (sending()) {
+          <i class="pi pi-spinner pi-spin"></i>
+        } @else {
+          <i class="pi pi-send"></i>
+        }
+      </button>
+    </div>
+    @if (draft().length > 3500) {
+      <small class="count">{{ draft().length }} / {{ maxLen }}</small>
+    }
+  </footer>
+</section>

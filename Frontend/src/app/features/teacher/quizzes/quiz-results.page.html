@@ -1,0 +1,319 @@
+<section class="page">
+  @if (error(); as err) {
+    <div class="card state">
+      <i
+        class="pi state__icon"
+        [class.pi-file-edit]="err.notFound"
+        [class.pi-exclamation-triangle]="!err.notFound"
+      ></i>
+      <h2>{{ err.notFound ? 'الاختبار غير موجود' : 'تعذّر تحميل النتائج' }}</h2>
+      @if (!err.notFound) {
+        <p>{{ err.message }}</p>
+      }
+      @if (err.notFound) {
+        <a class="btn btn--primary" routerLink="/teacher/courses"><span>العودة للكورسات</span></a>
+      } @else {
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+        </button>
+      }
+    </div>
+  } @else {
+    <a class="back" [routerLink]="['/teacher/quizzes', id]"
+      ><i class="pi pi-arrow-right"></i> رجوع إلى محرر الاختبار</a
+    >
+
+    <header class="card head">
+      <div class="head__main">
+        <span class="head__icon"><i class="pi pi-chart-line"></i></span>
+        <div>
+          <h1>
+            نتائج الاختبار
+            @if (quiz()?.title) {
+              : {{ quiz()!.title }}
+            }
+          </h1>
+          @if (quiz(); as q) {
+            <p class="muted">
+              نسبة النجاح المطلوبة: <strong>{{ q.passingPercent }}%</strong>
+              @if (!q.isPublished) {
+                · <span class="warn">الاختبار مسودة</span>
+              }
+            </p>
+          }
+        </div>
+      </div>
+      <button
+        type="button"
+        class="btn btn--outline"
+        (click)="load(true)"
+        [disabled]="loading() || refreshing()"
+      >
+        <i class="pi pi-sync" [class.pi-spin]="refreshing()"></i><span>تحديث النتائج</span>
+      </button>
+    </header>
+
+    @if (loading()) {
+      <div class="stats">
+        @for (s of skeletons; track s) {
+          <div class="card skeleton-card sm"><span class="skeleton"></span></div>
+        }
+      </div>
+      <div class="card skeleton-card"><span class="skeleton"></span></div>
+    } @else if (summary(); as s) {
+      @if (total() === 0) {
+        <div class="card state">
+          <i class="pi pi-inbox state__icon state__icon--muted"></i>
+          <h2>لا توجد محاولات تسليم لهذا الاختبار بعد</h2>
+          <p>
+            @if (quiz() && !quiz()!.isPublished) {
+              الاختبار لسه مسودة، لازم تنشره الأول عشان الطلاب يقدروا يحلّوه.
+            } @else {
+              لسه مفيش طالب بدأ الاختبار.
+            }
+          </p>
+          @if (quiz() && !quiz()!.isPublished) {
+            <a class="btn btn--primary" [routerLink]="['/teacher/quizzes', id]"
+              ><i class="pi pi-send"></i><span>فتح المحرر للنشر</span></a
+            >
+          }
+        </div>
+      } @else {
+        <!-- الملخص -->
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__icon"><i class="pi pi-clone"></i></span>
+            <div>
+              <strong>{{ s.attemptsCount | number }}</strong
+              ><span>إجمالي المحاولات</span>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="stat__icon stat__icon--sky"><i class="pi pi-users"></i></span>
+            <div>
+              <strong>{{ s.studentsCount | number }}</strong
+              ><span>عدد الطلاب المشاركين</span>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="stat__icon stat__icon--success"><i class="pi pi-check-circle"></i></span>
+            <div>
+              <strong>{{ s.passedStudentsCount | number }}</strong><span>الطلاب الناجحون</span>
+              <small>{{ passRate() }}% نسبة النجاح</small>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="stat__icon stat__icon--warning"><i class="pi pi-percentage"></i></span>
+            <div>
+              <strong>{{ avg() != null ? (avg() | number: '1.0-1') + '%' : '—' }}</strong><span
+                >متوسط النسبة</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- البحث والتصفية -->
+        <section class="card filters" aria-label="البحث والتصفية">
+          <div class="filters__row">
+            <div class="search">
+              <i class="pi pi-search" aria-hidden="true"></i>
+              <input
+                type="search"
+                class="form-input"
+                aria-label="بحث"
+                placeholder="ابحث باسم الطالب"
+                [value]="search()"
+                (input)="search.set($any($event.target).value)"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="btn btn--secondary filters__toggle"
+              (click)="filtersOpen.update((v) => !v)"
+              [attr.aria-expanded]="filtersOpen()"
+            >
+              <i class="pi pi-sliders-h"></i><span>تصفية</span>
+              @if (activeFilters() > 0) {
+                <span class="count">{{ activeFilters() }}</span>
+              }
+            </button>
+
+            <div class="filters__extra" [class.is-open]="filtersOpen()">
+              <select
+                class="form-input"
+                aria-label="النتيجة"
+                [value]="result()"
+                (change)="result.set($any($event.target).value)"
+              >
+                <option value="all">كل النتائج</option>
+                <option value="passed">ناجح</option>
+                <option value="failed">راسب</option>
+                <option value="open">لم تُسلَّم</option>
+              </select>
+              @if (hasFilters()) {
+                <button type="button" class="reset" (click)="reset()">
+                  <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          @if (hasFilters() && multiPage()) {
+            <p class="note">
+              <i class="pi pi-info-circle"></i> البحث والتصفية بيشتغلوا على الصفحة المعروضة بس ({{
+                items().length
+              }}
+              محاولة)، تنقّل بين الصفحات عشان تشوف الباقي.
+            </p>
+          }
+        </section>
+
+        @if (visible().length === 0) {
+          <div class="card state">
+            <i class="pi pi-search state__icon state__icon--muted"></i>
+            <h2>لا توجد نتائج مطابقة في هذه الصفحة</h2>
+            <button type="button" class="btn btn--outline" (click)="reset()">
+              <i class="pi pi-refresh"></i><span>إعادة ضبط</span>
+            </button>
+          </div>
+        } @else {
+          <div class="results" [class.is-loading]="refreshing()" [attr.aria-busy]="refreshing()">
+            <!-- جدول (ديسكتوب) -->
+            <div class="table-wrap card">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">الطالب</th>
+                    <th scope="col">المحاولة</th>
+                    <th scope="col">الدرجة</th>
+                    <th scope="col">النسبة</th>
+                    <th scope="col">النتيجة</th>
+                    <th scope="col">وقت التسليم</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (a of visible(); track a.attemptId) {
+                    <tr>
+                      <td>
+                        <a class="who" [routerLink]="['/teacher/students', a.studentId]">
+                          <span class="av">{{ initial(a.studentName) }}</span>
+                          <strong>{{ a.studentName }}</strong>
+                        </a>
+                      </td>
+                      <td>
+                        <span class="chip">المحاولة {{ a.attemptNumber }}</span>
+                      </td>
+                      <td>
+                        @if (a.submittedAt) {
+                          <strong>{{ a.score | number: '1.0-2' }}</strong>
+                          <span class="muted">/ {{ a.totalPoints | number: '1.0-2' }}</span>
+                        } @else {
+                          <span class="muted">—</span>
+                        }
+                      </td>
+                      <td class="prog">
+                        @if (a.submittedAt) {
+                          <div class="bar">
+                            <span
+                              [class.is-fail]="!a.isPassed"
+                              [style.width.%]="barWidth(a)"
+                            ></span>
+                          </div>
+                          <strong>{{ a.percent | number: '1.0-1' }}%</strong>
+                        } @else {
+                          <span class="muted">—</span>
+                        }
+                      </td>
+                      <td>
+                        @switch (stateOf(a)) {
+                          @case ('passed') {
+                            <span class="chip chip--success"><i class="pi pi-check"></i> ناجح</span>
+                          }
+                          @case ('failed') {
+                            <span class="chip chip--error"><i class="pi pi-times"></i> راسب</span>
+                          }
+                          @default {
+                            <span class="chip chip--gray"><i class="pi pi-clock"></i> لم تُسلَّم</span>
+                          }
+                        }
+                      </td>
+                      <td>
+                        @if (a.submittedAt) {
+                          <span [attr.title]="date(a.submittedAt)">{{ ago(a.submittedAt) }}</span>
+                        } @else {
+                          <span class="muted">—</span>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <!-- كروت (موبايل وتابلت) -->
+            <div class="cards">
+              @for (a of visible(); track a.attemptId) {
+                <article class="acard">
+                  <header class="acard__head">
+                    <a class="who" [routerLink]="['/teacher/students', a.studentId]">
+                      <span class="av">{{ initial(a.studentName) }}</span>
+                      <span class="who__t"
+                        ><strong>{{ a.studentName }}</strong
+                        ><small>المحاولة {{ a.attemptNumber }}</small></span
+                      >
+                    </a>
+                    @switch (stateOf(a)) {
+                      @case ('passed') {
+                        <span class="chip chip--success"><i class="pi pi-check"></i> ناجح</span>
+                      }
+                      @case ('failed') {
+                        <span class="chip chip--error"><i class="pi pi-times"></i> راسب</span>
+                      }
+                      @default {
+                        <span class="chip chip--gray">لم تُسلَّم</span>
+                      }
+                    }
+                  </header>
+
+                  @if (a.submittedAt) {
+                    <div class="prog">
+                      <div class="prog__top">
+                        <span
+                          >الدرجة:
+                          <strong
+                            >{{ a.score | number: '1.0-2' }} /
+                            {{ a.totalPoints | number: '1.0-2' }}</strong
+                          ></span
+                        >
+                        <strong>{{ a.percent | number: '1.0-1' }}%</strong>
+                      </div>
+                      <div class="bar">
+                        <span [class.is-fail]="!a.isPassed" [style.width.%]="barWidth(a)"></span>
+                      </div>
+                    </div>
+                    <small class="muted"
+                      ><i class="pi pi-clock"></i> {{ ago(a.submittedAt) }}</small
+                    >
+                  } @else {
+                    <small class="muted">المحاولة لسه جارية ولم تُسلَّم.</small>
+                  }
+                </article>
+              }
+            </div>
+
+            <app-pager
+              [page]="page()"
+              [pageSize]="effectiveSize()"
+              [total]="total()"
+              [sizes]="sizes"
+              noun="محاولة"
+              (pageChange)="goTo($event)"
+              (sizeChange)="onSize($event)"
+            />
+          </div>
+        }
+      }
+    }
+  }
+</section>

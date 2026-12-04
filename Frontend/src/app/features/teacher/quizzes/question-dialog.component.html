@@ -1,0 +1,210 @@
+<p-dialog
+  [header]="isEdit() ? 'تعديل السؤال ' + number() : 'إضافة سؤال'"
+  [visible]="true"
+  (visibleChange)="$event || closed.emit()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!saving()"
+  [closeOnEscape]="!saving()"
+  [dismissableMask]="false"
+  [contentStyle]="{ 'max-height': '72vh', overflow: 'auto' }"
+  [style]="{ width: '680px' }"
+  [breakpoints]="{ '720px': '100vw' }"
+  appendTo="body"
+>
+  <form id="question-form" (submit)="$event.preventDefault(); save()" novalidate>
+    @if (locked()) {
+      <div class="lock-note">
+        <i class="pi pi-lock"></i>
+        <span
+          >عليه محاولات طلاب، فنوع السؤال والدرجة وعدد الاختيارات والإجابات الصحيحة مقفولة. تقدر
+          تعدّل النصوص والصورة والشرح بس.</span
+        >
+      </div>
+    }
+    @if (formError()) {
+      <div class="alert" role="alert">
+        <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+      </div>
+    }
+
+    <div class="form-field">
+      <label for="q-text">نص السؤال <b class="req">*</b></label>
+      <textarea
+        id="q-text"
+        class="form-input form-input--area"
+        rows="3"
+        maxlength="2000"
+        dir="auto"
+        [class.is-invalid]="textError()"
+        [value]="text()"
+        placeholder="اكتب السؤال هنا..."
+        (input)="text.set($any($event.target).value); clear('text')"
+      ></textarea>
+      @if (textError(); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+
+    <div class="row">
+      <div class="form-field row__grow">
+        <label
+          >نوع السؤال
+          @if (locked()) {
+            <span class="lk"><i class="pi pi-lock"></i> مقفول</span>
+          }
+        </label>
+        <div class="seg" role="radiogroup" aria-label="نوع السؤال">
+          @for (t of types; track t.key) {
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="type() === t.key"
+              [class.is-active]="type() === t.key"
+              [disabled]="locked()"
+              (click)="setType(t.key)"
+            >
+              {{ t.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="form-field row__pts">
+        <label for="q-points">الدرجة <b class="req">*</b></label>
+        <input
+          id="q-points"
+          class="form-input"
+          type="number"
+          min="0"
+          step="0.5"
+          inputmode="decimal"
+          dir="ltr"
+          [class.is-invalid]="pointsError()"
+          [value]="points()"
+          [disabled]="locked()"
+          (input)="points.set($any($event.target).value); clear('points')"
+        />
+        @if (pointsError(); as msg) {
+          <span class="form-error" role="alert">{{ msg }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="q-img">رابط صورة توضيحية <small>(اختياري)</small></label>
+      <input
+        id="q-img"
+        class="form-input"
+        dir="ltr"
+        inputmode="url"
+        autocomplete="off"
+        placeholder="https://..."
+        [class.is-invalid]="imageError()"
+        [value]="imageUrl()"
+        (input)="imageUrl.set($any($event.target).value); clear('imageUrl')"
+      />
+      @if (imageError(); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label>الاختيارات وتحديد الإجابات الصحيحة <b class="req">*</b></label>
+      <p class="form-hint">{{ rule() }}</p>
+
+      <ul class="opts">
+        @for (o of options(); track o.key; let i = $index) {
+          <li class="opt" [class.is-correct]="o.isCorrect">
+            <button
+              type="button"
+              class="mark"
+              [class.mark--box]="type() === 'MultipleChoice'"
+              [attr.role]="type() === 'MultipleChoice' ? 'checkbox' : 'radio'"
+              [attr.aria-checked]="o.isCorrect"
+              [attr.aria-label]="'تحديد الاختيار ' + (i + 1) + ' كإجابة صحيحة'"
+              [disabled]="locked()"
+              (click)="toggleCorrect(i)"
+            >
+              @if (o.isCorrect) {
+                <i class="pi pi-check"></i>
+              }
+            </button>
+
+            <input
+              class="form-input"
+              dir="auto"
+              maxlength="1000"
+              autocomplete="off"
+              [class.is-invalid]="submitted() && !o.text.trim()"
+              [value]="o.text"
+              [disabled]="type() === 'TrueFalse'"
+              [placeholder]="'الاختيار ' + (i + 1)"
+              (input)="setOptText(i, $any($event.target).value)"
+            />
+
+            @if (type() !== 'TrueFalse') {
+              <button
+                type="button"
+                class="icon-btn"
+                (click)="removeOption(i)"
+                [disabled]="locked() || options().length <= minOptions()"
+                [attr.aria-label]="'حذف الاختيار ' + (i + 1)"
+              >
+                <i class="pi pi-times"></i>
+              </button>
+            }
+          </li>
+        }
+      </ul>
+
+      @if (optionsError(); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+
+      @if (type() !== 'TrueFalse') {
+        <button
+          type="button"
+          class="btn btn--outline btn--sm add"
+          (click)="addOption()"
+          [disabled]="locked() || options().length >= maxOptions"
+        >
+          <i class="pi pi-plus"></i><span>إضافة اختيار</span>
+        </button>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="q-expl"
+        >شرح الإجابة <small>(بيظهر للطالب بعد التسليم لو الإجابات الصحيحة ظاهرة)</small></label
+      >
+      <textarea
+        id="q-expl"
+        class="form-input form-input--area"
+        rows="2"
+        maxlength="1000"
+        dir="auto"
+        [class.is-invalid]="explanationError()"
+        [value]="explanation()"
+        placeholder="اشرح ليه الإجابة صحيحة..."
+        (input)="explanation.set($any($event.target).value); clear('explanation')"
+      ></textarea>
+      @if (explanationError(); as msg) {
+        <span class="form-error" role="alert">{{ msg }}</span>
+      }
+    </div>
+  </form>
+
+  <ng-template #footer>
+    <button type="button" class="btn btn--secondary" (click)="closed.emit()" [disabled]="saving()">
+      إلغاء
+    </button>
+    <button type="submit" form="question-form" class="btn btn--primary" [disabled]="saving()">
+      @if (saving()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      }
+      <span>{{ isEdit() ? 'حفظ التعديلات' : 'حفظ السؤال' }}</span>
+    </button>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,241 @@
+<section class="page">
+  <header class="head">
+    <h1>المذكرات</h1>
+    <p>اطلب مذكرة لأي كورس مسجّل فيه، وحمّل المذكرات اللي المدرس سلّمها.</p>
+  </header>
+
+  @if (failed()) {
+    <div class="card state">
+      <i class="pi pi-exclamation-triangle state__icon"></i>
+      <h2>تعذّر تحميل المذكرات</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data() || !courses()) {
+    @for (s of skeletons; track s) {
+      <div class="card skeleton-card"><span class="skeleton"></span></div>
+    }
+  } @else {
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__icon"><i class="pi pi-file-edit"></i></span>
+        <div>
+          <strong>{{ counts().all }}</strong
+          ><span>إجمالي الطلبات</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--warning"><i class="pi pi-clock"></i></span>
+        <div>
+          <strong>{{ counts().Pending }}</strong
+          ><span>قيد المراجعة</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icon stat__icon--success"><i class="pi pi-check-circle"></i></span>
+        <div>
+          <strong>{{ counts().Delivered }}</strong
+          ><span>تم تسليمها</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="card ask">
+      <h2><i class="pi pi-plus-circle"></i> اطلب مذكرة جديدة</h2>
+
+      @if (courses()!.length === 0) {
+        <div class="empty">
+          <i class="pi pi-book"></i>
+          <span>لازم تكون مسجّل في كورس الأول عشان تطلب مذكرة له.</span>
+          <a class="btn btn--primary btn--sm" routerLink="/student/explore"
+            ><i class="pi pi-compass"></i><span>استكشاف الكورسات</span></a
+          >
+        </div>
+      } @else {
+        <form (submit)="$event.preventDefault(); submit()" novalidate>
+          @if (formError()) {
+            <div class="alert" role="alert">
+              <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+            </div>
+          }
+
+          <div class="form-field">
+            <label for="nt-course">الكورس <b class="req">*</b></label>
+            <select
+              id="nt-course"
+              class="form-input"
+              [class.is-invalid]="courseError()"
+              [value]="courseId() ?? ''"
+              (change)="onCourse($any($event.target).value)"
+            >
+              <option value="" disabled>اختر الكورس</option>
+              @for (c of courses(); track c.courseId) {
+                <option [value]="c.courseId">{{ c.title }}</option>
+              }
+            </select>
+            @if (courseError(); as msg) {
+              <span class="form-error" role="alert">{{ msg }}</span>
+            }
+          </div>
+
+          @if (pendingForSelected()) {
+            <div class="warn">
+              <i class="pi pi-exclamation-triangle"></i
+              ><span>عندك طلب مذكرة معلّق لهذا الكورس، استنى رد المدرس قبل ما تطلب تاني.</span>
+            </div>
+          }
+
+          <div class="form-field">
+            <label for="nt-msg">ملاحظات إضافية <small>(اختياري)</small></label>
+            <textarea
+              id="nt-msg"
+              class="form-input form-input--area"
+              rows="3"
+              maxlength="1000"
+              dir="auto"
+              [value]="message()"
+              (input)="message.set($any($event.target).value)"
+              placeholder="اكتب أي تفاصيل تحب المدرس يراعيها..."
+            ></textarea>
+            <small class="form-hint count">{{ message().length }} / 1000</small>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn--primary"
+            [disabled]="saving() || pendingForSelected()"
+          >
+            @if (saving()) {
+              <i class="pi pi-spinner pi-spin"></i>
+            } @else {
+              <i class="pi pi-send"></i>
+            }
+            <span>إرسال الطلب</span>
+          </button>
+        </form>
+      }
+    </section>
+
+    <section aria-labelledby="rq-title">
+      <div class="listhead">
+        <h2 id="rq-title"><i class="pi pi-history"></i> طلباتي</h2>
+        <div class="chips" role="tablist" aria-label="تصفية الطلبات">
+          <button
+            type="button"
+            role="tab"
+            [class.is-active]="filter() === 'all'"
+            [attr.aria-selected]="filter() === 'all'"
+            (click)="filter.set('all')"
+          >
+            الكل ({{ counts().all }})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [class.is-active]="filter() === 'Pending'"
+            [attr.aria-selected]="filter() === 'Pending'"
+            (click)="filter.set('Pending')"
+          >
+            قيد المراجعة ({{ counts().Pending }})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [class.is-active]="filter() === 'Delivered'"
+            [attr.aria-selected]="filter() === 'Delivered'"
+            (click)="filter.set('Delivered')"
+          >
+            تم التسليم ({{ counts().Delivered }})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [class.is-active]="filter() === 'Rejected'"
+            [attr.aria-selected]="filter() === 'Rejected'"
+            (click)="filter.set('Rejected')"
+          >
+            مرفوض ({{ counts().Rejected }})
+          </button>
+        </div>
+      </div>
+
+      @if (items().length === 0) {
+        <div class="card empty">
+          <i class="pi pi-file"></i><span>لا توجد طلبات مذكرات بعد.</span>
+        </div>
+      } @else if (filtered().length === 0) {
+        <div class="card empty">
+          <i class="pi pi-search"></i><span>لا توجد طلبات في هذا التصنيف.</span>
+        </div>
+      } @else {
+        <div class="list">
+          @for (n of filtered(); track n.id) {
+            <article class="card req">
+              <header class="req__head">
+                <div class="req__t">
+                  <h3>{{ n.courseTitle }}</h3>
+                  <small class="muted"
+                    ><i class="pi pi-calendar"></i> {{ date(n.requestedAt) }}</small
+                  >
+                </div>
+                <span [class]="'status status--' + n.status">{{ statusText(n.status) }}</span>
+              </header>
+
+              @if (n.message) {
+                <div class="bubble">
+                  <small>رسالتك</small>
+                  <p dir="auto">{{ n.message }}</p>
+                </div>
+              }
+
+              @if (n.status === 'Pending') {
+                <p class="wait">
+                  <i class="pi pi-hourglass"></i> طلبك وصل للمدرس، هيوصلك إشعار لما يتم التسليم.
+                </p>
+              }
+
+              @if (n.teacherReply) {
+                <div class="bubble bubble--teacher" [class.bubble--bad]="n.status === 'Rejected'">
+                  <small>{{
+                    n.status === 'Rejected' ? 'سبب الرفض / رد المدرس' : 'رد المدرس'
+                  }}</small>
+                  <p dir="auto">{{ n.teacherReply }}</p>
+                </div>
+              }
+
+              @if ((n.files ?? []).length) {
+                <div class="files">
+                  <strong>الملفات المرفقة ({{ n.files!.length }})</strong>
+                  @for (f of n.files ?? []; track f.id) {
+                    <div class="file">
+                      <span class="file__icon"><i class="pi pi-file"></i></span>
+                      <span class="file__t"
+                        ><span dir="auto">{{ f.fileName }}</span
+                        ><small>{{ fileSize(f.sizeBytes) }}</small></span
+                      >
+                      <button
+                        type="button"
+                        class="btn btn--primary btn--sm"
+                        (click)="download(f)"
+                        [disabled]="downloadingId() !== null"
+                      >
+                        @if (downloadingId() === f.id) {
+                          <i class="pi pi-spinner pi-spin"></i>
+                        } @else {
+                          <i class="pi pi-download"></i>
+                        }
+                        <span>تحميل</span>
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</section>

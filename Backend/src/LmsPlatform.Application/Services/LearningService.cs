@@ -95,6 +95,7 @@ public class LearningService : ILearningService
             foreach (var l in s.Lessons)
             {
                 progress.TryGetValue(l.Id, out var p);
+                var video = l.LessonType == LessonType.Video ? VideoUrl.TryParse(l.ContentUrl) : null;
 
                 section.Lessons.Add(new LearnLessonDto
                 {
@@ -110,7 +111,10 @@ public class LearningService : ILearningService
                     TextContent = l.LessonType == LessonType.Text ? l.TextContent : null,
                     DurationSeconds = l.DurationSeconds,
                     IsCompleted = p?.IsCompleted ?? false,
-                    LastPositionSeconds = p?.LastPositionSeconds ?? 0
+                    LastPositionSeconds = p?.LastPositionSeconds ?? 0,
+                    VideoProvider = video?.ProviderName,
+                    VideoId = video?.VideoId,
+                    EmbedUrl = video?.EmbedUrl
                 });
             }
 

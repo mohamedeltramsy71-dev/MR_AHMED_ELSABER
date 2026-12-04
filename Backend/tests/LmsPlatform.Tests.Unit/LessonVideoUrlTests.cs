@@ -8,8 +8,8 @@ namespace LmsPlatform.Tests.Unit;
 
 public class LessonVideoUrlTests
 {
-    private static UpsertLessonRequestValidator Create(params string[] hosts)
-        => new(Microsoft.Extensions.Options.Options.Create(new VideoOptions { AllowedHosts = hosts }));
+    private static UpsertLessonRequestValidator Create(params string[] providers)
+        => new(Microsoft.Extensions.Options.Options.Create(new VideoOptions { AllowedProviders = providers }));
 
     private static UpsertLessonRequest Video(string url) => new()
     {
@@ -19,30 +19,28 @@ public class LessonVideoUrlTests
     };
 
     [Theory]
-    [InlineData("https://iframe.mediadelivery.net/embed/12345/abc-def")]
-    [InlineData("https://player.mediadelivery.net/embed/12345/abc-def")]
-    [InlineData("https://IFRAME.mediadelivery.net/embed/1/a")]
-    public void Allows_BunnyHosts_ByDefault(string url)
+    [InlineData("https://www.youtube.com/watch?v=dQw4w9WgXcQ")]
+    [InlineData("https://youtu.be/dQw4w9WgXcQ")]
+    [InlineData("https://vimeo.com/123456789")]
+    [InlineData("https://drive.google.com/file/d/1AbCdEfGhIjKlMnOp/view?usp=sharing")]
+    public void Allows_AllProviders_ByDefault(string url)
         => Assert.True(Create().Validate(Video(url)).IsValid);
 
     [Theory]
-    [InlineData("http://iframe.mediadelivery.net/embed/1/a")]               // ليس https
-    [InlineData("https://youtu.be/xxxx")]                                   // مزوّد غير معتمد
-    [InlineData("https://iframe.mediadelivery.net.evil.com/embed/1/a")]     // خدعة النطاق
-    [InlineData("https://iframe.mediadelivery.net@evil.com/embed/1/a")]     // خدعة userinfo
-    [InlineData("https://evil.com/iframe.mediadelivery.net")]               // المضيف في المسار
+    [InlineData("https://iframe.mediadelivery.net/embed/1/a")]
+    [InlineData("https://example.com/video.mp4")]
     [InlineData("javascript:alert(1)")]
     [InlineData("")]
-    public void Rejects_UnapprovedUrls(string url)
+    public void Rejects_UnsupportedUrls(string url)
         => Assert.False(Create().Validate(Video(url)).IsValid);
 
     [Fact]
-    public void Allows_CustomConfiguredHosts()
+    public void Respects_ConfiguredProviders()
     {
-        var validator = Create("youtu.be");
+        var validator = Create("YouTube");
 
-        Assert.True(validator.Validate(Video("https://youtu.be/xxxx")).IsValid);
-        Assert.False(validator.Validate(Video("https://iframe.mediadelivery.net/embed/1/a")).IsValid);
+        Assert.True(validator.Validate(Video("https://youtu.be/dQw4w9WgXcQ")).IsValid);
+        Assert.False(validator.Validate(Video("https://vimeo.com/123456789")).IsValid);
     }
 
     [Fact]

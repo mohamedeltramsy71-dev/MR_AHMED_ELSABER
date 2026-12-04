@@ -1,0 +1,104 @@
+<section class="k-page">
+  <header class="k-head">
+    <div>
+      <h1>الإشعارات</h1>
+      <p>آخر المستجدات على حسابك.</p>
+    </div>
+    <button
+      type="button"
+      class="btn btn--outline"
+      (click)="markAll()"
+      [disabled]="unread() === 0 || busy()"
+    >
+      @if (busy()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      } @else {
+        <i class="pi pi-check-circle"></i>
+      }
+      <span>تعليم الكل كمقروء</span>
+    </button>
+  </header>
+
+  <div class="k-tabs" role="tablist" aria-label="تصفية الإشعارات">
+    <button
+      type="button"
+      role="tab"
+      [class.is-active]="filter() === 'all'"
+      [attr.aria-selected]="filter() === 'all'"
+      (click)="setFilter('all')"
+    >
+      الكل
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [class.is-active]="filter() === 'unread'"
+      [attr.aria-selected]="filter() === 'unread'"
+      (click)="setFilter('unread')"
+    >
+      غير المقروءة ({{ unread() }})
+    </button>
+  </div>
+
+  @if (failed()) {
+    <div class="k-card k-state">
+      <i class="pi pi-exclamation-triangle k-state__icon"></i>
+      <h2>تعذّر تحميل الإشعارات</h2>
+      <p>تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (!data()) {
+    @for (s of skeletons; track s) {
+      <div class="k-card k-skel-box"><span class="k-skel"></span></div>
+    }
+  } @else if (items().length === 0) {
+    <div class="k-card k-state">
+      <span class="k-state__badge"><i class="pi pi-bell-slash"></i></span>
+      <h2>{{ filter() === 'unread' ? 'مفيش إشعارات غير مقروءة' : 'لا توجد إشعارات حاليًا' }}</h2>
+      <p>أي تنبيه جديد على حسابك هيظهر هنا فور صدوره.</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة التحميل</span>
+      </button>
+    </div>
+  } @else {
+    <div class="list" [class.is-loading]="loading()" [attr.aria-busy]="loading()">
+      @for (n of items(); track n.id) {
+        <article class="k-card n" [class.n--unread]="!n.isRead">
+          <button type="button" class="n__main" (click)="open(n)" [attr.aria-label]="n.title">
+            <span [class]="'n__ico tone-' + meta(n).tone"
+              ><i class="pi" [class]="'pi-' + meta(n).icon"></i
+            ></span>
+            <span class="n__t">
+              <strong>{{ n.title }}</strong>
+              <p>{{ n.body }}</p>
+              <small><i class="pi pi-clock"></i> {{ ago(n.createdAt) }}</small>
+            </span>
+            @if (!n.isRead) {
+              <span class="dot" title="غير مقروء"></span>
+            }
+          </button>
+          <button
+            type="button"
+            class="n__del"
+            (click)="remove(n)"
+            [attr.aria-label]="'حذف الإشعار ' + n.title"
+          >
+            <i class="pi pi-trash"></i>
+          </button>
+        </article>
+      }
+    </div>
+
+    <app-pager
+      [page]="page()"
+      [pageSize]="effectiveSize()"
+      [total]="total()"
+      [sizes]="sizes"
+      noun="إشعار"
+      (pageChange)="goTo($event)"
+      (sizeChange)="onSize($event)"
+    />
+  }
+</section>

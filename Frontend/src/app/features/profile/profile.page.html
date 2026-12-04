@@ -1,0 +1,166 @@
+<section class="k-page">
+  <header class="k-head">
+    <div>
+      <h1>الملف الشخصي</h1>
+      <p>بياناتك الشخصية وإعدادات الحساب.</p>
+    </div>
+  </header>
+
+  @if (error(); as msg) {
+    <div class="k-card k-state">
+      <i class="pi pi-exclamation-triangle k-state__icon"></i>
+      <h2>تعذّر تحميل الملف الشخصي</h2>
+      <p>{{ msg }}</p>
+      <button type="button" class="btn btn--outline" (click)="load()">
+        <i class="pi pi-refresh"></i><span>إعادة المحاولة</span>
+      </button>
+    </div>
+  } @else if (loading()) {
+    <div class="k-card k-skel-box"><span class="k-skel"></span></div>
+  } @else if (profile(); as p) {
+    <div class="grid">
+      <form class="k-card form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="top">
+          <span class="avatar">
+            @if (avatarSrc() && !avatarBroken()) {
+              <img [src]="avatarSrc()" alt="" (error)="avatarBroken.set(true)" />
+            } @else {
+              {{ initial() }}
+            }
+            @if (uploading()) {
+              <span class="avatar__busy"><i class="pi pi-spinner pi-spin"></i></span>
+            }
+          </span>
+          <div class="top__t">
+            <h2>{{ p.fullName }}</h2>
+            <small dir="ltr">&#64;{{ p.userName }}</small>
+            <div class="chips">
+              <span class="k-chip">{{ p.role === 'Teacher' ? 'مدرس' : 'طالب' }}</span>
+              @if (p.levelName) {
+                <span class="k-chip k-chip--gray"
+                  ><i class="pi pi-sitemap"></i> {{ p.levelName }}</span
+                >
+              }
+              <span class="k-muted">عضو منذ {{ date(p.createdAt) }}</span>
+            </div>
+          </div>
+          <label class="btn btn--secondary btn--sm" [class.is-disabled]="uploading()">
+            <i class="pi pi-camera"></i><span>تغيير الصورة</span>
+            <input
+              type="file"
+              class="sr-only"
+              accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              (change)="onAvatar($event)"
+              [disabled]="uploading()"
+            />
+          </label>
+        </div>
+        <p class="k-muted">jpg أو png أو webp بحد أقصى 1 ميجا.</p>
+
+        @if (formError()) {
+          <div class="k-alert" role="alert">
+            <i class="pi pi-exclamation-circle"></i><span>{{ formError() }}</span>
+          </div>
+        }
+
+        <div class="two">
+          <div class="form-field">
+            <label for="pf-name">الاسم الكامل <b class="req">*</b></label>
+            <input
+              id="pf-name"
+              class="form-input"
+              [class.is-invalid]="errorOf('fullName')"
+              formControlName="fullName"
+              maxlength="150"
+              autocomplete="name"
+            />
+            @if (errorOf('fullName'); as msg) {
+              <span class="form-error" role="alert">{{ msg }}</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="pf-user"
+              >اسم المستخدم <span class="lock"><i class="pi pi-lock"></i> ثابت</span></label
+            >
+            <input id="pf-user" class="form-input" [value]="p.userName" dir="ltr" readonly />
+          </div>
+
+          <div class="form-field">
+            <label for="pf-email"
+              >البريد الإلكتروني
+              @if (!isTeacher()) {
+                <span class="lock"><i class="pi pi-lock"></i> قراءة فقط</span>
+              }
+            </label>
+            <input
+              id="pf-email"
+              class="form-input"
+              type="email"
+              [class.is-invalid]="errorOf('email')"
+              formControlName="email"
+              dir="ltr"
+              maxlength="256"
+              autocomplete="email"
+            />
+            @if (errorOf('email'); as msg) {
+              <span class="form-error" role="alert">{{ msg }}</span>
+            } @else if (!isTeacher()) {
+              <span class="form-hint">تعديل البريد بيتم عن طريق المدرس.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="pf-phone">رقم الهاتف <small>(اختياري)</small></label>
+            <input
+              id="pf-phone"
+              class="form-input"
+              type="tel"
+              [class.is-invalid]="errorOf('phone')"
+              formControlName="phone"
+              dir="ltr"
+              maxlength="20"
+              inputmode="tel"
+              autocomplete="tel"
+            />
+            @if (errorOf('phone'); as msg) {
+              <span class="form-error" role="alert">{{ msg }}</span>
+            }
+          </div>
+        </div>
+
+        <footer class="actions">
+          <button type="submit" class="btn btn--primary" [disabled]="saving() || !form.dirty">
+            @if (saving()) {
+              <i class="pi pi-spinner pi-spin"></i>
+            } @else {
+              <i class="pi pi-check"></i>
+            }
+            <span>حفظ التعديلات</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn--secondary"
+            (click)="discard()"
+            [disabled]="saving() || !form.dirty"
+          >
+            تجاهل
+          </button>
+        </footer>
+      </form>
+
+      <aside class="k-card sec">
+        <h2><i class="pi pi-shield"></i> الأمان وكلمة المرور</h2>
+        <p class="k-muted">غيّر كلمة مرورك بشكل دوري لحماية حسابك.</p>
+        <ul class="rules">
+          <li><i class="pi pi-check-circle"></i> 8 أحرف على الأقل</li>
+          <li><i class="pi pi-check-circle"></i> حرف إنجليزي واحد على الأقل</li>
+          <li><i class="pi pi-check-circle"></i> رقم واحد على الأقل</li>
+        </ul>
+        <a class="btn btn--outline btn--block" routerLink="/change-password"
+          ><i class="pi pi-key"></i><span>تغيير كلمة المرور</span></a
+        >
+      </aside>
+    </div>
+  }
+</section>

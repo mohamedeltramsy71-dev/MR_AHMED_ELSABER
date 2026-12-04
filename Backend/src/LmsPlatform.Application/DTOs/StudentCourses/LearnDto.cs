@@ -30,6 +30,11 @@ public class LearnLessonDto
     public int? DurationSeconds { get; set; }
     public bool IsCompleted { get; set; }
     public int LastPositionSeconds { get; set; }
+
+    // للدروس من نوع Video: "youtube" | "vimeo" | "drive" (null لو الرابط قديم أو غير معروف)
+    public string? VideoProvider { get; set; }
+    public string? VideoId { get; set; }
+    public string? EmbedUrl { get; set; }
 }
 
 public class LearnQuizDto
