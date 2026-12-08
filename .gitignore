@@ -34,3 +34,5 @@ Thumbs.db
 **/appsettings.Development.json
 **/App_Data/
 **/wwwroot/uploads/
+
+Backend/src/LmsPlatform.API/appsettings.Production.json
