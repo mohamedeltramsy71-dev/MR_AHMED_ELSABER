@@ -1,0 +1,99 @@
+<app-public-shell>
+  <main class="page">
+    <h1>آراء الطلاب</h1>
+    <p class="sub">تقييمات حقيقية من طلاب أنهوا الكورسات</p>
+
+    @if (summary(); as s) {
+      @if (s.count) {
+        <section class="sum">
+          <div class="sum__avg">
+            <strong>{{ avg() }}</strong>
+            <app-stars [value]="+avg()" />
+            <small>{{ s.count }} تقييم</small>
+            @if (s.recommendPercent != null) {
+              <span class="rec"
+                ><i class="pi pi-thumbs-up"></i> {{ s.recommendPercent!.toFixed(0) }}% يرشّحون
+                الكورس</span
+              >
+            }
+          </div>
+          <ul class="dist">
+            @for (n of stars; track n) {
+              <li>
+                <span>{{ n }} <i class="pi pi-star-fill"></i></span>
+                <div class="dist__bar"><span [style.width.%]="pct(n)"></span></div>
+                <small>{{ pct(n) }}%</small>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+
+    <div class="filters" role="group" aria-label="فلترة بالتقييم">
+      <button type="button" [class.is-active]="rating() === null" (click)="filter(null)">
+        الكل
+      </button>
+      @for (n of stars; track n) {
+        <button type="button" [class.is-active]="rating() === n" (click)="filter(n)">
+          {{ n }} <i class="pi pi-star-fill"></i>
+        </button>
+      }
+    </div>
+
+    @if (failed()) {
+      <div class="state">
+        <i class="pi pi-exclamation-triangle"></i>
+        <p>تعذّر تحميل الآراء.</p>
+        <button type="button" class="btn btn--outline" (click)="load()">
+          <i class="pi pi-refresh"></i> إعادة المحاولة
+        </button>
+      </div>
+    } @else if (loading()) {
+      <div class="grid">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <div class="rev skel"></div>
+        }
+      </div>
+    } @else if (items().length === 0) {
+      <div class="state">
+        <i class="pi pi-comments"></i>
+        <p>لا توجد آراء بهذا التقييم بعد.</p>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (r of items(); track r.id) {
+          <article class="rev">
+            <app-stars [value]="r.rating ?? 0" />
+            <p>«{{ r.likedText }}»</p>
+            <small>{{ r.createdAt | date: 'mediumDate' }}</small>
+          </article>
+        }
+      </div>
+
+      @if (pages() > 1) {
+        <nav class="pager" aria-label="الصفحات">
+          <button
+            type="button"
+            class="btn btn--secondary"
+            [disabled]="page() <= 1"
+            (click)="go(page() - 1)"
+          >
+            <i class="pi pi-arrow-right"></i> السابق
+          </button>
+          <span>{{ page() }} من {{ pages() }}</span>
+          <button
+            type="button"
+            class="btn btn--secondary"
+            [disabled]="page() >= pages()"
+            (click)="go(page() + 1)"
+          >
+            التالي <i class="pi pi-arrow-left"></i>
+          </button>
+        </nav>
+      }
+    }
+
+    <a routerLink="/" class="btn btn--outline back">الرجوع للرئيسية</a>
+  </main>
+</app-public-shell>

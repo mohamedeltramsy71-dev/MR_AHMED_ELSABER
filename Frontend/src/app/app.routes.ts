@@ -4,6 +4,8 @@ import { mustChangePasswordGuard } from './core/guards/must-change-password.guar
 import { roleGuard } from './core/guards/role.guard';
 
 const chat = () => import('./features/chat/chat.page').then((m) => m.ChatPage);
+const home = () => import('./features/home/home.page').then((m) => m.HomePage);
+const publicReviews = () => import('./features/home/reviews.page').then((m) => m.ReviewsPage);
 
 const page = (path: string, heading: string, load: Route['loadComponent']): Route => ({
     path,
@@ -13,6 +15,9 @@ const page = (path: string, heading: string, load: Route['loadComponent']): Rout
 });
 
 export const routes: Routes = [
+    // ===== عام =====
+    { path: '', pathMatch: 'full', title: 'البشمبرمج', canActivate: [guestGuard], loadComponent: home },
+    { path: 'reviews', title: 'آراء الطلاب', canActivate: [guestGuard], loadComponent: publicReviews },
     {
         path: 'login',
         title: 'تسجيل الدخول',
@@ -142,6 +147,5 @@ export const routes: Routes = [
         loadComponent: () => import('./features/auth/verify-certificate.page').then((m) => m.VerifyCertificatePage),
     },
 
-    { path: '', pathMatch: 'full', redirectTo: 'login' },
-    { path: '**', redirectTo: 'login' },
+    { path: '**', redirectTo: '' },
 ];

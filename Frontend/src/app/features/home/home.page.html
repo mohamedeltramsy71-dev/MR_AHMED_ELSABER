@@ -1,0 +1,128 @@
+<app-public-shell>
+  <section class="hero">
+    <img class="hero__img" src="images/home/hero.jpg" alt="م. أحمد السيد ومعه روبوت البشمبرمج" />
+    <div class="hero__body">
+      <span class="hero__badge"><i class="pi pi-code"></i> مهندس برمجيات ومدرّس برمجة</span>
+      <h1>م. أحمد السيد</h1>
+      <p class="hero__sub">مع «البشمبرمج» البرمجة بقت أسهل</p>
+      <p class="hero__text">
+        مطوّر واجهات أمامية (Front-End) بخبرة 3 سنوات في سوق العمل، ومُعلّم متخصص في تبسيط البرمجة
+        والذكاء الاصطناعي لطلاب المرحلة الثانوية، بأسلوب عملي وممتع.
+      </p>
+      <div class="hero__cta">
+        <a routerLink="/login" class="btn btn--primary">ابدأ الآن</a>
+        <button type="button" class="hero__link" (click)="scrollTo('journey')">
+          <i class="pi pi-arrow-down"></i> تعرّف على المنصة
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="levels">
+    <h2>المستويات الدراسية</h2>
+    <p class="sec__sub">اختر مستواك وابدأ رحلتك</p>
+    <div class="levels">
+      @for (l of levels; track l.name) {
+        <figure class="level">
+          <img [src]="l.img" [alt]="l.name" loading="lazy" />
+          <figcaption>{{ l.name }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="journey">
+    <h2>رحلتك معنا خطوة بخطوة</h2>
+    <p class="sec__sub">من أول ما تدخل لحد ما تستلم شهادتك</p>
+    <ol class="steps">
+      @for (s of steps; track s.title; let i = $index; let last = $last) {
+        <li class="step" [class.step--last]="last">
+          <span class="step__ico"
+            ><i class="pi" [class]="'pi-' + s.icon"></i><b>{{ i + 1 }}</b></span
+          >
+          <div>
+            <strong>{{ s.title }}</strong>
+            <p>{{ s.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="sec about">
+    <img
+      class="about__img"
+      src="images/home/about-teacher.jpg"
+      alt="م. أحمد السيد"
+      loading="lazy"
+    />
+    <div class="about__body">
+      <h2>عن المدرس</h2>
+      <p>
+        مطوّر واجهات أمامية (Front-End) بخبرة 3 سنوات في سوق العمل، ومُعلّم متخصص في تبسيط البرمجة
+        والذكاء الاصطناعي للمرحلة الثانوية بأسلوب عملي وممتع.
+      </p>
+      <ul class="chips">
+        <li><i class="pi pi-briefcase"></i> خبرة 3 سنوات في سوق العمل</li>
+        <li><i class="pi pi-desktop"></i> مطوّر Front-End</li>
+        <li><i class="pi pi-bolt"></i> برمجة وذكاء اصطناعي للثانوي</li>
+      </ul>
+    </div>
+  </section>
+
+  @if (reviews().length) {
+    <section class="sec sec--tint">
+      <h2>آراء طلابنا</h2>
+      <p class="sec__sub">تقييمات حقيقية من طلاب أنهوا الكورسات</p>
+      <div class="revs">
+        @for (r of reviews(); track r.id) {
+          <article class="rev">
+            <app-stars [value]="r.rating ?? 0" />
+            <p>«{{ r.likedText }}»</p>
+            <small>{{ r.createdAt | date: 'mediumDate' }}</small>
+          </article>
+        }
+      </div>
+      <a routerLink="/reviews" class="btn btn--outline revs__all">كل الآراء</a>
+    </section>
+  }
+
+  <section class="sec">
+    <div class="social">
+      <h2>تابعنا على السوشيال ميديا</h2>
+      <div class="social__row">
+        <a
+          href="https://www.facebook.com/share/1FVFrwvpon/"
+          target="_blank"
+          rel="noopener"
+          aria-label="فيسبوك"
+          ><i class="pi pi-facebook"></i
+        ></a>
+        <a
+          href="https://www.instagram.com/a7hmed_elsaber"
+          target="_blank"
+          rel="noopener"
+          aria-label="إنستجرام"
+          ><i class="pi pi-instagram"></i
+        ></a>
+        <a
+          href="https://www.tiktok.com/@ahmed.elsaber79"
+          target="_blank"
+          rel="noopener"
+          aria-label="تيك توك"
+          ><i class="pi pi-tiktok"></i
+        ></a>
+        <a href="https://wa.me/201029024811" target="_blank" rel="noopener" aria-label="واتساب"
+          ><i class="pi pi-whatsapp"></i
+        ></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="cta">
+      <strong>جاهز تبدأ؟</strong>
+      <a routerLink="/login" class="btn btn--primary">ابدأ الآن</a>
+    </div>
+  </section>
+</app-public-shell>
